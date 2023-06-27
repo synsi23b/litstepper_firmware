@@ -4,6 +4,7 @@
             "name": "Win32",
             "includePath": [
                 "${workspaceFolder}/stmbase/synhal32/**",
+                "${workspaceFolder}/stmbase/drivers/**",
                 "${workspaceFolder}/stmbase/embos/common/**",
                 "${workspaceFolder}/stmbase/embos/stm32f103c8/**",
                 "C:\\Program Files\\SEGGER\\SEGGER Embedded Studio for ARM 6.32b\\include\\**"

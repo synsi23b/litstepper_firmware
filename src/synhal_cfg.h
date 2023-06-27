@@ -7,8 +7,8 @@
 #define SYN_OS_PRIO_HIGH   150
 
 #define SYN_ENABLE_ADC        0
-#define SYN_ENABLE_I2C_1      0 // or 0 for off, 100 for slow, 400 for fast mode
-#define SYN_ENABLE_I2C_2      0 // or 0 for off, 100 for slow, 400 for fast mode
+#define SYN_ENABLE_I2C_1      400 // or 0 for off, 100 for slow, 400 for fast mode
+#define SYN_ENABLE_I2C_2      400 // or 0 for off, 100 for slow, 400 for fast mode
 #define SYN_ENABLE_UART_1     0
 #define SYN_ENABLE_UART_2     0
 #define SYN_ENABLE_UART_3     0

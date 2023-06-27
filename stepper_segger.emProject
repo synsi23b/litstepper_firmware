@@ -4,6 +4,7 @@
     LIBRARY_IO_TYPE="RTT"
     Name="Common"
     arm_compiler_variant="SEGGER"
+    arm_linker_heap_size="8000"
     gcc_cplusplus_language_standard="gnu++20" />
   <configuration
     Name="Debug"
@@ -29,7 +30,6 @@
       arm_core_type="Cortex-M3"
       arm_endian="Little"
       arm_fpu_type="None"
-      arm_linker_heap_size="8192"
       arm_linker_process_stack_size="0"
       arm_linker_stack_size="1024"
       arm_linker_variant="SEGGER"
@@ -46,7 +46,7 @@
       debug_target_connection="J-Link"
       debug_threads_script="$(ProjectDir)/stmbase/embos/embOSPluginSES.js"
       gcc_entry_point="Reset_Handler"
-      link_linker_script_file="$(ProjectDir)/stmbase/embos/stm32f103c8/STM32F103_Flash.icf"
+      link_linker_script_file="$(ProjectDir)/stmbase/embos/stm32f103c8/STM32F1xx_Flash.icf"
       linker_additional_options="--gc-sections"
       linker_output_format="hex"
       linker_section_placements_segments="FLASH1 RX 0x08000000 0x00010000;RAM1 RWX 0x20000000 0x00005000"
@@ -54,6 +54,26 @@
       project_type="Executable"
       target_reset_script="Reset();"
       target_script_file="$(ProjectDir)/stmbase/embos/stm32f103c8/STM32F1xx_Target.js" />
+    <folder Name="drivers">
+      <file file_name="stmbase/drivers/as5600/as5600.h" />
+    </folder>
+    <folder Name="src">
+      <file file_name="src/main.cpp" />
+      <file file_name="src/synhal_cfg.h" />
+      <file file_name="src/synhal_isr.h" />
+    </folder>
+    <folder Name="synhal">
+      <file file_name="stmbase/synhal32/mtl.h" />
+      <file file_name="stmbase/synhal32/syn_adc.cpp" />
+      <file file_name="stmbase/synhal32/syn_dma.cpp" />
+      <file file_name="stmbase/synhal32/syn_eeprom.cpp" />
+      <file file_name="stmbase/synhal32/syn_exti.cpp" />
+      <file file_name="stmbase/synhal32/syn_i2c.cpp" />
+      <file file_name="stmbase/synhal32/syn_timer.cpp" />
+      <file file_name="stmbase/synhal32/syn_usb.cpp" />
+      <file file_name="stmbase/synhal32/synhal.cpp" />
+      <file file_name="stmbase/synhal32/synhal.h" />
+    </folder>
     <folder Name="sys_SEGGER">
       <configuration Name="Debug" gcc_optimization_level="Level 3" />
       <folder Name="Lib">
@@ -101,29 +121,11 @@
     <folder Name="sys_Setup">
       <file file_name="$(ProjectDir)/stmbase/embos/stm32f103c8/RTOSInit_STM32F1xx.c" />
       <file file_name="$(ProjectDir)/stmbase/embos/stm32f103c8/SEGGER_THUMB_Startup.s" />
-      <file file_name="$(ProjectDir)/stmbase/embos/stm32f103c8/STM32F103_Flash.icf" />
       <file file_name="$(ProjectDir)/stmbase/embos/stm32f103c8/STM32F103xx_Vectors.s" />
       <file file_name="stmbase/embos/stm32f103c8/stm32f10x.h" />
+      <file file_name="stmbase/embos/stm32f103c8/STM32F1xx_Flash.icf" />
       <file file_name="$(ProjectDir)/stmbase/embos/stm32f103c8/STM32F1xx_Startup.s" />
       <file file_name="$(ProjectDir)/stmbase/embos/stm32f103c8/system_stm32f10x.c" />
-    </folder>
-    <folder Name="src">
-      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
-      <file file_name="src/main.cpp" />
-      <file file_name="src/synhal_cfg.h" />
-      <file file_name="src/synhal_isr.h" />
-    </folder>
-    <folder Name="synhal">
-      <file file_name="stmbase/synhal32/mtl.h" />
-      <file file_name="stmbase/synhal32/syn_adc.cpp" />
-      <file file_name="stmbase/synhal32/syn_dma.cpp" />
-      <file file_name="stmbase/synhal32/syn_eeprom.cpp" />
-      <file file_name="stmbase/synhal32/syn_exti.cpp" />
-      <file file_name="stmbase/synhal32/syn_i2c.cpp" />
-      <file file_name="stmbase/synhal32/syn_timer.cpp" />
-      <file file_name="stmbase/synhal32/syn_usb.cpp" />
-      <file file_name="stmbase/synhal32/synhal.cpp" />
-      <file file_name="stmbase/synhal32/synhal.h" />
     </folder>
   </project>
 </solution>

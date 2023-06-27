@@ -5,17 +5,20 @@
 //syn::UsbRpc::Handler packethandler;
 
 #include <stdio.h>
-
+#include "../stmbase/drivers/as5600/as5600.h"
 
 syn::Mutex mut;
-
-
 static void _Write(char const *s, int i)
 {
   mut.lock();
   printf(s, i);
   mut.unlock();
 }
+
+
+AS5600 anglesens_1;
+AS5600 anglesens_2;
+AS5600 anglesens_3;
 
 
 class HPTask : public syn::Thread
@@ -30,7 +33,7 @@ public:
     int i = 0;
     while (1)
     {
-      _Write("HPTask %d\n", i++);
+      //_Write("HPTask %d\n", i++);
       sleep(50);
     }
   }
@@ -48,15 +51,22 @@ public:
 
   void run()
   {
-    int i = 0;
+    anglesens_1.init(1);
+    //anglesens_2.init(1);
+    //anglesens_3.init(2);
     while (1)
     {
-      _Write("LPTask %d\n", i++);
+      uint16_t a, b, c;
+      anglesens_1.update();
+      //anglesens_2.update();
+      //anglesens_3.update();
+      a = anglesens_1.angle();
+      b = anglesens_2.angle();
+      c = anglesens_3.angle();
+      printf("%d %d %d\n", a, b, c);
       sleep(100);
     }
   }
-
-  //uint32_t stack[256];
 };
 
 
