@@ -1,0 +1,3 @@
+[submodule "stmbase"]
+	path = stmbase
+	url = git@github.com:synsi23b/stmbase.git
