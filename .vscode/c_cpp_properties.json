@@ -17,7 +17,8 @@
                 "STM32F103xB",
                 "OS_INT_Disable=int",
                 "OS_INT_Enable=int",
-                "STM32F10X_MD"
+                "STM32F10X_MD",
+                "SYN_I2C_ENABLE_DYN_REMAP"
             ],
             "intelliSenseMode": "gcc-x64"
         }

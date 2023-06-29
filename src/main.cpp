@@ -51,15 +51,16 @@ public:
 
   void run()
   {
-    anglesens_1.init(1);
-    //anglesens_2.init(1);
-    //anglesens_3.init(2);
+    anglesens_1.init(1, 10, false);
+    anglesens_2.init(1, 10, true);
+    anglesens_3.init(2, 10, false);
+
     while (1)
     {
       uint16_t a, b, c;
       anglesens_1.update();
-      //anglesens_2.update();
-      //anglesens_3.update();
+      anglesens_2.update();
+      anglesens_3.update();
       a = anglesens_1.angle();
       b = anglesens_2.angle();
       c = anglesens_3.angle();
