@@ -37,12 +37,12 @@ public:
       data[x] = x;
     }
 
-    syn::Usart::init(2, syn::Usart::b230400, true);
+    syn::HalfDupUsart::init(2, syn::Usart::b230400);
     while (1)
     {
 
-      syn::Usart::write(2, data, 5);
-      syn::Usart::read(2, d2, 5);
+      syn::HalfDupUsart::write(2, data, 5);
+      uint16_t rb = syn::HalfDupUsart::read(2, d2, 5);
       printf("%d %d %d %d %d\n", d2[0], d2[1], d2[2], d2[3], d2[4]);
 
       for(uint16_t x = 0; x < 5; ++x)
