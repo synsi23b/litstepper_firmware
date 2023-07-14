@@ -30,11 +30,27 @@ public:
 
   void run()
   {
-    int i = 0;
+    uint8_t data[5];
+    uint8_t d2[5];
+    for(uint16_t x = 0; x < 5; ++x)
+    {
+      data[x] = x;
+    }
+
+    syn::Usart::init(2, syn::Usart::b230400, true);
     while (1)
     {
-      //_Write("HPTask %d\n", i++);
-      sleep(50);
+
+      syn::Usart::write(2, data, 5);
+      syn::Usart::read(2, d2, 5);
+      printf("%d %d %d %d %d\n", d2[0], d2[1], d2[2], d2[3], d2[4]);
+
+      for(uint16_t x = 0; x < 5; ++x)
+      {
+        data[x] = data[x] + 1;
+      }
+
+      sleep(25);
     }
   }
 
@@ -51,20 +67,20 @@ public:
 
   void run()
   {
-    anglesens_1.init(1, 10, false);
-    anglesens_2.init(1, 10, true);
-    anglesens_3.init(2, 10, false);
+    //anglesens_1.init(1, 10, false);
+    //anglesens_2.init(1, 10, true);
+    //anglesens_3.init(2, 10, false);
 
     while (1)
     {
-      uint16_t a, b, c;
-      anglesens_1.update();
-      anglesens_2.update();
-      anglesens_3.update();
-      a = anglesens_1.angle();
-      b = anglesens_2.angle();
-      c = anglesens_3.angle();
-      printf("%d %d %d\n", a, b, c);
+    //  uint16_t a, b, c;
+    //  anglesens_1.update();
+    //  anglesens_2.update();
+    //  anglesens_3.update();
+    //  a = anglesens_1.angle();
+    //  b = anglesens_2.angle();
+    //  c = anglesens_3.angle();
+    //  printf("%d %d %d\n", a, b, c);
       sleep(100);
     }
   }

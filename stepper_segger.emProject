@@ -71,6 +71,7 @@
       <file file_name="stmbase/synhal32/syn_exti.cpp" />
       <file file_name="stmbase/synhal32/syn_i2c.cpp" />
       <file file_name="stmbase/synhal32/syn_timer.cpp" />
+      <file file_name="stmbase/synhal32/syn_usart.cpp" />
       <file file_name="stmbase/synhal32/syn_usb.cpp" />
       <file file_name="stmbase/synhal32/synhal.cpp" />
       <file file_name="stmbase/synhal32/synhal.h" />

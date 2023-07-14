@@ -9,13 +9,17 @@
 #define SYN_ENABLE_ADC        0
 #define SYN_ENABLE_I2C_1      400 // or 0 for off, 100 for slow, 400 for fast mode
 #define SYN_ENABLE_I2C_2      400 // or 0 for off, 100 for slow, 400 for fast mode
-#define SYN_ENABLE_UART_1     0
-#define SYN_ENABLE_UART_2     0
-#define SYN_ENABLE_UART_3     0
+#define SYN_ENABLE_UART_1     0  // 0 for off, 1 for busy tx + irq rx, 2 for busy tx + dma rx, 3 for full dma 
+#define SYN_ENABLE_UART_2     3  // 0 for off, 1 for busy tx + irq rx, 2 for busy tx + dma rx, 3 for full dma
+#define SYN_ENABLE_UART_3     0  // 0 for off, 1 for busy tx + irq rx, 2 for busy tx + dma rx, 3 for full dma
 #define SYN_ENABLE_SPI_1      0
 #define SYN_ENABLE_SPI_2      0
 #define SYN_ENABLE_USBRPC     0
 #define SYN_ENABLE_EEPROM     0
+
+#define SYN_USART1_RXBUF_SIZE 256
+#define SYN_USART2_RXBUF_SIZE 256
+#define SYN_USART3_RXBUF_SIZE 256
 
 #define SYN_USBRPC_BUFFSIZE   10 // ammount of packets
 #define SYN_USBRPC_USELED     0
