@@ -6,6 +6,7 @@
 
 #include <stdio.h>
 #include "../stmbase/drivers/as5600/as5600.h"
+#include "../stmbase/drivers/tmc22xx.h"
 
 syn::Mutex mut;
 static void _Write(char const *s, int i)
@@ -13,6 +14,12 @@ static void _Write(char const *s, int i)
   mut.lock();
   printf(s, i);
   mut.unlock();
+}
+
+static void print_hex(uint32_t val)
+{
+  uint8_t *pval = (uint8_t*)&val;
+  printf("%x %x %x %x\n", pval[0], pval[1], pval[2], pval[3]);
 }
 
 
@@ -37,24 +44,54 @@ public:
       data[x] = x;
     }
 
-    syn::HalfDupUsart::init(2, syn::Usart::b230400);
+    Tmc22xx tmc;
+
+    {
+      syn::Gpio enn, dir, step;
+      dir.init('b', 12);
+      enn.init('b', 13);
+      step.init('a', 8);
+      tmc.init(enn, dir, step, 1, 1, 2, 0);
+    }
+
+    tmc.set_speed(40000);
+    tmc.enable(true);
+
+      uint32_t val;
+      bool suc;
+      
+      suc = tmc.r_gconf(val);
+      printf("gcf: ");
+      print_hex(val);
+      sleep(25);
+
+      suc = tmc.r_otp_bits(val);
+      printf("opt: ");
+      print_hex(val);
+      sleep(25);
+
+      suc = tmc.r_status(val);
+      printf("sta: ");
+      print_hex(val);
+      if(val != 0)
+        tmc.clear_status(val);
+      sleep(25);
+
+      suc = tmc.r_ifcnt(val);
+      printf("ifc: ");
+      print_hex(val);
+      sleep(250);
+
     while (1)
     {
-
-      syn::HalfDupUsart::write(2, data, 5);
-      uint16_t rb = syn::HalfDupUsart::read(2, d2, 5);
-      printf("%d %d %d %d %d\n", d2[0], d2[1], d2[2], d2[3], d2[4]);
-
-      for(uint16_t x = 0; x < 5; ++x)
-      {
-        data[x] = data[x] + 1;
-      }
-
+      suc = tmc.r_sg_result(val);
+      printf("sg: %d\n", val);
       sleep(25);
     }
   }
 
   uint32_t stack[256];
+  syn::Usart usart;
 };
 
 
