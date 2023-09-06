@@ -2,6 +2,7 @@
 <session>
  <Bookmarks/>
  <Breakpoints groups="Breakpoints" active_group="Breakpoints">
+  <BreakpointListItem trigger="" line="294" counter="0" hardwareBreakpoint="" isFunctionBreakpoint="false" action="" expression="" group="Breakpoints" type="Breakpoint" state="2" filename="stmbase/embos/common/OS_Error.c" useHWbreakpoint="false"/>
   <BreakpointListItem trigger="" line="333" counter="0" hardwareBreakpoint="" isFunctionBreakpoint="false" action="" expression="" group="Breakpoints" type="Breakpoint" state="2" filename="stmbase/embos/stm32f103c8/STM32F103xx_Vectors.s" useHWbreakpoint="false"/>
   <Exceptions set="MemManage;UsageFault_Coprocessor;UsageFault_CheckingError;UsageFault_StateError;BusFault;ExceptionEntryReturnFault;HardFault"/>
  </Breakpoints>
@@ -10,7 +11,7 @@
   <FrameBufferWindow width="16843009" keepAspectRatio="0" zoomToFitWindow="0" addressSpace="" format="0" height="16843009" autoEvaluate="0" scaleFactor="1" refreshPeriod="0" name="stepper_segger_Debug" addressText="" accessByDisplayWidth="0"/>
  </FrameBuffer>
  <Memory1>
-  <MemoryWindow addressSpace="" dataSize="1" autoEvaluate="0" viewMode="0" viewType="4" addressOrder="0" columnsText="" refreshPeriod="0" name="stepper_segger_Debug" sizeText="" addressText=""/>
+  <MemoryWindow addressSpace="" dataSize="1" autoEvaluate="0" viewMode="0" viewType="4" addressOrder="0" columnsText="" refreshPeriod="0" name="stepper_segger_Debug" sizeText="" addressText="0x1FFFF760"/>
   <MemoryWindow addressSpace="" dataSize="1" autoEvaluate="0" viewMode="0" viewType="4" addressOrder="0" columnsText="" refreshPeriod="0" name="stepper_segger" sizeText="" addressText=""/>
  </Memory1>
  <Memory2>
@@ -28,6 +29,9 @@
  <Project>
   <ProjectSessionItem path="stepper_segger"/>
   <ProjectSessionItem path="stepper_segger;stepper_segger"/>
+  <ProjectSessionItem path="stepper_segger;stepper_segger;canopen_node"/>
+  <ProjectSessionItem path="stepper_segger;stepper_segger;canopen_node;301"/>
+  <ProjectSessionItem path="stepper_segger;stepper_segger;cube_can"/>
   <ProjectSessionItem path="stepper_segger;stepper_segger;drivers"/>
   <ProjectSessionItem path="stepper_segger;stepper_segger;src"/>
   <ProjectSessionItem path="stepper_segger;stepper_segger;synhal"/>
@@ -35,7 +39,7 @@
   <ProjectSessionItem path="stepper_segger;stepper_segger;sys_Setup"/>
  </Project>
  <Register1>
-  <RegisterWindow visibleNodes="CPU - Current Context/r0;CPU - Current Context/r1;CPU - Current Context/r2;CPU - Current Context/r3;CPU - Current Context/r4;CPU - Current Context/r5;CPU - Current Context/r6;CPU - Current Context/r7;CPU - Current Context/r8;CPU - Current Context/r9;CPU - Current Context/r10;CPU - Current Context/r11;CPU - Current Context/r12;CPU - Current Context/sp(r13);CPU - Current Context/lr(r14);CPU - Current Context/pc(r15);CPU - Current Context/apsr;CPU/r0;CPU/r1;CPU/r2;CPU/r3;CPU/r4;CPU/r5;CPU/r6;CPU/r7;CPU/r8;CPU/r9;CPU/r10;CPU/r11;CPU/r12;CPU/sp(r13);CPU/lr(r14);CPU/pc(r15);CPU/xpsr;CPU/MSP;CPU/PSP;CPU/PRIMASK;CPU/BASEPRI;CPU/FAULTMASK;CPU/CONTROL;CPU/internal;USART2/SR;USART2/DR;USART2/BRR;USART2/CR1;USART2/CR2;USART2/CR3;USART2/GTPR;DMA1/ISR;DMA1/IFCR;DMA1/CCR1;DMA1/CNDTR1;DMA1/CPAR1;DMA1/CMAR1;DMA1/CCR2;DMA1/CNDTR2;DMA1/CPAR2;DMA1/CMAR2;DMA1/CCR3;DMA1/CNDTR3;DMA1/CPAR3;DMA1/CMAR3;DMA1/CCR4;DMA1/CNDTR4;DMA1/CPAR4;DMA1/CMAR4;DMA1/CCR5;DMA1/CNDTR5;DMA1/CPAR5;DMA1/CMAR5;DMA1/CCR6;DMA1/CNDTR6;DMA1/CPAR6;DMA1/CMAR6;DMA1/CCR7;DMA1/CNDTR7;DMA1/CPAR7;DMA1/CMAR7;NVIC/ICTR;NVIC/STIR;NVIC/ISER0;NVIC/ISER1;NVIC/ICER0;NVIC/ICER1;NVIC/ISPR0;NVIC/ISPR1;NVIC/ICPR0;NVIC/ICPR1;NVIC/IABR0;NVIC/IABR1;NVIC/IPR0;NVIC/IPR1;NVIC/IPR2;NVIC/IPR3;NVIC/IPR4;NVIC/IPR5;NVIC/IPR6;NVIC/IPR7;NVIC/IPR8;NVIC/IPR9;NVIC/IPR10;NVIC/IPR11;NVIC/IPR12;NVIC/IPR13;NVIC/IPR14;TIM1/CR1;TIM1/CR2;TIM1/SMCR;TIM1/DIER;TIM1/SR;TIM1/EGR;TIM1/CCMR1_Output;TIM1/CCMR1_Input;TIM1/CCMR2_Output;TIM1/CCMR2_Input;TIM1/CCER;TIM1/CNT;TIM1/PSC;TIM1/ARR;TIM1/CCR1;TIM1/CCR2;TIM1/CCR3;TIM1/CCR4;TIM1/DCR;TIM1/DMAR;TIM1/RCR;TIM1/BDTR;GPIOB/CRL;GPIOB/CRH;GPIOB/IDR;GPIOB/ODR;GPIOB/BSRR;GPIOB/BRR;GPIOB/LCKR" binaryNodes="" asciiNodes="" openNodes="USART2/CR1;DMA1;NVIC/ICER0;GPIOB/ODR" name="stepper_segger_Debug" decimalNodes="" octalNodes="" unsignedNodes=""/>
+  <RegisterWindow visibleNodes="CPU - Current Context/r0;CPU - Current Context/r1;CPU - Current Context/r2;CPU - Current Context/r3;CPU - Current Context/r4;CPU - Current Context/r5;CPU - Current Context/r6;CPU - Current Context/r7;CPU - Current Context/r8;CPU - Current Context/r9;CPU - Current Context/r10;CPU - Current Context/r11;CPU - Current Context/r12;CPU - Current Context/sp(r13);CPU - Current Context/lr(r14);CPU - Current Context/pc(r15);CPU - Current Context/apsr;CPU/r0;CPU/r1;CPU/r2;CPU/r3;CPU/r4;CPU/r5;CPU/r6;CPU/r7;CPU/r8;CPU/r9;CPU/r10;CPU/r11;CPU/r12;CPU/sp(r13);CPU/lr(r14);CPU/pc(r15);CPU/xpsr;CPU/MSP;CPU/PSP;CPU/PRIMASK;CPU/BASEPRI;CPU/FAULTMASK;CPU/CONTROL;CPU/internal;NVIC/ICTR;NVIC/STIR;NVIC/ISER0;NVIC/ISER1;NVIC/ICER0;NVIC/ICER1;NVIC/ISPR0;NVIC/ISPR1;NVIC/ICPR0;NVIC/ICPR1;NVIC/IABR0;NVIC/IABR1;NVIC/IPR0;NVIC/IPR1;NVIC/IPR2;NVIC/IPR3;NVIC/IPR4;NVIC/IPR5;NVIC/IPR6;NVIC/IPR7;NVIC/IPR8;NVIC/IPR9;NVIC/IPR10;NVIC/IPR11;NVIC/IPR12;NVIC/IPR13;NVIC/IPR14;CAN/CAN_MCR;CAN/CAN_MSR;CAN/CAN_TSR;CAN/CAN_RF0R;CAN/CAN_RF1R;CAN/CAN_IER;CAN/CAN_ESR;CAN/CAN_BTR;CAN/CAN_TI0R;CAN/CAN_TDT0R;CAN/CAN_TDL0R;CAN/CAN_TDH0R;CAN/CAN_TI1R;CAN/CAN_TDT1R;CAN/CAN_TDL1R;CAN/CAN_TDH1R;CAN/CAN_TI2R;CAN/CAN_TDT2R;CAN/CAN_TDL2R;CAN/CAN_TDH2R;CAN/CAN_RI0R;CAN/CAN_RDT0R;CAN/CAN_RDL0R;CAN/CAN_RDH0R;CAN/CAN_RI1R;CAN/CAN_RDT1R;CAN/CAN_RDL1R;CAN/CAN_RDH1R;CAN/CAN_FMR;CAN/CAN_FM1R;CAN/CAN_FS1R;CAN/CAN_FFA1R;CAN/CAN_FA1R;CAN/F0R1;CAN/F0R2;CAN/F1R1;CAN/F1R2;CAN/F2R1;CAN/F2R2;CAN/F3R1;CAN/F3R2;CAN/F4R1;CAN/F4R2;CAN/F5R1;CAN/F5R2;CAN/F6R1;CAN/F6R2;CAN/F7R1;CAN/F7R2;CAN/F8R1;CAN/F8R2;CAN/F9R1;CAN/F9R2;CAN/F10R1;CAN/F10R2;CAN/F11R1;CAN/F11R2;CAN/F12R1;CAN/F12R2;CAN/F13R1;CAN/F13R2;GPIOA/CRL;GPIOA/CRH;GPIOA/IDR;GPIOA/ODR;GPIOA/BSRR;GPIOA/BRR;GPIOA/LCKR" binaryNodes="" asciiNodes="" openNodes="CAN/CAN_RI0R;CAN/CAN_RDT0R;CAN/CAN_RDH0R;CAN/CAN_RI1R;CAN/CAN_RDL1R;CAN/CAN_RDH1R" name="stepper_segger_Debug" decimalNodes="" octalNodes="" unsignedNodes=""/>
   <RegisterWindow visibleNodes="CPU - Current Context/r0;CPU - Current Context/r1;CPU - Current Context/r2;CPU - Current Context/r3;CPU - Current Context/r4;CPU - Current Context/r5;CPU - Current Context/r6;CPU - Current Context/r7;CPU - Current Context/r8;CPU - Current Context/r9;CPU - Current Context/r10;CPU - Current Context/r11;CPU - Current Context/r12;CPU - Current Context/sp(r13);CPU - Current Context/lr(r14);CPU - Current Context/pc(r15);CPU - Current Context/apsr;CPU/r0;CPU/r1;CPU/r2;CPU/r3;CPU/r4;CPU/r5;CPU/r6;CPU/r7;CPU/r8;CPU/r9;CPU/r10;CPU/r11;CPU/r12;CPU/sp(r13);CPU/lr(r14);CPU/pc(r15);CPU/xpsr;CPU/MSP;CPU/PSP;CPU/PRIMASK;CPU/BASEPRI;CPU/FAULTMASK;CPU/CONTROL;CPU/internal;I2C1/CR1;I2C1/CR2;I2C1/OAR1;I2C1/OAR2;I2C1/DR;I2C1/SR1;I2C1/SR2;I2C1/CCR;I2C1/TRISE;GPIOB/CRL;GPIOB/CRH;GPIOB/IDR;GPIOB/ODR;GPIOB/BSRR;GPIOB/BRR;GPIOB/LCKR;AFIO/EVCR;AFIO/MAPR;AFIO/EXTICR1;AFIO/EXTICR2;AFIO/EXTICR3;AFIO/EXTICR4;AFIO/MAPR2" binaryNodes="" asciiNodes="" openNodes="I2C1;I2C1/CR1;I2C1/CR2;GPIOB;GPIOB/CRL;GPIOB/CRH;GPIOB/IDR;GPIOB/ODR;AFIO;AFIO/MAPR" name="stepper_segger" decimalNodes="" octalNodes="" unsignedNodes=""/>
  </Register1>
  <Register2>
@@ -69,29 +73,37 @@
   <Watches active="0" update="Never"/>
  </Watch4>
  <Files>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="311" useTextEdit="1" path="stmbase/embos/stm32f103c8/RTOSInit_STM32F1xx.c" left="0" top="263" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="15" y="209" useTextEdit="1" path="stmbase/synhal32/mtl.h" left="0" top="200" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="2086" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/synhal32/syn_usart.cpp" path="stmbase/synhal32/synhal.h" left="0" top="2044" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="164" useTextEdit="1" path="src/synhal_isr.h" left="0" top="117" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="130" useTextEdit="1" path="src/main.cpp" left="0" selected="1" top="85" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="35" y="78" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/src/main.cpp" path="stmbase/drivers/as5600/as5600.h" left="0" top="45" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="230" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/drivers/as5600/as5600.h" path="stmbase/synhal32/syn_i2c.cpp" left="0" top="209" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="33" y="21" useTextEdit="1" path="src/synhal_cfg.h" left="0" top="0" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="359" useTextEdit="1" path="stmbase/embos/stm32f103c8/SEGGER_THUMB_Startup.s" left="0" top="312" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="312" useTextEdit="1" path="stmbase/embos/common/OS_Error.c" left="0" top="265" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="stmbase/embos/stm32f103c8/STM32F1xx_Startup.s" left="0" top="62" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="103" y="1106" useTextEdit="1" path="stmbase/embos/stm32f103c8/system_stm32f10x.c" left="49" top="1074" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="stmbase/synhal32/synhal.cpp" left="0" top="0" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="1" y="1690" useTextEdit="1" path="stmbase/synhal32/syn_usb.cpp" left="0" top="1643" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="stmbase/synhal32/syn_timer.cpp" left="0" top="129" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="155" useTextEdit="1" path="stmbase/embos/common/HardFaultHandler.S" left="0" top="112" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="2036" useTextEdit="1" path="stmbase/embos/common/SEGGER_SYSVIEW.c" left="0" top="2005" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="33" y="266" useTextEdit="1" path="stmbase/synhal32/syn_usart.cpp" left="0" top="216" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="2" y="808" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/synhal32/synhal.h" path="stmbase/embos/stm32f103c8/stm32f10x.h" left="0" top="777" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="411" useTextEdit="1" path="stmbase/synhal32/syn_dma.cpp" left="0" top="366" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="21" y="114" useTextEdit="1" path="stmbase/embos/stm32f103c8/STM32F103xx_Vectors.s" left="0" top="114" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="1515" useTextEdit="1" path="stmbase/embos/stm32f103c8/core_cm3.h" left="0" top="1478" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="105" useTextEdit="1" path="stmbase/drivers/tmc22xx.h" left="0" top="64" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="136" useTextEdit="1" path="src/main.cpp" left="0" top="96" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="111" useTextEdit="1" path="stmbase/cube_can/CO_app_STM32.c" left="0" top="67" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="stmbase/embos/common/SEGGER_SYSVIEW.c" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="stmbase/embos/common/SEGGER_SYSVIEW_embOS.c" left="0" top="72" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="820" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/CANopenNode/CANopen.h" path="stmbase/CANopenNode/CANopen.c" left="0" top="772" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="293" useTextEdit="1" path="stmbase/embos/common/OS_Error.c" left="0" top="252" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="44" y="2303" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/src/main.cpp" path="stmbase/synhal32/synhal.h" left="0" top="2269" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="27" y="303" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/cube_can/CO_app_STM32.c" path="stmbase/cube_can/stm32f1xx_hal.c" left="0" top="303" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="5186" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/synhal32/syn_canopen.cpp" path="stmbase/cube_can/stm32f1xx_hal_can.c" left="0" top="5158" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="stmbase/cube_can/CO_driver_STM32.c" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="stmbase/synhal32/syn_timer.cpp" left="0" top="114" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="12" y="189" useTextEdit="1" path="stmbase/synhal32/syn_spi.cpp" left="0" top="142" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="42" y="206" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/src/main.cpp" path="stmbase/synhal32/syn_canopen.cpp" left="0" selected="1" top="819" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="10" y="124" useTextEdit="1" path="stmbase/drivers/as5600/as5600.h" left="0" top="77" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="311" useTextEdit="1" path="stmbase/embos/stm32f103c8/RTOSInit_STM32F1xx.c" left="0" top="288" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="15" y="28" useTextEdit="1" path="stmbase/CANopenNode/storage/CO_storage.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="2" y="57" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/synhal32/syn_canopen.cpp" path="stmbase/cube_can/CO_app_STM32.h" left="0" top="12" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="31" useTextEdit="1" path="stmbase/CANopenNode/301/CO_driver.h" left="0" top="16" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="27" y="520" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/CANopenNode/CANopen.c" path="stmbase/CANopenNode/CANopen.h" left="0" top="497" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="22" y="235" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/CANopenNode/301/CO_NMT_Heartbeat.c" path="stmbase/CANopenNode/301/CO_NMT_Heartbeat.h" left="0" top="223" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="52" y="131" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/CANopenNode/301/CO_NMT_Heartbeat.h" path="stmbase/CANopenNode/301/CO_NMT_Heartbeat.c" left="0" top="131" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="7" y="141" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/synhal32/syn_canopen.cpp" path="C:/Program Files/SEGGER/SEGGER Embedded Studio for ARM 7.30/include/stdio.h" left="0" top="114" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="164" useTextEdit="1" path="stmbase/embos/common/HardFaultHandler.S" left="0" top="122" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="25" y="240" useTextEdit="1" path="stmbase/embos/common/SEGGER_HardFaultHandler.c" left="0" top="210" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="stmbase/embos/stm32f103c8/STM32F103xx_Vectors.s" left="0" top="33" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="4" y="755" useTextEdit="1" path="stmbase/CANopenNode/301/CO_Emergency.c" left="0" top="703" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="12" y="554" useTextEdit="1" path="stmbase/CANopenNode/301/CO_SDOserver.c" left="0" top="502" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="56" y="160" useTextEdit="1" openedFrom="C:/Users/synsi/repos/stepper_segger/stmbase/CANopenNode/301/CO_SDOserver.c" path="stmbase/synhal32/CO_driver_target.h" left="0" top="119" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="493" useTextEdit="1" path="stmbase/CANopenNode/301/CO_config.h" left="0" top="444" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="5" y="87" useTextEdit="1" path="stmbase/cube_can/stm32f1xx_hal_def.h" left="0" top="55" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="18" y="679" useTextEdit="1" path="stmbase/cube_can/stm32f1xx_hal_can.h" left="0" top="629" codecName="Default"/>
  </Files>
  <EMStudioWindow activeProject="stepper_segger" fileDialogDefaultFilter="*" autoConnectTarget="J-Link" buildConfiguration="Debug" sessionSettings="" debugSearchFileMap="" fileDialogInitialDirectory="C:/Users/synsi/repos/stepper_segger/stmbase/synhal32" debugSearchPath="" autoConnectCapabilities="3711"/>
 </session>

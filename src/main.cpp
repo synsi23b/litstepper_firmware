@@ -6,7 +6,9 @@
 
 #include <stdio.h>
 #include "../stmbase/drivers/as5600/as5600.h"
-#include "../stmbase/drivers/tmc22xx.h"
+#include "../stmbase/drivers/tmc22xx/tmc22xx.h"
+
+//#include "CO_app_STM32.h"
 
 syn::Mutex mut;
 static void _Write(char const *s, int i)
@@ -26,6 +28,8 @@ static void print_hex(uint32_t val)
 AS5600 anglesens_1;
 AS5600 anglesens_2;
 AS5600 anglesens_3;
+
+
 
 
 class HPTask : public syn::Thread
@@ -95,37 +99,39 @@ public:
 };
 
 
-class LPTask : public syn::Thread
+class CANopenApp : public syn::Thread
 {
 public:
-  LPTask() : syn::Thread("LP_Task", 50, 256, 0)
+  CANopenApp() : syn::Thread("CAN_app", SYN_OS_PRIO_NORMAL, 200, _stack)
   {
   }
 
   void run()
   {
-    //anglesens_1.init(1, 10, false);
-    //anglesens_2.init(1, 10, true);
-    //anglesens_3.init(2, 10, false);
+    led_gr.init('a', 3);
+    led_gr.mode(syn::Gpio::out_push_pull);
+    led_rd.init('c', 13);
+    led_rd.mode(syn::Gpio::out_push_pull);
+
+    syn::CANopenNode::init(23, 500);
 
     while (1)
     {
-    //  uint16_t a, b, c;
-    //  anglesens_1.update();
-    //  anglesens_2.update();
-    //  anglesens_3.update();
-    //  a = anglesens_1.angle();
-    //  b = anglesens_2.angle();
-    //  c = anglesens_3.angle();
-    //  printf("%d %d %d\n", a, b, c);
-      sleep(100);
+      syn::CANopenNode::process(led_gr, led_rd);
+      sleep(1);
     }
   }
+private:
+  syn::Gpio led_gr;
+  syn::Gpio led_rd;
+  uint32_t _stack[200];
 };
 
 
 HPTask hptask;
-LPTask lptask;
+//LPTask lptask;
+CANopenApp cantask;
+
 
 int main(void)
 {
@@ -133,8 +139,10 @@ int main(void)
   // also start the usb-synrpc handler
   //packethandler.start();
 
-  hptask.start();
-  lptask.start();
+  uint32_t fsize = *((uint32_t*)FLASHSIZE_BASE);
+
+  //hptask.start();
+  cantask.start();
 
   mut.init();
   /* Start scheduler */
