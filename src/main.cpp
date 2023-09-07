@@ -1,22 +1,11 @@
 #include <synhal.h>
 
-// uncomment when using usb-synrpc
-//#include "synrpc_usbcon.h"
-//syn::UsbRpc::Handler packethandler;
 
 #include <stdio.h>
 #include "../stmbase/drivers/as5600/as5600.h"
 #include "../stmbase/drivers/tmc22xx/tmc22xx.h"
 
-//#include "CO_app_STM32.h"
 
-syn::Mutex mut;
-static void _Write(char const *s, int i)
-{
-  mut.lock();
-  printf(s, i);
-  mut.unlock();
-}
 
 static void print_hex(uint32_t val)
 {
@@ -30,6 +19,8 @@ AS5600 anglesens_2;
 AS5600 anglesens_3;
 
 
+syn::Gpio led_test;
+
 
 
 class HPTask : public syn::Thread
@@ -41,56 +32,57 @@ public:
 
   void run()
   {
-    uint8_t data[5];
-    uint8_t d2[5];
-    for(uint16_t x = 0; x < 5; ++x)
-    {
-      data[x] = x;
-    }
+    //uint8_t data[5];
+    //uint8_t d2[5];
+    //for(uint16_t x = 0; x < 5; ++x)
+    //{
+    //  data[x] = x;
+    //}
 
-    Tmc22xx tmc;
+    //Tmc22xx tmc;
 
-    {
-      syn::Gpio enn, dir, step;
-      dir.init('b', 12);
-      enn.init('b', 13);
-      step.init('a', 8);
-      tmc.init(enn, dir, step, 1, 1, 2, 0);
-    }
+    //{
+    //  syn::Gpio enn, dir, step;
+    //  dir.init('b', 12);
+    //  enn.init('b', 13);
+    //  step.init('a', 8);
+    //  tmc.init(enn, dir, step, 1, 1, 2, 0);
+    //}
 
-    tmc.set_speed(40000);
-    tmc.enable(true);
+    //tmc.set_speed(40000);
+    //tmc.enable(true);
 
-      uint32_t val;
-      bool suc;
+    //  uint32_t val;
+    //  bool suc;
       
-      suc = tmc.r_gconf(val);
-      printf("gcf: ");
-      print_hex(val);
-      sleep(25);
+    //  suc = tmc.r_gconf(val);
+    //  printf("gcf: ");
+    //  print_hex(val);
+    //  sleep(25);
 
-      suc = tmc.r_otp_bits(val);
-      printf("opt: ");
-      print_hex(val);
-      sleep(25);
+    //  suc = tmc.r_otp_bits(val);
+    //  printf("opt: ");
+    //  print_hex(val);
+    //  sleep(25);
 
-      suc = tmc.r_status(val);
-      printf("sta: ");
-      print_hex(val);
-      if(val != 0)
-        tmc.clear_status(val);
-      sleep(25);
+    //  suc = tmc.r_status(val);
+    //  printf("sta: ");
+    //  print_hex(val);
+    //  if(val != 0)
+    //    tmc.clear_status(val);
+    //  sleep(25);
 
-      suc = tmc.r_ifcnt(val);
-      printf("ifc: ");
-      print_hex(val);
-      sleep(250);
+    //  suc = tmc.r_ifcnt(val);
+    //  printf("ifc: ");
+    //  print_hex(val);
+    //  sleep(250);
 
     while (1)
     {
-      suc = tmc.r_sg_result(val);
-      printf("sg: %d\n", val);
-      sleep(25);
+      //suc = tmc.r_sg_result(val);
+      //printf("sg: %d\n", val);
+      sleep(250);
+      led_test.toggle();
     }
   }
 
@@ -128,6 +120,10 @@ private:
 };
 
 
+
+
+
+
 HPTask hptask;
 //LPTask lptask;
 CANopenApp cantask;
@@ -135,16 +131,16 @@ CANopenApp cantask;
 
 int main(void)
 {
+  // initialize System and RTOS
   syn::System::init();
-  // also start the usb-synrpc handler
-  //packethandler.start();
 
-  uint32_t fsize = *((uint32_t*)FLASHSIZE_BASE);
+  led_test.init('a', 8);
+  led_test.mode(syn::Gpio::out_push_pull);
 
-  //hptask.start();
+  // start all Tasks, will run after System::spin()
+  hptask.start();
   cantask.start();
 
-  mut.init();
   /* Start scheduler */
   syn::System::spin();
   /* We should never get here as control is now taken by the scheduler */
