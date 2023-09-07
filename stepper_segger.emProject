@@ -45,7 +45,7 @@
       c_additional_options="-Wall;-Wextra;-Wunused-variable;-Wuninitialized;-Wmissing-field-initializers;-Wundef;-ffunction-sections;-fdata-sections"
       c_only_additional_options=""
       c_preprocessor_definitions="SYSVIEW_DEVICE_NAME=&quot;STM32F103C8&quot;;SYSVIEW_RAM_BASE=0x20000000;USE_RTT=1;STM32F103xB;STM32F10X_MD;__STM32F1xx_FAMILY;__STM32F103_SUBFAMILY;ARM_MATH_CM3;FLASH_PLACEMENT=1;CO_USE_GLOBALS"
-      c_user_include_directories="$(ProjectDir)/stmbase/embos/common;$(ProjectDir)/stmbase/embos/stm32f103c8;$(ProjectDir)/stmbase/synhal32;$(ProjectDir)/stmbase/CANopenNode;$(ProjectDir)/stmbase/cube_can"
+      c_user_include_directories="$(ProjectDir)/stmbase/embos/common;$(ProjectDir)/stmbase/embos/stm32f103c8;$(ProjectDir)/stmbase/synhal32;$(ProjectDir)/stmbase/CANopenNode;$(ProjectDir)/stmbase/cube_can;$(ProjectDir)/src"
       debug_register_definition_file="$(ProjectDir)/stmbase/embos/stm32f103c8/STM32F103xx_Registers.xml"
       debug_target_connection="J-Link"
       debug_threads_script="$(ProjectDir)/stmbase/embos/embOSPluginSES.js"
@@ -66,22 +66,10 @@
       recurse="Yes">
       <configuration Name="Debug" gcc_optimization_level="Level 2 balanced" />
     </folder>
-    <folder
-      Name="cube_can"
-      exclude=""
-      filter=""
-      path="stmbase/cube_can"
-      recurse="No">
-      <configuration Name="Debug" gcc_optimization_level="Level 0" />
-    </folder>
     <folder Name="drivers">
       <file file_name="stmbase/drivers/as5600/as5600.h" />
     </folder>
-    <folder Name="src">
-      <file file_name="src/main.cpp" />
-      <file file_name="src/synhal_cfg.h" />
-      <file file_name="src/synhal_isr.h" />
-    </folder>
+    <folder Name="src" exclude="" filter="" path="src" recurse="No" />
     <folder
       Name="synhal"
       exclude=""
