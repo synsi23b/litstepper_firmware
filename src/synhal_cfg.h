@@ -29,6 +29,7 @@
 #define SYN_I2C_ENABLE_DYN_REMAP  1
 #define SYN_USART_1_REMAP   0
 #define SYN_CAN_1_REMAP     0
+#define SYN_CAN_USE_TIMER   4
 
 // define irq types
 // 0 -> off
@@ -43,7 +44,7 @@
 #define SYN_TIMER_1_RAMP_MODE 256
 #define SYN_TIMER_2_RAMP_MODE 256
 #define SYN_TIMER_3_RAMP_MODE 256
-#define SYN_TIMER_4_RAMP_MODE 256
+#define SYN_TIMER_4_RAMP_MODE 0
 
 #define SYN_EXTI_TYPE_0   0
 #define SYN_EXTI_TYPE_1   0

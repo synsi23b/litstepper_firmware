@@ -59,11 +59,14 @@
       c_preprocessor_definitions="SEGGER_SYSVIEW_START_ON_INIT" />
     <folder
       Name="canopen_node"
-      exclude="example"
+      exclude="example;CO_config.h"
       filter=""
       path="stmbase/CANopenNode"
       recurse="Yes">
       <configuration Name="Debug" gcc_optimization_level="Level 2 balanced" />
+      <configuration
+        Name="Common"
+        gcc_optimization_level="Level 2 balanced" />
     </folder>
     <folder Name="drivers">
       <file file_name="stmbase/drivers/as5600/as5600.h" />

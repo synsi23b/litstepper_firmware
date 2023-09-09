@@ -90,11 +90,14 @@ public:
   syn::Usart usart;
 };
 
-
+// Lowest priority thread
+// process potentially long running CAN tasks
+// wake up higher priority threads if neccessairy
+// can do application code after call to process
 class CANopenApp : public syn::Thread
 {
 public:
-  CANopenApp() : syn::Thread("CAN_app", SYN_OS_PRIO_NORMAL, 200, _stack)
+  CANopenApp() : syn::Thread("CAN_app", SYN_OS_PRIO_LOW, 200, _stack)
   {
   }
 
@@ -110,7 +113,6 @@ public:
     while (1)
     {
       syn::CANopenNode::process(led_gr, led_rd);
-      sleep(1);
     }
   }
 private:
@@ -126,7 +128,7 @@ private:
 
 HPTask hptask;
 //LPTask lptask;
-CANopenApp cantask;
+CANopenApp canprocess;
 
 
 int main(void)
@@ -139,7 +141,7 @@ int main(void)
 
   // start all Tasks, will run after System::spin()
   hptask.start();
-  cantask.start();
+  canprocess.start();
 
   /* Start scheduler */
   syn::System::spin();

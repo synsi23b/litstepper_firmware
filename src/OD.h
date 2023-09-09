@@ -16,7 +16,7 @@
 
         Created:      07/09/2023 19:43:13
         Created By:   
-        Modified:     07/09/2023 19:47:02
+        Modified:     09/09/2023 10:52:46
         Modified By:  
 
     Device Info:
@@ -40,7 +40,6 @@
 #define OD_CNT_STORAGE 1
 #define OD_CNT_TIME 1
 #define OD_CNT_EM_PROD 1
-#define OD_CNT_HB_CONS 1
 #define OD_CNT_HB_PROD 1
 #define OD_CNT_SDO_SRV 1
 #define OD_CNT_SDO_CLI 1
@@ -54,7 +53,6 @@
 #define OD_CNT_ARR_1003 16
 #define OD_CNT_ARR_1010 4
 #define OD_CNT_ARR_1011 4
-#define OD_CNT_ARR_1016 8
 
 
 /*******************************************************************************
@@ -68,8 +66,6 @@ typedef struct {
     uint32_t x1012_COB_IDTimeStampObject;
     uint32_t x1014_COB_ID_EMCY;
     uint16_t x1015_inhibitTimeEMCY;
-    uint8_t x1016_consumerHeartbeatTime_sub0;
-    uint32_t x1016_consumerHeartbeatTime[OD_CNT_ARR_1016];
     uint16_t x1017_producerHeartbeatTime;
     struct {
         uint8_t highestSub_indexSupported;
@@ -274,28 +270,27 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1012 &OD->list[8]
 #define OD_ENTRY_H1014 &OD->list[9]
 #define OD_ENTRY_H1015 &OD->list[10]
-#define OD_ENTRY_H1016 &OD->list[11]
-#define OD_ENTRY_H1017 &OD->list[12]
-#define OD_ENTRY_H1018 &OD->list[13]
-#define OD_ENTRY_H1019 &OD->list[14]
-#define OD_ENTRY_H1200 &OD->list[15]
-#define OD_ENTRY_H1280 &OD->list[16]
-#define OD_ENTRY_H1400 &OD->list[17]
-#define OD_ENTRY_H1401 &OD->list[18]
-#define OD_ENTRY_H1402 &OD->list[19]
-#define OD_ENTRY_H1403 &OD->list[20]
-#define OD_ENTRY_H1600 &OD->list[21]
-#define OD_ENTRY_H1601 &OD->list[22]
-#define OD_ENTRY_H1602 &OD->list[23]
-#define OD_ENTRY_H1603 &OD->list[24]
-#define OD_ENTRY_H1800 &OD->list[25]
-#define OD_ENTRY_H1801 &OD->list[26]
-#define OD_ENTRY_H1802 &OD->list[27]
-#define OD_ENTRY_H1803 &OD->list[28]
-#define OD_ENTRY_H1A00 &OD->list[29]
-#define OD_ENTRY_H1A01 &OD->list[30]
-#define OD_ENTRY_H1A02 &OD->list[31]
-#define OD_ENTRY_H1A03 &OD->list[32]
+#define OD_ENTRY_H1017 &OD->list[11]
+#define OD_ENTRY_H1018 &OD->list[12]
+#define OD_ENTRY_H1019 &OD->list[13]
+#define OD_ENTRY_H1200 &OD->list[14]
+#define OD_ENTRY_H1280 &OD->list[15]
+#define OD_ENTRY_H1400 &OD->list[16]
+#define OD_ENTRY_H1401 &OD->list[17]
+#define OD_ENTRY_H1402 &OD->list[18]
+#define OD_ENTRY_H1403 &OD->list[19]
+#define OD_ENTRY_H1600 &OD->list[20]
+#define OD_ENTRY_H1601 &OD->list[21]
+#define OD_ENTRY_H1602 &OD->list[22]
+#define OD_ENTRY_H1603 &OD->list[23]
+#define OD_ENTRY_H1800 &OD->list[24]
+#define OD_ENTRY_H1801 &OD->list[25]
+#define OD_ENTRY_H1802 &OD->list[26]
+#define OD_ENTRY_H1803 &OD->list[27]
+#define OD_ENTRY_H1A00 &OD->list[28]
+#define OD_ENTRY_H1A01 &OD->list[29]
+#define OD_ENTRY_H1A02 &OD->list[30]
+#define OD_ENTRY_H1A03 &OD->list[31]
 
 
 /*******************************************************************************
@@ -312,28 +307,27 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1012_COB_IDTimeStampObject &OD->list[8]
 #define OD_ENTRY_H1014_COB_ID_EMCY &OD->list[9]
 #define OD_ENTRY_H1015_inhibitTimeEMCY &OD->list[10]
-#define OD_ENTRY_H1016_consumerHeartbeatTime &OD->list[11]
-#define OD_ENTRY_H1017_producerHeartbeatTime &OD->list[12]
-#define OD_ENTRY_H1018_identity &OD->list[13]
-#define OD_ENTRY_H1019_synchronousCounterOverflowValue &OD->list[14]
-#define OD_ENTRY_H1200_SDOServerParameter &OD->list[15]
-#define OD_ENTRY_H1280_SDOClientParameter &OD->list[16]
-#define OD_ENTRY_H1400_RPDOCommunicationParameter &OD->list[17]
-#define OD_ENTRY_H1401_RPDOCommunicationParameter &OD->list[18]
-#define OD_ENTRY_H1402_RPDOCommunicationParameter &OD->list[19]
-#define OD_ENTRY_H1403_RPDOCommunicationParameter &OD->list[20]
-#define OD_ENTRY_H1600_RPDOMappingParameter &OD->list[21]
-#define OD_ENTRY_H1601_RPDOMappingParameter &OD->list[22]
-#define OD_ENTRY_H1602_RPDOMappingParameter &OD->list[23]
-#define OD_ENTRY_H1603_RPDOMappingParameter &OD->list[24]
-#define OD_ENTRY_H1800_TPDOCommunicationParameter &OD->list[25]
-#define OD_ENTRY_H1801_TPDOCommunicationParameter &OD->list[26]
-#define OD_ENTRY_H1802_TPDOCommunicationParameter &OD->list[27]
-#define OD_ENTRY_H1803_TPDOCommunicationParameter &OD->list[28]
-#define OD_ENTRY_H1A00_TPDOMappingParameter &OD->list[29]
-#define OD_ENTRY_H1A01_TPDOMappingParameter &OD->list[30]
-#define OD_ENTRY_H1A02_TPDOMappingParameter &OD->list[31]
-#define OD_ENTRY_H1A03_TPDOMappingParameter &OD->list[32]
+#define OD_ENTRY_H1017_producerHeartbeatTime &OD->list[11]
+#define OD_ENTRY_H1018_identity &OD->list[12]
+#define OD_ENTRY_H1019_synchronousCounterOverflowValue &OD->list[13]
+#define OD_ENTRY_H1200_SDOServerParameter &OD->list[14]
+#define OD_ENTRY_H1280_SDOClientParameter &OD->list[15]
+#define OD_ENTRY_H1400_RPDOCommunicationParameter &OD->list[16]
+#define OD_ENTRY_H1401_RPDOCommunicationParameter &OD->list[17]
+#define OD_ENTRY_H1402_RPDOCommunicationParameter &OD->list[18]
+#define OD_ENTRY_H1403_RPDOCommunicationParameter &OD->list[19]
+#define OD_ENTRY_H1600_RPDOMappingParameter &OD->list[20]
+#define OD_ENTRY_H1601_RPDOMappingParameter &OD->list[21]
+#define OD_ENTRY_H1602_RPDOMappingParameter &OD->list[22]
+#define OD_ENTRY_H1603_RPDOMappingParameter &OD->list[23]
+#define OD_ENTRY_H1800_TPDOCommunicationParameter &OD->list[24]
+#define OD_ENTRY_H1801_TPDOCommunicationParameter &OD->list[25]
+#define OD_ENTRY_H1802_TPDOCommunicationParameter &OD->list[26]
+#define OD_ENTRY_H1803_TPDOCommunicationParameter &OD->list[27]
+#define OD_ENTRY_H1A00_TPDOMappingParameter &OD->list[28]
+#define OD_ENTRY_H1A01_TPDOMappingParameter &OD->list[29]
+#define OD_ENTRY_H1A02_TPDOMappingParameter &OD->list[30]
+#define OD_ENTRY_H1A03_TPDOMappingParameter &OD->list[31]
 
 
 /*******************************************************************************
@@ -343,7 +337,7 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_INIT_CONFIG(config) {\
     (config).CNT_NMT = OD_CNT_NMT;\
     (config).ENTRY_H1017 = OD_ENTRY_H1017;\
-    (config).CNT_HB_CONS = OD_CNT_HB_CONS;\
+    (config).CNT_HB_CONS = 0;\
     (config).CNT_ARR_1016 = OD_CNT_ARR_1016;\
     (config).ENTRY_H1016 = OD_ENTRY_H1016;\
     (config).CNT_EM = OD_CNT_EM;\
