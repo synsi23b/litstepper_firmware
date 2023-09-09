@@ -15,7 +15,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-09-09" fileModificationTime="10:52:46.2425926+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-09-09" fileModificationTime="14:12:31.1144477+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <q1:DeviceIdentity>
         <q1:vendorName></q1:vendorName>
         <q1:vendorID></q1:vendorID>
@@ -79,6 +79,10 @@
           <q1:array name="Error behavior object" uniqueID="UID_ARR_1029">
             <q1:subrange lowerLimit="0" upperLimit="2" />
             <USINT />
+          </q1:array>
+          <q1:array name="InterpolationTime" uniqueID="UID_ARR_60C0">
+            <q1:subrange lowerLimit="0" upperLimit="2" />
+            <SINT />
           </q1:array>
           <q1:struct name="Identity" uniqueID="UID_REC_1018">
             <q1:varDeclaration name="Highest sub-index supported" uniqueID="UID_RECSUB_101800">
@@ -2221,6 +2225,44 @@
             <UDINT />
             <q1:defaultValue value="0x00000000" />
           </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_6081" access="readWrite">
+            <label lang="en">VelocityOffset</label>
+            <INT />
+            <q1:defaultValue value="0" />
+            <q1:property name="CO_countLabel" value="CIA402" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_6083" access="readWrite">
+            <label lang="en">Unknown</label>
+            <INT />
+            <q1:defaultValue value="0" />
+            <q1:property name="CO_countLabel" value="CIA402" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_60C0">
+            <label lang="en">InterpolationTime</label>
+            <q1:dataTypeIDRef uniqueIDRef="UID_ARR_60C0" />
+            <q1:property name="CO_countLabel" value="CIA402" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_SUB_60C000">
+            <label lang="en">Highest sub-index supported</label>
+            <USINT />
+            <q1:defaultValue value="0x02" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_SUB_60C001" access="readWrite">
+            <description lang="en">Interpolationszeit Mantisse
+0 ... [1] ... 127</description>
+            <SINT />
+            <q1:defaultValue value="1" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_SUB_60C002" access="readWrite">
+            <description lang="en">Interpolationszeit Exponent
+
+unsigned integeger, interpreted as signed one
+
+t = 0x60C2:001 x 10^0x60C2:002
+t = 1x10^-3 s = 0.001s = 1ms</description>
+            <SINT />
+            <q1:defaultValue value="-3" />
+          </q1:parameter>
         </q1:parameterList>
       </q1:ApplicationProcess>
     </ProfileBody>
@@ -2238,7 +2280,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-09-09" fileModificationTime="10:52:46.2425926+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-09-09" fileModificationTime="14:12:31.1144477+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <ApplicationLayers>
         <q2:CANopenObjectList>
           <CANopenObject index="1000" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_1000" />
@@ -2541,6 +2583,13 @@
             <CANopenSubObject subIndex="06" name="Application object 6" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0406" />
             <CANopenSubObject subIndex="07" name="Application object 7" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0407" />
             <CANopenSubObject subIndex="08" name="Application object 8" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0408" />
+          </CANopenObject>
+          <CANopenObject index="6081" name="VelocityOffset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_6081" />
+          <CANopenObject index="6083" name="Unknown" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_6083" />
+          <CANopenObject index="60C0" name="InterpolationTime" objectType="8" uniqueIDRef="UID_OBJ_60C0" subNumber="3">
+            <CANopenSubObject subIndex="00" name="Highest sub-index supported" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_60C000" />
+            <CANopenSubObject subIndex="01" name="Mantisse" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_60C001" />
+            <CANopenSubObject subIndex="02" name="Exponent" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_60C002" />
           </CANopenObject>
         </q2:CANopenObjectList>
         <dummyUsage>

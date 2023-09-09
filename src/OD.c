@@ -199,7 +199,11 @@ OD_ATTR_RAM OD_RAM_t OD_RAM = {
         .highestSub_indexSupported = 0x02,
         .COB_IDClientToServerRx = 0x00000600,
         .COB_IDServerToClientTx = 0x00000580
-    }
+    },
+    .x6081_velocityOffset = 0,
+    .x6083_unknown = 0,
+    .x60C0_interpolationTime_sub0 = 0x02,
+    .x60C0_interpolationTime = {1, -3}
 };
 
 
@@ -240,6 +244,9 @@ typedef struct {
     OD_obj_record_t o_1A01_TPDOMappingParameter[9];
     OD_obj_record_t o_1A02_TPDOMappingParameter[9];
     OD_obj_record_t o_1A03_TPDOMappingParameter[9];
+    OD_obj_var_t o_6081_velocityOffset;
+    OD_obj_var_t o_6083_unknown;
+    OD_obj_array_t o_60C0_interpolationTime;
 } ODObjs_t;
 
 static CO_PROGMEM ODObjs_t ODObjs = {
@@ -1098,6 +1105,24 @@ static CO_PROGMEM ODObjs_t ODObjs = {
             .attribute = ODA_SDO_RW | ODA_MB,
             .dataLength = 4
         }
+    },
+    .o_6081_velocityOffset = {
+        .dataOrig = &OD_RAM.x6081_velocityOffset,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 2
+    },
+    .o_6083_unknown = {
+        .dataOrig = &OD_RAM.x6083_unknown,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 2
+    },
+    .o_60C0_interpolationTime = {
+        .dataOrig0 = &OD_RAM.x60C0_interpolationTime_sub0,
+        .dataOrig = &OD_RAM.x60C0_interpolationTime[0],
+        .attribute0 = ODA_SDO_R,
+        .attribute = ODA_SDO_RW,
+        .dataElementLength = 1,
+        .dataElementSizeof = sizeof(int8_t)
     }
 };
 
@@ -1138,6 +1163,9 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x1A01, 0x09, ODT_REC, &ODObjs.o_1A01_TPDOMappingParameter, NULL},
     {0x1A02, 0x09, ODT_REC, &ODObjs.o_1A02_TPDOMappingParameter, NULL},
     {0x1A03, 0x09, ODT_REC, &ODObjs.o_1A03_TPDOMappingParameter, NULL},
+    {0x6081, 0x01, ODT_VAR, &ODObjs.o_6081_velocityOffset, NULL},
+    {0x6083, 0x01, ODT_VAR, &ODObjs.o_6083_unknown, NULL},
+    {0x60C0, 0x03, ODT_ARR, &ODObjs.o_60C0_interpolationTime, NULL},
     {0x0000, 0x00, 0, NULL, NULL}
 };
 

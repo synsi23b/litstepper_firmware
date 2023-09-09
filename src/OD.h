@@ -16,7 +16,7 @@
 
         Created:      07/09/2023 19:43:13
         Created By:   
-        Modified:     09/09/2023 10:52:46
+        Modified:     09/09/2023 14:12:31
         Modified By:  
 
     Device Info:
@@ -45,6 +45,7 @@
 #define OD_CNT_SDO_CLI 1
 #define OD_CNT_RPDO 4
 #define OD_CNT_TPDO 4
+#define OD_CNT_CIA402 3
 
 
 /*******************************************************************************
@@ -53,6 +54,7 @@
 #define OD_CNT_ARR_1003 16
 #define OD_CNT_ARR_1010 4
 #define OD_CNT_ARR_1011 4
+#define OD_CNT_ARR_60C0 2
 
 
 /*******************************************************************************
@@ -238,6 +240,10 @@ typedef struct {
         uint32_t COB_IDClientToServerRx;
         uint32_t COB_IDServerToClientTx;
     } x1200_SDOServerParameter;
+    int16_t x6081_velocityOffset;
+    int16_t x6083_unknown;
+    uint8_t x60C0_interpolationTime_sub0;
+    int8_t x60C0_interpolationTime[OD_CNT_ARR_60C0];
 } OD_RAM_t;
 
 #ifndef OD_ATTR_PERSIST_COMM
@@ -291,6 +297,9 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1A01 &OD->list[29]
 #define OD_ENTRY_H1A02 &OD->list[30]
 #define OD_ENTRY_H1A03 &OD->list[31]
+#define OD_ENTRY_H6081 &OD->list[32]
+#define OD_ENTRY_H6083 &OD->list[33]
+#define OD_ENTRY_H60C0 &OD->list[34]
 
 
 /*******************************************************************************
@@ -328,6 +337,9 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1A01_TPDOMappingParameter &OD->list[29]
 #define OD_ENTRY_H1A02_TPDOMappingParameter &OD->list[30]
 #define OD_ENTRY_H1A03_TPDOMappingParameter &OD->list[31]
+#define OD_ENTRY_H6081_velocityOffset &OD->list[32]
+#define OD_ENTRY_H6083_unknown &OD->list[33]
+#define OD_ENTRY_H60C0_interpolationTime &OD->list[34]
 
 
 /*******************************************************************************
