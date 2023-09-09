@@ -16,7 +16,7 @@
 
         Created:      07/09/2023 19:43:13
         Created By:   
-        Modified:     09/09/2023 14:12:31
+        Modified:     10/09/2023 00:14:07
         Modified By:  
 
     Device Info:
@@ -45,7 +45,6 @@
 #define OD_CNT_SDO_CLI 1
 #define OD_CNT_RPDO 4
 #define OD_CNT_TPDO 4
-#define OD_CNT_CIA402 3
 
 
 /*******************************************************************************
@@ -54,7 +53,6 @@
 #define OD_CNT_ARR_1003 16
 #define OD_CNT_ARR_1010 4
 #define OD_CNT_ARR_1011 4
-#define OD_CNT_ARR_60C0 2
 
 
 /*******************************************************************************
@@ -240,10 +238,21 @@ typedef struct {
         uint32_t COB_IDClientToServerRx;
         uint32_t COB_IDServerToClientTx;
     } x1200_SDOServerParameter;
-    int16_t x6081_velocityOffset;
-    int16_t x6083_unknown;
-    uint8_t x60C0_interpolationTime_sub0;
-    int8_t x60C0_interpolationTime[OD_CNT_ARR_60C0];
+    uint16_t x6041_controlWord;
+    uint16_t x6042_statusWord;
+    int8_t x6061_modesOfOperation;
+    int8_t x6062_modesOfOperationDisplay;
+    int32_t x6065_positionActualValue;
+    int32_t x606D_velocityActualValue;
+    int32_t x607B_targetPosition;
+    uint32_t x6082_profileVelocity;
+    uint32_t x6084_profileAcceleration;
+    struct {
+        uint8_t numberOfElements;
+        uint8_t interpolationTimePeriodValue;
+        int8_t interpolationTimeIndex;
+    } x60C3_interpolationTimePeriod;
+    int32_t x6100_targetVelocity;
 } OD_RAM_t;
 
 #ifndef OD_ATTR_PERSIST_COMM
@@ -297,9 +306,17 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1A01 &OD->list[29]
 #define OD_ENTRY_H1A02 &OD->list[30]
 #define OD_ENTRY_H1A03 &OD->list[31]
-#define OD_ENTRY_H6081 &OD->list[32]
-#define OD_ENTRY_H6083 &OD->list[33]
-#define OD_ENTRY_H60C0 &OD->list[34]
+#define OD_ENTRY_H6041 &OD->list[32]
+#define OD_ENTRY_H6042 &OD->list[33]
+#define OD_ENTRY_H6061 &OD->list[34]
+#define OD_ENTRY_H6062 &OD->list[35]
+#define OD_ENTRY_H6065 &OD->list[36]
+#define OD_ENTRY_H606D &OD->list[37]
+#define OD_ENTRY_H607B &OD->list[38]
+#define OD_ENTRY_H6082 &OD->list[39]
+#define OD_ENTRY_H6084 &OD->list[40]
+#define OD_ENTRY_H60C3 &OD->list[41]
+#define OD_ENTRY_H6100 &OD->list[42]
 
 
 /*******************************************************************************
@@ -337,9 +354,17 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1A01_TPDOMappingParameter &OD->list[29]
 #define OD_ENTRY_H1A02_TPDOMappingParameter &OD->list[30]
 #define OD_ENTRY_H1A03_TPDOMappingParameter &OD->list[31]
-#define OD_ENTRY_H6081_velocityOffset &OD->list[32]
-#define OD_ENTRY_H6083_unknown &OD->list[33]
-#define OD_ENTRY_H60C0_interpolationTime &OD->list[34]
+#define OD_ENTRY_H6041_controlWord &OD->list[32]
+#define OD_ENTRY_H6042_statusWord &OD->list[33]
+#define OD_ENTRY_H6061_modesOfOperation &OD->list[34]
+#define OD_ENTRY_H6062_modesOfOperationDisplay &OD->list[35]
+#define OD_ENTRY_H6065_positionActualValue &OD->list[36]
+#define OD_ENTRY_H606D_velocityActualValue &OD->list[37]
+#define OD_ENTRY_H607B_targetPosition &OD->list[38]
+#define OD_ENTRY_H6082_profileVelocity &OD->list[39]
+#define OD_ENTRY_H6084_profileAcceleration &OD->list[40]
+#define OD_ENTRY_H60C3_interpolationTimePeriod &OD->list[41]
+#define OD_ENTRY_H6100_targetVelocity &OD->list[42]
 
 
 /*******************************************************************************

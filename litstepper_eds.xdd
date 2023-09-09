@@ -15,7 +15,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-09-09" fileModificationTime="14:12:31.1144477+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-09-10" fileModificationTime="00:14:07.4541803+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <q1:DeviceIdentity>
         <q1:vendorName></q1:vendorName>
         <q1:vendorID></q1:vendorID>
@@ -58,7 +58,7 @@
           </q1:array>
           <q1:array name="Consumer heartbeat time" uniqueID="UID_ARR_1016">
             <q1:subrange lowerLimit="0" upperLimit="0" />
-            <UDINT />
+            <USINT />
           </q1:array>
           <q1:array name="Verify configuration" uniqueID="UID_ARR_1020">
             <q1:subrange lowerLimit="0" upperLimit="2" />
@@ -79,10 +79,6 @@
           <q1:array name="Error behavior object" uniqueID="UID_ARR_1029">
             <q1:subrange lowerLimit="0" upperLimit="2" />
             <USINT />
-          </q1:array>
-          <q1:array name="InterpolationTime" uniqueID="UID_ARR_60C0">
-            <q1:subrange lowerLimit="0" upperLimit="2" />
-            <SINT />
           </q1:array>
           <q1:struct name="Identity" uniqueID="UID_REC_1018">
             <q1:varDeclaration name="Highest sub-index supported" uniqueID="UID_RECSUB_101800">
@@ -626,6 +622,17 @@
             </q1:varDeclaration>
             <q1:varDeclaration name="Application object 8" uniqueID="UID_RECSUB_1A0408">
               <UDINT />
+            </q1:varDeclaration>
+          </q1:struct>
+          <q1:struct name="Interpolation time period" uniqueID="UID_REC_60C3">
+            <q1:varDeclaration name="Number of elements" uniqueID="UID_RECSUB_60C300">
+              <USINT />
+            </q1:varDeclaration>
+            <q1:varDeclaration name="Interpolation time period value" uniqueID="UID_RECSUB_60C301">
+              <USINT />
+            </q1:varDeclaration>
+            <q1:varDeclaration name="Interpolation time index" uniqueID="UID_RECSUB_60C302">
+              <SINT />
             </q1:varDeclaration>
           </q1:struct>
         </q1:dataTypeList>
@@ -2225,43 +2232,104 @@
             <UDINT />
             <q1:defaultValue value="0x00000000" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6081" access="readWrite">
-            <label lang="en">VelocityOffset</label>
-            <INT />
-            <q1:defaultValue value="0" />
-            <q1:property name="CO_countLabel" value="CIA402" />
+          <q1:parameter uniqueID="UID_OBJ_6041" access="readWriteOutput">
+            <label lang="en">Control word</label>
+            <UINT />
+            <q1:allowedValues>
+              <q1:range>
+                <minValue value="0" />
+                <maxValue value="65535" />
+              </q1:range>
+            </q1:allowedValues>
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6083" access="readWrite">
-            <label lang="en">Unknown</label>
-            <INT />
-            <q1:defaultValue value="0" />
-            <q1:property name="CO_countLabel" value="CIA402" />
+          <q1:parameter uniqueID="UID_OBJ_6042">
+            <label lang="en">Status word</label>
+            <UINT />
+            <q1:allowedValues>
+              <q1:range>
+                <minValue value="0" />
+                <maxValue value="65535" />
+              </q1:range>
+            </q1:allowedValues>
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_60C0">
-            <label lang="en">InterpolationTime</label>
-            <q1:dataTypeIDRef uniqueIDRef="UID_ARR_60C0" />
-            <q1:property name="CO_countLabel" value="CIA402" />
+          <q1:parameter uniqueID="UID_OBJ_6061" access="readWriteOutput">
+            <label lang="en">Modes of Operation</label>
+            <SINT />
+            <q1:allowedValues>
+              <q1:range>
+                <minValue value="-128" />
+                <maxValue value="127" />
+              </q1:range>
+            </q1:allowedValues>
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_60C000">
-            <label lang="en">Highest sub-index supported</label>
+          <q1:parameter uniqueID="UID_OBJ_6062">
+            <label lang="en">Modes of Operation Display</label>
+            <SINT />
+            <q1:allowedValues>
+              <q1:range>
+                <minValue value="-128" />
+                <maxValue value="127" />
+              </q1:range>
+            </q1:allowedValues>
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_6065">
+            <label lang="en">Position actual value</label>
+            <DINT />
+            <q1:allowedValues>
+              <q1:range>
+                <minValue value="-2147483648" />
+                <maxValue value="2147483647" />
+              </q1:range>
+            </q1:allowedValues>
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_606D">
+            <label lang="en">Velocity actual value</label>
+            <DINT />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_607B" access="readWriteOutput">
+            <label lang="en">Target position</label>
+            <DINT />
+            <q1:allowedValues>
+              <q1:range>
+                <minValue value="-2147483648" />
+                <maxValue value="2147483647" />
+              </q1:range>
+            </q1:allowedValues>
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_6082" access="readWriteOutput">
+            <label lang="en">Profile velocity</label>
+            <UDINT />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_6084" access="readWriteOutput">
+            <label lang="en">Profile acceleration</label>
+            <UDINT />
+            <q1:allowedValues>
+              <q1:range>
+                <minValue value="0" />
+                <maxValue value="4294967295" />
+              </q1:range>
+            </q1:allowedValues>
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_60C3">
+            <label lang="en">Interpolation time period</label>
+            <q1:dataTypeIDRef uniqueIDRef="UID_REC_60C3" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_SUB_60C300">
+            <label lang="en">Number of elements</label>
             <USINT />
-            <q1:defaultValue value="0x02" />
+            <q1:defaultValue value="2" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_60C001" access="readWrite">
-            <description lang="en">Interpolationszeit Mantisse
-0 ... [1] ... 127</description>
-            <SINT />
-            <q1:defaultValue value="1" />
+          <q1:parameter uniqueID="UID_SUB_60C301" access="readWriteOutput">
+            <label lang="en">Interpolation time period value</label>
+            <USINT />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_60C002" access="readWrite">
-            <description lang="en">Interpolationszeit Exponent
-
-unsigned integeger, interpreted as signed one
-
-t = 0x60C2:001 x 10^0x60C2:002
-t = 1x10^-3 s = 0.001s = 1ms</description>
+          <q1:parameter uniqueID="UID_SUB_60C302" access="readWriteOutput">
+            <label lang="en">Interpolation time index</label>
             <SINT />
-            <q1:defaultValue value="-3" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_6100" access="readWriteOutput">
+            <label lang="en">Target velocity</label>
+            <DINT />
           </q1:parameter>
         </q1:parameterList>
       </q1:ApplicationProcess>
@@ -2280,7 +2348,7 @@ t = 1x10^-3 s = 0.001s = 1ms</description>
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-09-09" fileModificationTime="14:12:31.1144477+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-09-10" fileModificationTime="00:14:07.4541803+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <ApplicationLayers>
         <q2:CANopenObjectList>
           <CANopenObject index="1000" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_1000" />
@@ -2584,13 +2652,21 @@ t = 1x10^-3 s = 0.001s = 1ms</description>
             <CANopenSubObject subIndex="07" name="Application object 7" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0407" />
             <CANopenSubObject subIndex="08" name="Application object 8" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0408" />
           </CANopenObject>
-          <CANopenObject index="6081" name="VelocityOffset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_6081" />
-          <CANopenObject index="6083" name="Unknown" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_6083" />
-          <CANopenObject index="60C0" name="InterpolationTime" objectType="8" uniqueIDRef="UID_OBJ_60C0" subNumber="3">
-            <CANopenSubObject subIndex="00" name="Highest sub-index supported" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_60C000" />
-            <CANopenSubObject subIndex="01" name="Mantisse" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_60C001" />
-            <CANopenSubObject subIndex="02" name="Exponent" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_60C002" />
+          <CANopenObject index="6041" name="Control word" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6041" />
+          <CANopenObject index="6042" name="Status word" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6042" />
+          <CANopenObject index="6061" name="Modes of Operation" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6061" />
+          <CANopenObject index="6062" name="Modes of Operation Display" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6062" />
+          <CANopenObject index="6065" name="Position actual value" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6065" />
+          <CANopenObject index="606D" name="Velocity actual value" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_606D" />
+          <CANopenObject index="607B" name="Target position" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_607B" />
+          <CANopenObject index="6082" name="Profile velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6082" />
+          <CANopenObject index="6084" name="Profile acceleration" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6084" />
+          <CANopenObject index="60C3" name="Interpolation time period" objectType="9" uniqueIDRef="UID_OBJ_60C3" subNumber="3">
+            <CANopenSubObject subIndex="00" name="Number of elements" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_60C300" />
+            <CANopenSubObject subIndex="01" name="Interpolation time period value" objectType="7" PDOmapping="optional" uniqueIDRef="UID_SUB_60C301" />
+            <CANopenSubObject subIndex="02" name="Interpolation time index" objectType="7" PDOmapping="optional" uniqueIDRef="UID_SUB_60C302" />
           </CANopenObject>
+          <CANopenObject index="6100" name="Target velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6100" />
         </q2:CANopenObjectList>
         <dummyUsage>
           <dummy entry="Dummy0001=0" />
@@ -2610,7 +2686,7 @@ t = 1x10^-3 s = 0.001s = 1ms</description>
         </PhysicalLayer>
       </TransportLayers>
       <NetworkManagement>
-        <CANopenGeneralFeatures granularity="8" nrOfRxPDO="4" nrOfTxPDO="4" />
+        <CANopenGeneralFeatures granularity="8" nrOfRxPDO="4" nrOfTxPDO="4" layerSettingServiceSlave="true" />
         <CANopenMasterFeatures />
       </NetworkManagement>
     </ProfileBody>
