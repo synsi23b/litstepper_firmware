@@ -5,6 +5,10 @@
 #include "../stmbase/drivers/as5600/as5600.h"
 #include "../stmbase/drivers/tmc22xx/tmc22xx.h"
 
+#include "CO_402.h"
+
+#include "../stmbase/CANopenNode/301/CO_ODinterface.h"
+#include "OD.h"
 
 
 static void print_hex(uint32_t val)
@@ -77,12 +81,16 @@ public:
     //  print_hex(val);
     //  sleep(250);
 
+    
+
     while (1)
     {
       //suc = tmc.r_sg_result(val);
       //printf("sg: %d\n", val);
-      sleep(250);
+
+      sleep(25 + OD_RAM.x6064_positionActualValue);
       led_test.toggle();
+
     }
   }
 
@@ -97,7 +105,7 @@ public:
 class CANopenApp : public syn::Thread
 {
 public:
-  CANopenApp() : syn::Thread("CAN_app", SYN_OS_PRIO_LOW, 200, _stack)
+  CANopenApp() : syn::Thread("CAN_app", SYN_OS_PRIO_LOW, 200, _stack), _motor_state(&OD_RAM.x6041_statusWord, &OD_RAM.x6061_modesOfOperationDisplay)
   {
   }
 
@@ -108,16 +116,33 @@ public:
     led_rd.init('c', 13);
     led_rd.mode(syn::Gpio::out_push_pull);
 
-    syn::CANopenNode::init(23, 500);
+    syn::CANopenNode::init(23, 250);
+
+    //_motor_state.setStatusword(State402::Not_Ready_To_Switch_On);
 
     while (1)
     {
       syn::CANopenNode::process(led_gr, led_rd);
+      syn::Thread::usleep(50);
+
+      _motor_state.update(OD_RAM.x6040_controlWord, OD_RAM.x6060_modesOfOperation);
+
+      if(OD_RAM.x6064_positionActualValue < OD_RAM.x607A_targetPosition)
+      {
+        OD_RAM.x6064_positionActualValue += 1;
+      }
+      else if(OD_RAM.x6064_positionActualValue > OD_RAM.x607A_targetPosition)
+      {
+        OD_RAM.x6064_positionActualValue -= 1;
+      }
     }
   }
 private:
   syn::Gpio led_gr;
   syn::Gpio led_rd;
+
+  State402 _motor_state;
+
   uint32_t _stack[200];
 };
 

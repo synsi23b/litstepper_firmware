@@ -7,7 +7,7 @@
                 "${workspaceFolder}/stmbase/drivers/**",
                 "${workspaceFolder}/stmbase/embos/common/**",
                 "${workspaceFolder}/stmbase/embos/stm32f103c8/**",
-                "C:\\Program Files\\SEGGER\\SEGGER Embedded Studio for ARM 6.32b\\include\\**"
+                "C:\\Program Files\\SEGGER\\SEGGER Embedded Studio for ARM 7.30\\include\\**"
             ],
             "defines": [
                 "_DEBUG",
@@ -20,7 +20,8 @@
                 "STM32F10X_MD",
                 "SYN_I2C_ENABLE_DYN_REMAP"
             ],
-            "intelliSenseMode": "gcc-x64"
+            "intelliSenseMode": "gcc-x64",
+            "compilerPath": ""
         }
     ],
     "version": 4

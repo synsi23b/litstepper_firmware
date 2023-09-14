@@ -54,9 +54,6 @@
       project_type="Executable"
       target_reset_script="Reset();"
       target_script_file="$(ProjectDir)/stmbase/embos/stm32f103c8/STM32F1xx_Target.js" />
-    <configuration
-      Name="Debug"
-      c_preprocessor_definitions="SEGGER_SYSVIEW_START_ON_INIT" />
     <folder
       Name="canopen_node"
       exclude="example;CO_config.h"

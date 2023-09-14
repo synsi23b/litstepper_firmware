@@ -16,7 +16,7 @@
 
         Created:      07/09/2023 19:43:13
         Created By:   
-        Modified:     10/09/2023 00:14:07
+        Modified:     14/09/2023 22:50:10
         Modified By:  
 
     Device Info:
@@ -238,21 +238,22 @@ typedef struct {
         uint32_t COB_IDClientToServerRx;
         uint32_t COB_IDServerToClientTx;
     } x1200_SDOServerParameter;
-    uint16_t x6041_controlWord;
-    uint16_t x6042_statusWord;
-    int8_t x6061_modesOfOperation;
-    int8_t x6062_modesOfOperationDisplay;
-    int32_t x6065_positionActualValue;
-    int32_t x606D_velocityActualValue;
-    int32_t x607B_targetPosition;
-    uint32_t x6082_profileVelocity;
-    uint32_t x6084_profileAcceleration;
+    uint16_t x6040_controlWord;
+    uint16_t x6041_statusWord;
+    int8_t x6060_modesOfOperation;
+    int8_t x6061_modesOfOperationDisplay;
+    int32_t x6064_positionActualValue;
+    int32_t x606C_velocityActualValue;
+    int32_t x607A_targetPosition;
+    uint32_t x6081_profileVelocity;
+    uint32_t x6083_profileAcceleration;
     struct {
         uint8_t numberOfElements;
         uint8_t interpolationTimePeriodValue;
         int8_t interpolationTimeIndex;
-    } x60C3_interpolationTimePeriod;
-    int32_t x6100_targetVelocity;
+    } x60C2_interpolationTimePeriod;
+    int32_t x60FF_targetVelocity;
+    uint32_t x6502_supportedDriveModes;
 } OD_RAM_t;
 
 #ifndef OD_ATTR_PERSIST_COMM
@@ -306,17 +307,18 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1A01 &OD->list[29]
 #define OD_ENTRY_H1A02 &OD->list[30]
 #define OD_ENTRY_H1A03 &OD->list[31]
-#define OD_ENTRY_H6041 &OD->list[32]
-#define OD_ENTRY_H6042 &OD->list[33]
-#define OD_ENTRY_H6061 &OD->list[34]
-#define OD_ENTRY_H6062 &OD->list[35]
-#define OD_ENTRY_H6065 &OD->list[36]
-#define OD_ENTRY_H606D &OD->list[37]
-#define OD_ENTRY_H607B &OD->list[38]
-#define OD_ENTRY_H6082 &OD->list[39]
-#define OD_ENTRY_H6084 &OD->list[40]
-#define OD_ENTRY_H60C3 &OD->list[41]
-#define OD_ENTRY_H6100 &OD->list[42]
+#define OD_ENTRY_H6040 &OD->list[32]
+#define OD_ENTRY_H6041 &OD->list[33]
+#define OD_ENTRY_H6060 &OD->list[34]
+#define OD_ENTRY_H6061 &OD->list[35]
+#define OD_ENTRY_H6064 &OD->list[36]
+#define OD_ENTRY_H606C &OD->list[37]
+#define OD_ENTRY_H607A &OD->list[38]
+#define OD_ENTRY_H6081 &OD->list[39]
+#define OD_ENTRY_H6083 &OD->list[40]
+#define OD_ENTRY_H60C2 &OD->list[41]
+#define OD_ENTRY_H60FF &OD->list[42]
+#define OD_ENTRY_H6502 &OD->list[43]
 
 
 /*******************************************************************************
@@ -354,17 +356,18 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1A01_TPDOMappingParameter &OD->list[29]
 #define OD_ENTRY_H1A02_TPDOMappingParameter &OD->list[30]
 #define OD_ENTRY_H1A03_TPDOMappingParameter &OD->list[31]
-#define OD_ENTRY_H6041_controlWord &OD->list[32]
-#define OD_ENTRY_H6042_statusWord &OD->list[33]
-#define OD_ENTRY_H6061_modesOfOperation &OD->list[34]
-#define OD_ENTRY_H6062_modesOfOperationDisplay &OD->list[35]
-#define OD_ENTRY_H6065_positionActualValue &OD->list[36]
-#define OD_ENTRY_H606D_velocityActualValue &OD->list[37]
-#define OD_ENTRY_H607B_targetPosition &OD->list[38]
-#define OD_ENTRY_H6082_profileVelocity &OD->list[39]
-#define OD_ENTRY_H6084_profileAcceleration &OD->list[40]
-#define OD_ENTRY_H60C3_interpolationTimePeriod &OD->list[41]
-#define OD_ENTRY_H6100_targetVelocity &OD->list[42]
+#define OD_ENTRY_H6040_controlWord &OD->list[32]
+#define OD_ENTRY_H6041_statusWord &OD->list[33]
+#define OD_ENTRY_H6060_modesOfOperation &OD->list[34]
+#define OD_ENTRY_H6061_modesOfOperationDisplay &OD->list[35]
+#define OD_ENTRY_H6064_positionActualValue &OD->list[36]
+#define OD_ENTRY_H606C_velocityActualValue &OD->list[37]
+#define OD_ENTRY_H607A_targetPosition &OD->list[38]
+#define OD_ENTRY_H6081_profileVelocity &OD->list[39]
+#define OD_ENTRY_H6083_profileAcceleration &OD->list[40]
+#define OD_ENTRY_H60C2_interpolationTimePeriod &OD->list[41]
+#define OD_ENTRY_H60FF_targetVelocity &OD->list[42]
+#define OD_ENTRY_H6502_supportedDriveModes &OD->list[43]
 
 
 /*******************************************************************************
