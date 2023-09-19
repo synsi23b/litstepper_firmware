@@ -1,10 +1,29 @@
 #include "CO_402.h"
 #include "synhal.h"
+#include "OD.h"
+#include <stdio.h>
 
-void State402::update(uint16_t controlword, uint8_t mode)
+State402::State402(uint16_t *pStatus, int8_t *pMode)
+    : _pstatusword(pStatus), _pmode(pMode)
+{
+}
+
+void State402::init()
+{
+    _controlword = 0;
+    _state = Not_Ready_To_Switch_On;
+    _mode = No_Mode;
+    _mode_old = No_Mode;
+    // get flags for status + mode-display
+    //_flagsPDO_stat_mode = syn::CANopenNode::getFlagsPDO(0x1801);
+    //_tpdo_state_mode.init(OD_ENTRY_H6061_modesOfOperationDisplay);
+}
+
+void State402::update(uint16_t controlword, int8_t mode)
 {
     if (controlword != _controlword)
     {
+        printf("new ctrle %x -> %x\n", _controlword, controlword);
         _controlword = controlword;
         switch (_state)
         {
@@ -29,25 +48,34 @@ void State402::update(uint16_t controlword, uint8_t mode)
         case InternalState::Fault_Reaction_Active:
             break;
         case InternalState::Fault:
-            // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Fault");
+            printf("Fault\n");
             break;
         default:
             break;
         }
+        // syn::CANopenNode::requestTPDO(_flagsPDO_stat_mode, 0);
+        //_tpdo_state_mode.trigger();
     }
-    if(mode != *_pmode)
+    if (mode != *_pmode)
     {
+        printf("new mode %x -> %x\n", *_pmode, mode);
         *_pmode = mode;
+        _mode = static_cast<OperationMode>(mode);
+        // syn::CANopenNode::requestTPDO(_flagsPDO_stat_mode, 0);
+        //_tpdo_state_mode.trigger();
     }
+    tick();
 }
 
 void State402::set_clr_status_bit(int bitset, int bitclr)
 {
     syn::Atomic a;
     uint16_t state = *_pstatusword;
+    uint16_t state2 = state;
     state |= bitset;
     state &= ~bitclr;
     *_pstatusword = state;
+    printf("new state %x -> %x\n", state2, state);
 }
 
 void State402::on_not_ready_to_switch_on() { set_switch_on_disabled(); }
@@ -117,38 +145,47 @@ void State402::on_operation_enabled()
         is_new_setpoint = (((_controlword >> 4) & 1U) == 1U);
     }
 
-    if (*_pmode != _mode)
+    if (_mode_old != _mode)
     {
+        printf("run mode switch");
         // run mode changed, stop previous executer
-        //   if (profiled_position_mode.joinable())
-        //   {
-        //     RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Joined profiled_position_mode thread.");
-        //     profiled_position_mode.join();
-        //   }
-        //   if (cyclic_position_mode.joinable())
-        //   {
-        //     RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Joined cyclic_position_mode thread.");
-        //     cyclic_position_mode.join();
-        //   }
-        //   if (interpolated_position_mode.joinable())
-        //   {
-        //     RCLCPP_INFO(
-        //       rclcpp::get_logger("cia402_slave"), "Joined interpolated_position_mode thread.");
-        //     interpolated_position_mode.join();
-        //   }
+        if (_runner != NULL)
+        {
+            switch (_mode_old)
+            {
+            case Cyclic_Synchronous_Position:
+                // start_sync_pos_mode();
+                printf("Joined cyclic_position_mode thread.\n");
+                break;
+            case Profiled_Position:
+                // start_profile_pos_mode();
+                printf("Joined profiled_position_mode thread.\n");
+                break;
+            case Interpolated_Position:
+                printf("Joined interpolated_position_mode thread.\n");
+                break;
+            default:
+                break;
+            }
+            _runner = NULL;
+        }
+
         // store the new mode as the current mode
-        _mode = (OperationMode)*_pmode;
+        _mode_old = _mode;
         // and start the new running mode, if any
         switch (_mode)
         {
         case Cyclic_Synchronous_Position:
             // start_sync_pos_mode();
+            _runner = &State402::run_cyclic_position_mode;
             break;
         case Profiled_Position:
             // start_profile_pos_mode();
+            _runner = &State402::run_profiled_position_mode;
             break;
         case Interpolated_Position:
             // start_interpolated_pos_mode();
+            _runner = &State402::run_interpolated_position_mode;
             break;
         default:
             break;
@@ -170,7 +207,7 @@ void State402::on_quickstop_active()
 
 void State402::set_switch_on_disabled()
 {
-    // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Switch_On_Disabled");
+    printf("Switch_On_Disabled\n");
     _state = InternalState::Switch_On_Disabled;
     set_clr_status_bit(SW_Switch_on_disabled,
                        SW_Ready_To_Switch_On | SW_Switched_On | SW_Operation_enabled | SW_Fault);
@@ -178,7 +215,7 @@ void State402::set_switch_on_disabled()
 
 void State402::set_ready_to_switch_on()
 {
-    // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Ready_To_Switch_On");
+    printf("Ready_To_Switch_On\n");
     _state = InternalState::Ready_To_Switch_On;
     set_clr_status_bit(SW_Ready_To_Switch_On | SW_Quick_stop,
                        SW_Switched_On | SW_Operation_enabled | SW_Fault | SW_Switch_on_disabled);
@@ -186,7 +223,7 @@ void State402::set_ready_to_switch_on()
 
 void State402::set_switch_on()
 {
-    // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Switched_On");
+    printf("Switched_On\n");
     _state = InternalState::Switched_On;
     set_clr_status_bit(SW_Ready_To_Switch_On | SW_Switched_On | SW_Quick_stop,
                        SW_Operation_enabled | SW_Fault | SW_Switch_on_disabled);
@@ -194,15 +231,15 @@ void State402::set_switch_on()
 
 void State402::set_operation_enabled()
 {
-    // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Operation_Enable");
+    printf("Operation_Enable\n");
     _state = InternalState::Operation_Enable;
-    set_clr_status_bit(SW_Ready_To_Switch_On | SW_Switched_On | SW_Operation_enabled,
-                       SW_Quick_stop | SW_Switch_on_disabled | SW_Fault);
+    set_clr_status_bit(SW_Ready_To_Switch_On | SW_Switched_On | SW_Operation_enabled | SW_Quick_stop,
+                       SW_Switch_on_disabled | SW_Fault);
 }
 
 void State402::set_quick_stop()
 {
-    // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Quick_Stop_Active");
+    printf("Quick_Stop_Active\n");
     _state = InternalState::Quick_Stop_Active;
     set_clr_status_bit(SW_Ready_To_Switch_On | SW_Switched_On | SW_Operation_enabled,
                        SW_Quick_stop | SW_Switch_on_disabled | SW_Fault);
@@ -218,7 +255,7 @@ bool State402::is_shutdown()
 
     if (fr_unset && qs_set && ev_set && so_unset)
     {
-        // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Received Shutdown.");
+        printf("Received Shutdown.\n");
         return true;
     }
     return false;
@@ -232,7 +269,7 @@ bool State402::is_disable_voltage()
 
     if (fr_unset && ev_unset)
     {
-        // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Received Disable Voltage.");
+        printf("Received Disable Voltage.\n");
         return true;
     }
     return false;
@@ -248,7 +285,7 @@ bool State402::is_switch_on()
     bool so_set = ((_controlword >> CW_Switch_On) & 1U) == 1U;
     if (fr_unset && eo_unset && qs_set && ev_set && so_set)
     {
-        // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Received Switch On.");
+        printf("Received Switch On.\n");
         return true;
     }
     return false;
@@ -264,7 +301,7 @@ bool State402::is_enable_operation()
     bool so_set = ((_controlword >> CW_Switch_On) & 1U) == 1U;
     if (fr_unset && eo_set && qs_set && ev_set && so_set)
     {
-        // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Received Enable Operation.");
+        printf("Received Enable Operation.\n");
         return true;
     }
     return false;
@@ -278,7 +315,7 @@ bool State402::is_quickstop()
     bool ev_set = ((_controlword >> CW_Enable_Voltage) & 1U) == 1U;
     if (fr_unset && qs_unset && ev_set)
     {
-        // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Received Quick Stop.");
+        printf("Received Quick Stop.\n");
         return true;
     }
     return false;
@@ -290,10 +327,52 @@ bool State402::is_faul_reset()
     bool fr_set = ((_controlword >> CW_Fault_Reset) & 1U) == 1U;
     if (fr_set)
     {
-        // RCLCPP_INFO(rclcpp::get_logger("cia402_slave"), "Received Fault Reset.");
+        printf("Received Fault Reset.\n");
         return true;
     }
     return false;
+}
+
+void State402::run_profiled_position_mode()
+{
+    int32_t target = OD_RAM.x607A_targetPosition;
+    int32_t actual = OD_RAM.x6064_positionActualValue;
+    if (actual < target)
+    {
+        OD_RAM.x6064_positionActualValue = actual + 1;
+    }
+    else if (actual > target)
+    {
+        OD_RAM.x6064_positionActualValue = actual - 1;
+    }
+    else
+    {
+        set_clr_status_bit(SW_Target_reached, SW_Operation_mode_specific0);
+    }
+}
+
+void State402::run_cyclic_position_mode()
+{
+    run_profiled_position_mode();
+}
+
+void State402::run_interpolated_position_mode()
+{
+    run_profiled_position_mode();
+}
+
+void State402::tick()
+{
+    static syn::DeadlineTimer dltimer(2); // run at 2 millisec interval timeout
+
+    if (_runner != NULL)
+    {
+        if (dltimer.is_expired())
+        {
+            dltimer.reset(2);
+            (this->*_runner)();
+        }
+    }
 }
 
 void State402::setStatusword(InternalState is)

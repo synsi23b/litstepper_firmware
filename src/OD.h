@@ -16,7 +16,7 @@
 
         Created:      07/09/2023 19:43:13
         Created By:   
-        Modified:     14/09/2023 22:50:10
+        Modified:     19/09/2023 15:39:30
         Modified By:  
 
     Device Info:
@@ -247,6 +247,7 @@ typedef struct {
     int32_t x607A_targetPosition;
     uint32_t x6081_profileVelocity;
     uint32_t x6083_profileAcceleration;
+    int8_t x6098_homingMethod;
     struct {
         uint8_t numberOfElements;
         uint8_t interpolationTimePeriodValue;
@@ -316,9 +317,10 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H607A &OD->list[38]
 #define OD_ENTRY_H6081 &OD->list[39]
 #define OD_ENTRY_H6083 &OD->list[40]
-#define OD_ENTRY_H60C2 &OD->list[41]
-#define OD_ENTRY_H60FF &OD->list[42]
-#define OD_ENTRY_H6502 &OD->list[43]
+#define OD_ENTRY_H6098 &OD->list[41]
+#define OD_ENTRY_H60C2 &OD->list[42]
+#define OD_ENTRY_H60FF &OD->list[43]
+#define OD_ENTRY_H6502 &OD->list[44]
 
 
 /*******************************************************************************
@@ -365,9 +367,10 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H607A_targetPosition &OD->list[38]
 #define OD_ENTRY_H6081_profileVelocity &OD->list[39]
 #define OD_ENTRY_H6083_profileAcceleration &OD->list[40]
-#define OD_ENTRY_H60C2_interpolationTimePeriod &OD->list[41]
-#define OD_ENTRY_H60FF_targetVelocity &OD->list[42]
-#define OD_ENTRY_H6502_supportedDriveModes &OD->list[43]
+#define OD_ENTRY_H6098_homingMethod &OD->list[41]
+#define OD_ENTRY_H60C2_interpolationTimePeriod &OD->list[42]
+#define OD_ENTRY_H60FF_targetVelocity &OD->list[43]
+#define OD_ENTRY_H6502_supportedDriveModes &OD->list[44]
 
 
 /*******************************************************************************

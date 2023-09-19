@@ -116,7 +116,9 @@ public:
     led_rd.init('c', 13);
     led_rd.mode(syn::Gpio::out_push_pull);
 
-    syn::CANopenNode::init(23, 250);
+    syn::CANopenNode::init(23, 500);
+
+    _motor_state.init();
 
     //_motor_state.setStatusword(State402::Not_Ready_To_Switch_On);
 
@@ -126,15 +128,6 @@ public:
       syn::Thread::usleep(50);
 
       _motor_state.update(OD_RAM.x6040_controlWord, OD_RAM.x6060_modesOfOperation);
-
-      if(OD_RAM.x6064_positionActualValue < OD_RAM.x607A_targetPosition)
-      {
-        OD_RAM.x6064_positionActualValue += 1;
-      }
-      else if(OD_RAM.x6064_positionActualValue > OD_RAM.x607A_targetPosition)
-      {
-        OD_RAM.x6064_positionActualValue -= 1;
-      }
     }
   }
 private:

@@ -88,9 +88,10 @@ public:
     Fault = 8,
   };
 
-  State402(uint16_t* pStatus, int8_t* pMode) : _pstatusword(pStatus), _pmode(pMode), _controlword(0), _state(Not_Ready_To_Switch_On), _mode(No_Mode) {}
+  State402(uint16_t* pStatus, int8_t* pMode);
+  void init();
 
-  void update(uint16_t controlword, uint8_t operation_mode);
+  void update(uint16_t controlword, int8_t operation_mode);
 
   uint16_t getStatusword() const { return *_pstatusword; };
   InternalState getState() const { return _state; };
@@ -121,15 +122,26 @@ private:
 
   void set_clr_status_bit(int bitset, int bitclr);
 
+  void run_profiled_position_mode();
+  void run_cyclic_position_mode();
+  void run_interpolated_position_mode();
+  void tick();
+
   //std::condition_variable cond_;
   //std::mutex mutex_;
   uint16_t* _pstatusword;
   int8_t* _pmode;
+  //syn::CANopenNode::TPDOtrigger _tpdo_state_mode;
   uint16_t _controlword;
   InternalState _state;
   OperationMode _mode;
+  OperationMode _mode_old;
   bool is_relative;
   bool is_halt;
   bool is_new_setpoint;
+
+  typedef void(State402::*runner_t)(void);
+
+  runner_t _runner;
 };
 

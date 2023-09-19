@@ -15,7 +15,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-09-14" fileModificationTime="22:50:28.3938102+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-09-19" fileModificationTime="15:40:54.9369344+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <q1:DeviceIdentity>
         <q1:vendorName></q1:vendorName>
         <q1:vendorID></q1:vendorID>
@@ -1518,7 +1518,7 @@
           <q1:parameter uniqueID="UID_SUB_180001" access="readWrite">
             <label lang="en">COB-ID used by TPDO</label>
             <UDINT />
-            <q1:defaultValue value="$NODEID+0x180" />
+            <q1:defaultValue value="$NODEID+0x80000180" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_180002" access="readWrite">
             <label lang="en">Transmission type</label>
@@ -1554,7 +1554,7 @@
           <q1:parameter uniqueID="UID_SUB_180101" access="readWrite">
             <label lang="en">COB-ID used by TPDO</label>
             <UDINT />
-            <q1:defaultValue value="$NODEID+0x280" />
+            <q1:defaultValue value="$NODEID+0x80000280" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_180102" access="readWrite">
             <label lang="en">Transmission type</label>
@@ -1926,6 +1926,11 @@
               </q1:range>
             </q1:allowedValues>
           </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_6098" access="readWriteOutput">
+            <label lang="en">Homing method</label>
+            <SINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_60C2">
             <label lang="en">Interpolation time period</label>
             <q1:dataTypeIDRef uniqueIDRef="UID_REC_60C2" />
@@ -1969,7 +1974,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-09-14" fileModificationTime="22:50:28.3938102+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-09-19" fileModificationTime="15:40:54.9369344+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <ApplicationLayers>
         <q2:CANopenObjectList>
           <CANopenObject index="1000" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_1000" />
@@ -2246,6 +2251,7 @@
           <CANopenObject index="607A" name="Target position" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_607A" />
           <CANopenObject index="6081" name="Profile velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6081" />
           <CANopenObject index="6083" name="Profile acceleration" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6083" />
+          <CANopenObject index="6098" name="Homing method" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6098" />
           <CANopenObject index="60C2" name="Interpolation time period" objectType="9" uniqueIDRef="UID_OBJ_60C2" subNumber="3">
             <CANopenSubObject subIndex="00" name="Number of elements" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_60C200" />
             <CANopenSubObject subIndex="01" name="Interpolation time period value" objectType="7" PDOmapping="optional" uniqueIDRef="UID_SUB_60C201" />

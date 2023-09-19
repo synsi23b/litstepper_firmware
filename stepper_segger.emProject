@@ -60,7 +60,7 @@
       filter=""
       path="stmbase/CANopenNode"
       recurse="Yes">
-      <configuration Name="Debug" gcc_optimization_level="Level 2 balanced" />
+      <configuration Name="Debug" gcc_optimization_level="Level 0" />
       <configuration
         Name="Common"
         gcc_optimization_level="Level 2 balanced" />

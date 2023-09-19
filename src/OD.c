@@ -113,7 +113,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
     },
     .x1800_TPDOCommunicationParameter = {
         .highestSub_indexSupported = 0x06,
-        .COB_IDUsedByTPDO = 0x00000180,
+        .COB_IDUsedByTPDO = 0x80000180,
         .transmissionType = 0xFF,
         .inhibitTime = 0x012C,
         .eventTimer = 0x0000,
@@ -121,7 +121,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
     },
     .x1801_TPDOCommunicationParameter = {
         .highestSub_indexSupported = 0x06,
-        .COB_IDUsedByTPDO = 0x00000280,
+        .COB_IDUsedByTPDO = 0x80000280,
         .transmissionType = 0xFF,
         .inhibitTime = 0x012C,
         .eventTimer = 0x0000,
@@ -200,6 +200,7 @@ OD_ATTR_RAM OD_RAM_t OD_RAM = {
         .COB_IDClientToServerRx = 0x00000600,
         .COB_IDServerToClientTx = 0x00000580
     },
+    .x6098_homingMethod = 0,
     .x60C2_interpolationTimePeriod = {
         .numberOfElements = 0x02
     },
@@ -253,6 +254,7 @@ typedef struct {
     OD_obj_var_t o_607A_targetPosition;
     OD_obj_var_t o_6081_profileVelocity;
     OD_obj_var_t o_6083_profileAcceleration;
+    OD_obj_var_t o_6098_homingMethod;
     OD_obj_record_t o_60C2_interpolationTimePeriod[3];
     OD_obj_var_t o_60FF_targetVelocity;
     OD_obj_var_t o_6502_supportedDriveModes;
@@ -1160,6 +1162,11 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
         .dataLength = 4
     },
+    .o_6098_homingMethod = {
+        .dataOrig = &OD_RAM.x6098_homingMethod,
+        .attribute = ODA_SDO_RW | ODA_RPDO,
+        .dataLength = 1
+    },
     .o_60C2_interpolationTimePeriod = {
         {
             .dataOrig = &OD_RAM.x60C2_interpolationTimePeriod.numberOfElements,
@@ -1238,6 +1245,7 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x607A, 0x01, ODT_VAR, &ODObjs.o_607A_targetPosition, NULL},
     {0x6081, 0x01, ODT_VAR, &ODObjs.o_6081_profileVelocity, NULL},
     {0x6083, 0x01, ODT_VAR, &ODObjs.o_6083_profileAcceleration, NULL},
+    {0x6098, 0x01, ODT_VAR, &ODObjs.o_6098_homingMethod, NULL},
     {0x60C2, 0x03, ODT_REC, &ODObjs.o_60C2_interpolationTimePeriod, NULL},
     {0x60FF, 0x01, ODT_VAR, &ODObjs.o_60FF_targetVelocity, NULL},
     {0x6502, 0x01, ODT_VAR, &ODObjs.o_6502_supportedDriveModes, NULL},
