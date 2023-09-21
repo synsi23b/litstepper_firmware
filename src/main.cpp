@@ -10,6 +10,7 @@
 #include "../stmbase/CANopenNode/301/CO_ODinterface.h"
 #include "OD.h"
 
+#include "motorcontrol.h"
 
 static void print_hex(uint32_t val)
 {
@@ -21,6 +22,11 @@ static void print_hex(uint32_t val)
 AS5600 anglesens_1;
 AS5600 anglesens_2;
 AS5600 anglesens_3;
+
+
+syn::TimerRamper ramper_1;
+syn::TimerRamper ramper_2;
+syn::TimerRamper ramper_3;
 
 
 syn::Gpio led_test;
@@ -36,67 +42,49 @@ public:
 
   void run()
   {
-    //uint8_t data[5];
-    //uint8_t d2[5];
-    //for(uint16_t x = 0; x < 5; ++x)
-    //{
-    //  data[x] = x;
-    //}
+    ramper_1.init(1, 256);
+    ramper_1.enable_pwm('a', 8, 1);
 
-    //Tmc22xx tmc;
+    syn::Timer tim;
+    tim.init(1);
+    tim.stopForDebug();
 
-    //{
-    //  syn::Gpio enn, dir, step;
-    //  dir.init('b', 12);
-    //  enn.init('b', 13);
-    //  step.init('a', 8);
-    //  tmc.init(enn, dir, step, 1, 1, 2, 0);
-    //}
-
-    //tmc.set_speed(40000);
-    //tmc.enable(true);
-
-    //  uint32_t val;
-    //  bool suc;
-      
-    //  suc = tmc.r_gconf(val);
-    //  printf("gcf: ");
-    //  print_hex(val);
-    //  sleep(25);
-
-    //  suc = tmc.r_otp_bits(val);
-    //  printf("opt: ");
-    //  print_hex(val);
-    //  sleep(25);
-
-    //  suc = tmc.r_status(val);
-    //  printf("sta: ");
-    //  print_hex(val);
-    //  if(val != 0)
-    //    tmc.clear_status(val);
-    //  sleep(25);
-
-    //  suc = tmc.r_ifcnt(val);
-    //  printf("ifc: ");
-    //  print_hex(val);
-    //  sleep(250);
-
-    
-
+    //int32_t pos = OD_RAM.x607A_targetPosition;
+    int32_t target_hz = 5000;
+    uint32_t cur_hz = 0;
+    uint32_t tick = 0;
+    uint32_t line = 0;
+    int32_t pos = 0;
+    led_test.set();
     while (1)
     {
-      //suc = tmc.r_sg_result(val);
-      //printf("sg: %d\n", val);
-
-      sleep(25 + OD_RAM.x6064_positionActualValue);
-      led_test.toggle();
-
+      led_test.set(ramper_1.target_reached());
+      //if(pos != OD_RAM.x607A_targetPosition)
+      if(pos != target_hz)
+      {
+        pos = target_hz;
+        printf("new pos %d\n", pos);
+        ramper_1.linear(target_hz, 10);
+      }
+      if(!ramper_1.target_reached())
+      {
+        uint32_t hz = ramper_1.current_hz();
+        if(cur_hz != hz)
+        {
+          cur_hz = hz;
+          ++line;
+          printf("%d\t%d\t%d\n", tick, line, hz);
+        }
+        
+      }
+      //sleep(1);
+      ++tick;
     }
   }
 
   uint32_t stack[256];
-  syn::Usart usart;
 };
+
 
 // Lowest priority thread
 // process potentially long running CAN tasks
@@ -140,10 +128,6 @@ private:
 };
 
 
-
-
-
-
 HPTask hptask;
 //LPTask lptask;
 CANopenApp canprocess;
@@ -154,12 +138,12 @@ int main(void)
   // initialize System and RTOS
   syn::System::init();
 
-  led_test.init('a', 8);
+  led_test.init('a', 9);
   led_test.mode(syn::Gpio::out_push_pull);
 
   // start all Tasks, will run after System::spin()
   hptask.start();
-  canprocess.start();
+  //canprocess.start();
 
   /* Start scheduler */
   syn::System::spin();

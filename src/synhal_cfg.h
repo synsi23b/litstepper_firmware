@@ -69,7 +69,7 @@
 #define SYN_DMA_IRQ_TYPE_2 0
 #define SYN_DMA_IRQ_TYPE_3 0
 #define SYN_DMA_IRQ_TYPE_4 0
-#define SYN_DMA_IRQ_TYPE_5 0
+#define SYN_DMA_IRQ_TYPE_5 2
 #define SYN_DMA_IRQ_TYPE_6 0
 #define SYN_DMA_IRQ_TYPE_7 0
 

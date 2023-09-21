@@ -335,18 +335,22 @@ bool State402::is_faul_reset()
 
 void State402::run_profiled_position_mode()
 {
+    static bool once = false;
     int32_t target = OD_RAM.x607A_targetPosition;
     int32_t actual = OD_RAM.x6064_positionActualValue;
     if (actual < target)
     {
+        once = true;
         OD_RAM.x6064_positionActualValue = actual + 1;
     }
     else if (actual > target)
     {
+        once = true;
         OD_RAM.x6064_positionActualValue = actual - 1;
     }
-    else
+    else if (once)
     {
+        once = false;
         set_clr_status_bit(SW_Target_reached, SW_Operation_mode_specific0);
     }
 }
