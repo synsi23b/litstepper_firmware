@@ -3,13 +3,14 @@
 #include "OD.h"
 #include <stdio.h>
 
-State402::State402(uint16_t *pStatus, int8_t *pMode)
-    : _pstatusword(pStatus), _pmode(pMode)
+State402::State402()
 {
 }
 
-void State402::init()
+void State402::init(uint16_t* pStatus, int8_t* pMode)
 {
+    _pstatusword = pStatus;
+    _pmode = pMode;
     _controlword = 0;
     _state = Not_Ready_To_Switch_On;
     _mode = No_Mode;

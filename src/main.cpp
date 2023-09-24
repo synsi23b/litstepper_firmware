@@ -19,9 +19,9 @@ static void print_hex(uint32_t val)
 }
 
 
-AS5600 anglesens_1;
-AS5600 anglesens_2;
-AS5600 anglesens_3;
+AS5600Multiturn pos_1;
+AS5600Multiturn pos_2;
+AS5600Multiturn pos_3;
 
 
 syn::TimerRamper ramper_1;
@@ -45,15 +45,13 @@ public:
     ramper_1.init(1, 256);
     ramper_1.enable_pwm('a', 8, 1);
 
-    syn::Timer tim;
-    tim.init(1);
-    tim.stopForDebug();
+    //syn::Timer tim;
+    //tim.init(1);
+    //tim.stopForDebug();
 
     //int32_t pos = OD_RAM.x607A_targetPosition;
     int32_t target_hz = 5000;
     uint32_t cur_hz = 0;
-    uint32_t tick = 0;
-    uint32_t line = 0;
     int32_t pos = 0;
     led_test.set();
     while (1)
@@ -93,7 +91,7 @@ public:
 class CANopenApp : public syn::Thread
 {
 public:
-  CANopenApp() : syn::Thread("CAN_app", SYN_OS_PRIO_LOW, 200, _stack), _motor_state(&OD_RAM.x6041_statusWord, &OD_RAM.x6061_modesOfOperationDisplay)
+  CANopenApp() : syn::Thread("CAN_app", SYN_OS_PRIO_LOW, 200, _stack)
   {
   }
 
@@ -106,7 +104,7 @@ public:
 
     syn::CANopenNode::init(23, 500);
 
-    _motor_state.init();
+    _motor_state.init(&OD_RAM.x6041_statusWord, &OD_RAM.x6061_modesOfOperationDisplay);
 
     //_motor_state.setStatusword(State402::Not_Ready_To_Switch_On);
 

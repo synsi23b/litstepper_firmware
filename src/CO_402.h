@@ -88,8 +88,8 @@ public:
     Fault = 8,
   };
 
-  State402(uint16_t* pStatus, int8_t* pMode);
-  void init();
+  State402();
+  void init(uint16_t* pStatus, int8_t* pMode);
 
   void update(uint16_t controlword, int8_t operation_mode);
 
