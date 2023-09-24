@@ -12,77 +12,278 @@
 
 #include "motorcontrol.h"
 
-static void print_hex(uint32_t val)
-{
-  uint8_t *pval = (uint8_t*)&val;
-  printf("%x %x %x %x\n", pval[0], pval[1], pval[2], pval[3]);
-}
-
 
 AS5600Multiturn pos_1;
 AS5600Multiturn pos_2;
 AS5600Multiturn pos_3;
 
+Tmc22xx mot_1;
+Tmc22xx mot_2;
+Tmc22xx mot_3;
 
-syn::TimerRamper ramper_1;
-syn::TimerRamper ramper_2;
-syn::TimerRamper ramper_3;
-
+State402 motor_state_1;
+State402 motor_state_2;
+State402 motor_state_3;
 
 syn::Gpio led_test;
 
+#define MOTORS_USART_NUM 2
+#define MOT_1_ENN_PORT 'b'
+#define MOT_1_ENN_PIN 13
+#define MOT_1_DIR_PORT 'b'
+#define MOT_1_DIR_PIN 15
+#define MOT_1_STP_PORT 'a'
+#define MOT_1_STP_PIN 8
+#define MOT_1_TIMER_NUM 1
+#define MOT_1_TIMER_CHN 1
+#define MOT_1_USART_ADDR 0
 
 
-class HPTask : public syn::Thread
+
+class PIDloop : public syn::Thread
 {
 public:
-  HPTask() : syn::Thread("HP_Task", 100, 256, stack)
+  PIDloop() : syn::Thread("PIDloop", SYN_OS_PRIO_HIGH, 256, _stack)
   {
   }
 
   void run()
   {
-    ramper_1.init(1, 256);
-    ramper_1.enable_pwm('a', 8, 1);
+    //pos_1.init(1, true, 30);
+    //pos_2.init(1, true, 30);
+    //pos_3.init(2, false, 30);
+
+    {
+      syn::Gpio enn(MOT_1_ENN_PORT, MOT_1_ENN_PIN);
+      syn::Gpio dir(MOT_1_DIR_PORT, MOT_1_DIR_PIN);
+
+      mot_1.init(enn, dir, 
+                MOT_1_TIMER_NUM, MOT_1_TIMER_CHN, 
+                MOT_1_STP_PORT, MOT_1_STP_PIN, 
+                MOTORS_USART_NUM, MOT_1_USART_ADDR);
+    }
 
     //syn::Timer tim;
     //tim.init(1);
     //tim.stopForDebug();
 
     //int32_t pos = OD_RAM.x607A_targetPosition;
-    int32_t target_hz = 5000;
-    uint32_t cur_hz = 0;
-    int32_t pos = 0;
+    int32_t target_pos = 5000;
+    const int32_t tick_per_rev = 4096;
+    const int32_t max_speed = tick_per_rev * 2;
+    const int32_t hz_per_rev = 256 * 200;
+    int32_t speed_multi_128 = (hz_per_rev * 128) / tick_per_rev;
+
+    int32_t speed = 5000;
+    
     led_test.set();
+    syn::Rate<1> rate;
+    rate.init();
+    mot_1.enable();
     while (1)
     {
-      led_test.set(ramper_1.target_reached());
+      //led_test.set(pos_1.position() == target_pos);
+      //if(pos_1.update())
+      //{
+        //int32_t speed = calc_new_speed(pos_1.speed(), pos_1.position(), target_pos, max_speed);
+        // speed is in position clicks, convert to motor-hz
+        // take into account that the multiplicator is 128 higher than it should to avoid rounding problems
+        //speed = (speed * speed_multi_128) / 128;
+        mot_1.set_speed(speed);
+      //}
       //if(pos != OD_RAM.x607A_targetPosition)
-      if(pos != target_hz)
-      {
-        pos = target_hz;
-        printf("new pos %d\n", pos);
-        ramper_1.linear(target_hz, 10);
-      }
-      if(!ramper_1.target_reached())
-      {
-        uint32_t hz = ramper_1.current_hz();
-        if(cur_hz != hz)
-        {
-          cur_hz = hz;
-          ++line;
-          printf("%d\t%d\t%d\n", tick, line, hz);
-        }
+      // if(pos != target_hz)
+      // {
+      //   pos = target_hz;
+      //   printf("new pos %d\n", pos);
+      //   ramper_1.linear(target_hz, 10);
+      // }
+      // if(!ramper_1.target_reached())
+      // {
+      //   uint32_t hz = ramper_1.current_hz();
+      //   if(cur_hz != hz)
+      //   {
+      //     cur_hz = hz;
+      //     printf("%d\n", hz);
+      //   }
         
+      // }
+      rate.sleep();
+    }
+  }
+private:
+  static int32_t calc_new_speed(int32_t cur_speed, int32_t cur_pos, int32_t target, int32_t max_speed)
+  {
+    int32_t speed;
+    if (cur_pos == target)
+    {
+      return 0;
+    }
+    if (cur_pos < target)
+    {
+      // currently the motor moves in the opposite direction first lets stop
+      if(cur_speed < 0)
+        return 0;
+      speed = (target - cur_pos) * 2;
+    }
+    else
+    {
+      if(cur_speed > 0)
+        return 0;
+      speed = (cur_pos - target) * 2;
+    }
+    // cap max speed
+    if (speed > 0 && speed > max_speed)
+    {
+      speed = max_speed;
+    }
+    else if (speed < 0 && speed < (-max_speed))
+    {
+      speed = -max_speed;
+    }
+    return speed;
+  }
+
+  uint32_t _stack[256];
+};
+
+
+class MotorReader : public syn::Thread
+{
+public:
+  MotorReader() : syn::Thread("MotorReader", SYN_OS_PRIO_NORMAL, 256, _stack)
+  {
+  }
+
+  void run()
+  {
+    //pos_1.init(1, true, 30);
+    //pos_2.init(1, true, 30);
+    //pos_3.init(2, false, 30);
+
+    {
+      syn::Gpio enn(MOT_1_ENN_PORT, MOT_1_ENN_PIN);
+      syn::Gpio dir(MOT_1_DIR_PORT, MOT_1_DIR_PIN);
+
+      mot_1.init(enn, dir, 
+                MOT_1_TIMER_NUM, MOT_1_TIMER_CHN, 
+                MOT_1_STP_PORT, MOT_1_STP_PIN, 
+                MOTORS_USART_NUM, MOT_1_USART_ADDR);
+    }
+
+    //syn::Timer tim;
+    //tim.init(1);
+    //tim.stopForDebug();
+
+    int32_t target_pos = 5000;
+    const int32_t tick_per_rev = 4096;
+    const int32_t max_speed = tick_per_rev * 2;
+    const int32_t hz_per_rev = 256 * 200;
+    int32_t speed_multi_128 = (hz_per_rev * 128) / tick_per_rev;
+
+    int32_t speed = 5000;
+    
+    led_test.set();
+    syn::Rate<1> rate;
+    rate.init();
+    //mot_1.enable();
+    while (1)
+    {
+      mot_1.set_speed(speed);
+
+      rate.sleep();
+    }
+  }
+private:
+  static int32_t calc_new_speed(int32_t cur_speed, int32_t cur_pos, int32_t target, int32_t max_speed)
+  {
+    int32_t speed;
+    if (cur_pos == target)
+    {
+      return 0;
+    }
+    if (cur_pos < target)
+    {
+      // currently the motor moves in the opposite direction first lets stop
+      if(cur_speed < 0)
+        return 0;
+      speed = (target - cur_pos) * 2;
+    }
+    else
+    {
+      if(cur_speed > 0)
+        return 0;
+      speed = (cur_pos - target) * 2;
+    }
+    // cap max speed
+    if (speed > 0 && speed > max_speed)
+    {
+      speed = max_speed;
+    }
+    else if (speed < 0 && speed < (-max_speed))
+    {
+      speed = -max_speed;
+    }
+    return speed;
+  }
+
+  uint32_t _stack[256];
+};
+
+
+
+class SensorReader : public syn::Thread
+{
+public:
+  SensorReader() : syn::Thread("Sensors", SYN_OS_PRIO_NORMAL, 200, _stack)
+  {
+  }
+
+  void run()
+  {
+    pos_1.init(1, true, 30);
+
+    
+
+    uint16_t stopper = 0;
+    syn::Rate<300> rate;
+    rate.init();
+    int32_t prev = -1;
+    int32_t pspe = -1;
+    uint32_t pstm = 0;
+    while(1)
+    {
+      pos_1.update();
+
+      int32_t dp = pos_1.position() - prev;
+      if(dp < 0)
+      {
+        ++stopper;
       }
-      //sleep(1);
-      ++tick;
+      prev = pos_1.position();
+
+      int32_t dsp = pos_1.speed() - pspe;
+      pspe = pos_1.speed();
+
+      uint32_t dst = pos_1.timestamp() - pstm;
+      pstm = pos_1.timestamp();
+      //if(prev != pos_1.position())
+      //{
+    
+
+        printf("pos %d speed %d\n", prev, pspe);
+        printf("dpos %d dspeed %d dstamp %d \n", dp, dsp, dst);
+
+        //printf("%d\n", pos_1.speed());
+      //}
+      //printf("%x\n", pos_1.read_conf());
+      rate.sleep();
     }
   }
 
-  uint32_t stack[256];
+private:
+  uint32_t _stack[200];
 };
-
 
 // Lowest priority thread
 // process potentially long running CAN tasks
@@ -104,31 +305,27 @@ public:
 
     syn::CANopenNode::init(23, 500);
 
-    _motor_state.init(&OD_RAM.x6041_statusWord, &OD_RAM.x6061_modesOfOperationDisplay);
+    motor_state_1.init(&OD_RAM.x6041_statusWord, &OD_RAM.x6061_modesOfOperationDisplay);
 
-    //_motor_state.setStatusword(State402::Not_Ready_To_Switch_On);
 
     while (1)
     {
       syn::CANopenNode::process(led_gr, led_rd);
-      syn::Thread::usleep(50);
-
-      _motor_state.update(OD_RAM.x6040_controlWord, OD_RAM.x6060_modesOfOperation);
+      motor_state_1.update(OD_RAM.x6040_controlWord, OD_RAM.x6060_modesOfOperation);
     }
   }
 private:
   syn::Gpio led_gr;
   syn::Gpio led_rd;
 
-  State402 _motor_state;
-
   uint32_t _stack[200];
 };
 
 
-HPTask hptask;
-//LPTask lptask;
-CANopenApp canprocess;
+//PIDloop pidloop;
+MotorReader motorread;
+//SensorReader sensortask;
+//CANopenApp canprocess;
 
 
 int main(void)
@@ -140,7 +337,9 @@ int main(void)
   led_test.mode(syn::Gpio::out_push_pull);
 
   // start all Tasks, will run after System::spin()
-  hptask.start();
+  //pidloop.start();
+  motorread.start();
+  //sensortask.start();
   //canprocess.start();
 
   /* Start scheduler */

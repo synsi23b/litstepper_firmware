@@ -28,8 +28,8 @@
 
 #define SYN_I2C_ENABLE_DYN_REMAP  1
 #define SYN_USART_1_REMAP   0
-//#define SYN_CAN_1_REMAP     0 // default mapping PA11 (rx) PA12 (tx)
-#define SYN_CAN_1_REMAP  1  // remap can 1 to PB8 (rx) PB9 (tx)
+#define SYN_CAN_1_REMAP     0 // default mapping PA11 (rx) PA12 (tx)
+//#define SYN_CAN_1_REMAP  1 // remap can 1 to PB8 (rx) PB9 (tx) (default ports for I2C1)
 #define SYN_CAN_USE_TIMER   4
 
 // define irq types
