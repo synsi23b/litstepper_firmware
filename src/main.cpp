@@ -12,6 +12,8 @@
 
 #include "motorcontrol.h"
 
+#include <cmath>
+
 
 AS5600Multiturn pos_1;
 AS5600Multiturn pos_2;
@@ -40,16 +42,16 @@ syn::Gpio led_test;
 
 
 
-class PIDloop : public syn::Thread
+class ServoLoop : public syn::Thread
 {
 public:
-  PIDloop() : syn::Thread("PIDloop", SYN_OS_PRIO_HIGH, 256, _stack)
+  ServoLoop() : syn::Thread("Servoloop", SYN_OS_PRIO_HIGH, 256, _stack)
   {
   }
 
   void run()
   {
-    //pos_1.init(1, true, 30);
+    pos_1.init(1, true, 30);
     //pos_2.init(1, true, 30);
     //pos_3.init(2, false, 30);
 
@@ -60,7 +62,8 @@ public:
       mot_1.init(enn, dir, 
                 MOT_1_TIMER_NUM, MOT_1_TIMER_CHN, 
                 MOT_1_STP_PORT, MOT_1_STP_PIN, 
-                MOTORS_USART_NUM, MOT_1_USART_ADDR);
+                MOTORS_USART_NUM, MOT_1_USART_ADDR,
+                false);
     }
 
     //syn::Timer tim;
@@ -68,29 +71,32 @@ public:
     //tim.stopForDebug();
 
     //int32_t pos = OD_RAM.x607A_targetPosition;
-    int32_t target_pos = 5000;
+    int32_t target_pos = 0;
     const int32_t tick_per_rev = 4096;
-    const int32_t max_speed = tick_per_rev * 2;
+    const int32_t max_speed = tick_per_rev * 4;
     const int32_t hz_per_rev = 256 * 200;
     int32_t speed_multi_128 = (hz_per_rev * 128) / tick_per_rev;
 
-    int32_t speed = 5000;
+    int32_t prepos = 0;
+    int32_t speed = 0;
+    int32_t nspeed = 0;
     
     led_test.set();
-    syn::Rate<1> rate;
+    syn::Rate<250> rate;
     rate.init();
     mot_1.enable();
     while (1)
     {
-      //led_test.set(pos_1.position() == target_pos);
-      //if(pos_1.update())
-      //{
-        //int32_t speed = calc_new_speed(pos_1.speed(), pos_1.position(), target_pos, max_speed);
+      led_test.set(nspeed == 0);
+      if(pos_1.update())
+      {
+        speed = calc_new_speed(pos_1.speed(), pos_1.position(), target_pos, max_speed);
         // speed is in position clicks, convert to motor-hz
         // take into account that the multiplicator is 128 higher than it should to avoid rounding problems
-        //speed = (speed * speed_multi_128) / 128;
-        mot_1.set_speed(speed);
-      //}
+        nspeed = (speed * speed_multi_128) / 128;
+        //printf("spe %d set %d\n", speed, nspeed);
+        mot_1.set_speed(nspeed);
+      }
       //if(pos != OD_RAM.x607A_targetPosition)
       // if(pos != target_hz)
       // {
@@ -114,108 +120,35 @@ public:
 private:
   static int32_t calc_new_speed(int32_t cur_speed, int32_t cur_pos, int32_t target, int32_t max_speed)
   {
-    int32_t speed;
-    if (cur_pos == target)
-    {
-      return 0;
-    }
-    if (cur_pos < target)
-    {
-      // currently the motor moves in the opposite direction first lets stop
-      if(cur_speed < 0)
-        return 0;
-      speed = (target - cur_pos) * 2;
-    }
-    else
-    {
-      if(cur_speed > 0)
-        return 0;
-      speed = (cur_pos - target) * 2;
-    }
-    // cap max speed
-    if (speed > 0 && speed > max_speed)
-    {
-      speed = max_speed;
-    }
-    else if (speed < 0 && speed < (-max_speed))
-    {
-      speed = -max_speed;
-    }
-    return speed;
-  }
-
-  uint32_t _stack[256];
-};
-
-
-class MotorReader : public syn::Thread
-{
-public:
-  MotorReader() : syn::Thread("MotorReader", SYN_OS_PRIO_NORMAL, 256, _stack)
-  {
-  }
-
-  void run()
-  {
-    //pos_1.init(1, true, 30);
-    //pos_2.init(1, true, 30);
-    //pos_3.init(2, false, 30);
-
-    {
-      syn::Gpio enn(MOT_1_ENN_PORT, MOT_1_ENN_PIN);
-      syn::Gpio dir(MOT_1_DIR_PORT, MOT_1_DIR_PIN);
-
-      mot_1.init(enn, dir, 
-                MOT_1_TIMER_NUM, MOT_1_TIMER_CHN, 
-                MOT_1_STP_PORT, MOT_1_STP_PIN, 
-                MOTORS_USART_NUM, MOT_1_USART_ADDR);
-    }
-
-    //syn::Timer tim;
-    //tim.init(1);
-    //tim.stopForDebug();
-
-    int32_t target_pos = 5000;
-    const int32_t tick_per_rev = 4096;
-    const int32_t max_speed = tick_per_rev * 2;
-    const int32_t hz_per_rev = 256 * 200;
-    int32_t speed_multi_128 = (hz_per_rev * 128) / tick_per_rev;
-
-    int32_t speed = 5000;
+    int32_t speed = 0;
+    //printf("csp %d pos %d tar %d ", cur_speed, cur_pos, target);
     
-    led_test.set();
-    syn::Rate<1> rate;
-    rate.init();
-    //mot_1.enable();
-    while (1)
-    {
-      mot_1.set_speed(speed);
+    int32_t diff = cur_pos - target;
 
-      rate.sleep();
-    }
-  }
-private:
-  static int32_t calc_new_speed(int32_t cur_speed, int32_t cur_pos, int32_t target, int32_t max_speed)
-  {
-    int32_t speed;
-    if (cur_pos == target)
+    printf("%d %d\n", diff, cur_speed);
+
+    cur_speed = abs(cur_speed);
+    int32_t absdiff = abs(diff);
+    
+
+    if(absdiff > 250)
     {
-      return 0;
+      speed = -diff * 2;
     }
-    if (cur_pos < target)
+    else if(absdiff > 100)
     {
-      // currently the motor moves in the opposite direction first lets stop
-      if(cur_speed < 0)
-        return 0;
-      speed = (target - cur_pos) * 2;
+      speed = -diff;
+    }
+    else if(absdiff > 4)
+    {
+      speed = -diff / 2;
     }
     else
     {
-      if(cur_speed > 0)
-        return 0;
-      speed = (cur_pos - target) * 2;
+      return 0;
     }
-    // cap max speed
+
+
     if (speed > 0 && speed > max_speed)
     {
       speed = max_speed;
@@ -229,6 +162,158 @@ private:
 
   uint32_t _stack[256];
 };
+
+
+// class MotorReader : public syn::Thread
+// {
+// public:
+//   MotorReader() : syn::Thread("MotorReader", SYN_OS_PRIO_NORMAL, 256, _stack)
+//   {
+//   }
+
+//   void run()
+//   {
+//     //pos_1.init(1, true, 30);
+//     //pos_2.init(1, true, 30);
+//     //pos_3.init(2, false, 30);
+
+//     constaccel_calc();
+
+//     {
+//       syn::Gpio enn(MOT_1_ENN_PORT, MOT_1_ENN_PIN);
+//       syn::Gpio dir(MOT_1_DIR_PORT, MOT_1_DIR_PIN);
+
+//       mot_1.init(enn, dir, 
+//                 MOT_1_TIMER_NUM, MOT_1_TIMER_CHN, 
+//                 MOT_1_STP_PORT, MOT_1_STP_PIN, 
+//                 MOTORS_USART_NUM, MOT_1_USART_ADDR,
+//                 false);
+//     }
+
+//     //syn::Timer tim;
+//     //tim.init(1);
+//     //tim.stopForDebug();
+
+//     int32_t target_pos = 5000;
+//     const int32_t tick_per_rev = 4096;
+//     const int32_t max_speed = tick_per_rev * 2;
+//     const int32_t hz_per_rev = 256 * 200;
+//     int32_t speed_multi_128 = (hz_per_rev * 128) / tick_per_rev;
+
+//     int32_t speed = 5000;
+    
+//     led_test.set();
+//     syn::Rate<1> rate;
+//     rate.init();
+//     mot_1.enable();
+//     uint32_t data;
+//     if(mot_1.r_gconf(data))
+//       printf("%x\n", data);
+//     else
+//       printf("read config failed\n");
+//     int bla = 0;
+//     read_reg(0x6c);
+//     read_reg(0x6f);
+//     read_reg(0x70);
+//     read_reg(0x71);
+//     read_reg(0x72);
+//     while (1)
+//     {
+//       ++bla;
+//       mot_1.set_speed(speed);
+
+//       sleep(50);
+//       //rate.sleep();
+//     }
+//   }
+
+//   void read_reg(uint8_t addr)
+//   {
+//     uint32_t data;
+//     if(mot_1.read_reg(data, addr))
+//       printf("Reg%x: %x\n", addr, data);
+//     else
+//       printf("read %x failed\n", addr);
+//   }
+// private:
+//   static int32_t calc_new_speed(int32_t cur_speed, int32_t cur_pos, int32_t target, int32_t max_speed)
+//   {
+//     int32_t speed;
+//     if (cur_pos == target)
+//     {
+//       return 0;
+//     }
+//     if (cur_pos < target)
+//     {
+//       // currently the motor moves in the opposite direction first lets stop
+//       if(cur_speed < 0)
+//         return 0;
+//       speed = (target - cur_pos) * 2;
+//     }
+//     else
+//     {
+//       if(cur_speed > 0)
+//         return 0;
+//       speed = (cur_pos - target) * 2;
+//     }
+//     // cap max speed
+//     if (speed > 0 && speed > max_speed)
+//     {
+//       speed = max_speed;
+//     }
+//     else if (speed < 0 && speed < (-max_speed))
+//     {
+//       speed = -max_speed;
+//     }
+//     return speed;
+//   }
+
+//   uint32_t hz2arr(uint32_t val)
+//   {
+//     // _tclk / hertz - 1;
+//     return 72000000 / val - 1;
+//   }
+
+//   float arr2cyc(uint32_t arr)
+//   {
+//     return 1.0f / float(72000000 / arr);
+//   }
+
+//   void constaccel_calc()
+//   {
+//     uint32_t current = 5000;
+//     uint32_t target = 75000;
+
+//     current = hz2arr(current);
+//     target = hz2arr(target);
+
+//     float cyc_time_target = 20.0f; // us
+//     const float tick_time_us = 1.0f / 72.0f;
+
+//     while (current > target)
+//     {
+//       auto c = arr2cyc(current);
+//       auto tt = current * tick_time_us;
+//       //printf("%f %f\n", c, tt);
+//       auto multi = cyc_time_target / tt;
+//       if(multi < 1.0f)
+//       {
+//         current -= multi * 10.0f;
+//         if(current == 1432)
+//           current++;
+//         printf("%d\n", current);
+//       }
+//       else
+//       {
+//         current -= 1;
+//         for(int i(roundf(multi)); i > 0; --i )
+//           printf("%d\n", current);
+//       }
+//     }
+//   }
+
+//   uint32_t _stack[256];
+// };
 
 
 
@@ -298,8 +383,8 @@ public:
 
   void run()
   {
-    led_gr.init('a', 3);
-    led_gr.mode(syn::Gpio::out_push_pull);
+    //led_gr.init('a', 3);
+    //led_gr.mode(syn::Gpio::out_push_pull);
     led_rd.init('c', 13);
     led_rd.mode(syn::Gpio::out_push_pull);
 
@@ -322,10 +407,10 @@ private:
 };
 
 
-//PIDloop pidloop;
-MotorReader motorread;
+ServoLoop servoloop;
+//MotorReader motorread;
 //SensorReader sensortask;
-//CANopenApp canprocess;
+CANopenApp canprocess;
 
 
 int main(void)
@@ -337,8 +422,8 @@ int main(void)
   led_test.mode(syn::Gpio::out_push_pull);
 
   // start all Tasks, will run after System::spin()
-  //pidloop.start();
-  motorread.start();
+  servoloop.start();
+  //motorread.start();
   //sensortask.start();
   //canprocess.start();
 

@@ -61,10 +61,10 @@
       filter=""
       path="stmbase/CANopenNode"
       recurse="Yes">
-      <configuration Name="Debug" gcc_optimization_level="Level 0" />
       <configuration
         Name="Common"
         gcc_optimization_level="Level 2 balanced" />
+      <configuration Name="Debug" gcc_optimization_level="Level 2 balanced" />
     </folder>
     <folder Name="drivers">
       <file file_name="stmbase/drivers/as5600/as5600.h" />
@@ -75,7 +75,12 @@
       exclude=""
       filter=""
       path="stmbase/synhal32"
-      recurse="No" />
+      recurse="No">
+      <configuration Name="Debug" gcc_optimization_level="None" />
+      <configuration
+        Name="Common"
+        gcc_optimization_level="Level 2 balanced" />
+    </folder>
     <folder Name="sys_SEGGER">
       <configuration Name="Debug" gcc_optimization_level="Level 2 balanced" />
       <folder Name="Lib">
