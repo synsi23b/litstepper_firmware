@@ -65,7 +65,7 @@ void State402::update(uint16_t controlword, int8_t mode)
         // syn::CANopenNode::requestTPDO(_flagsPDO_stat_mode, 0);
         //_tpdo_state_mode.trigger();
     }
-    tick();
+    //tick();
 }
 
 void State402::set_clr_status_bit(int bitset, int bitclr)
@@ -150,47 +150,47 @@ void State402::on_operation_enabled()
     {
         printf("run mode switch");
         // run mode changed, stop previous executer
-        if (_runner != NULL)
-        {
-            switch (_mode_old)
-            {
-            case Cyclic_Synchronous_Position:
-                // start_sync_pos_mode();
-                printf("Joined cyclic_position_mode thread.\n");
-                break;
-            case Profiled_Position:
-                // start_profile_pos_mode();
-                printf("Joined profiled_position_mode thread.\n");
-                break;
-            case Interpolated_Position:
-                printf("Joined interpolated_position_mode thread.\n");
-                break;
-            default:
-                break;
-            }
-            _runner = NULL;
-        }
+        //if (_runner != NULL)
+        //{
+        //    switch (_mode_old)
+        //    {
+        //    case Cyclic_Synchronous_Position:
+        //        // start_sync_pos_mode();
+        //        printf("Joined cyclic_position_mode thread.\n");
+        //        break;
+        //    case Profiled_Position:
+        //        // start_profile_pos_mode();
+        //        printf("Joined profiled_position_mode thread.\n");
+        //        break;
+        //    case Interpolated_Position:
+        //        printf("Joined interpolated_position_mode thread.\n");
+        //        break;
+        //    default:
+        //        break;
+        //    }
+        //    _runner = NULL;
+        //}
 
         // store the new mode as the current mode
         _mode_old = _mode;
         // and start the new running mode, if any
-        switch (_mode)
-        {
-        case Cyclic_Synchronous_Position:
-            // start_sync_pos_mode();
-            _runner = &State402::run_cyclic_position_mode;
-            break;
-        case Profiled_Position:
-            // start_profile_pos_mode();
-            _runner = &State402::run_profiled_position_mode;
-            break;
-        case Interpolated_Position:
-            // start_interpolated_pos_mode();
-            _runner = &State402::run_interpolated_position_mode;
-            break;
-        default:
-            break;
-        }
+        //switch (_mode)
+        //{
+        //case Cyclic_Synchronous_Position:
+        //    // start_sync_pos_mode();
+        //    _runner = &State402::run_cyclic_position_mode;
+        //    break;
+        //case Profiled_Position:
+        //    // start_profile_pos_mode();
+        //    _runner = &State402::run_profiled_position_mode;
+        //    break;
+        //case Interpolated_Position:
+        //    // start_interpolated_pos_mode();
+        //    _runner = &State402::run_interpolated_position_mode;
+        //    break;
+        //default:
+        //    break;
+        //}
     }
 }
 

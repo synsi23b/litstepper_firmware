@@ -95,7 +95,7 @@ public:
 
   uint16_t getStatusword() const { return *_pstatusword; };
   InternalState getState() const { return _state; };
-  OperationMode get_mode() const { return _mode; }
+  OperationMode getMode() const { return _mode; }
   //bool waitForNewState(uint32_t timeout, InternalState & state);
 
 private:
