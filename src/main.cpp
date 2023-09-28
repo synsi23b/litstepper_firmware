@@ -51,6 +51,8 @@ public:
 
   void run()
   {
+    sleep(200); // initialize other tasks first
+
     pos_1.init(1, true, 30);
     //pos_2.init(1, true, 30);
     //pos_3.init(2, false, 30);
@@ -66,54 +68,39 @@ public:
                 false);
     }
 
-    //syn::Timer tim;
-    //tim.init(1);
-    //tim.stopForDebug();
-
-    //int32_t pos = OD_RAM.x607A_targetPosition;
     int32_t target_pos = 0;
     const int32_t tick_per_rev = 4096;
-    const int32_t max_speed = tick_per_rev * 4;
-    const int32_t hz_per_rev = 256 * 200;
+    const int32_t max_speed = tick_per_rev * 2;
+    const int32_t hz_per_rev = 512 * 200;
     int32_t speed_multi_128 = (hz_per_rev * 128) / tick_per_rev;
-
-    int32_t prepos = 0;
     int32_t speed = 0;
-    int32_t nspeed = 0;
     
     led_test.set();
     syn::Rate<250> rate;
     rate.init();
     mot_1.enable();
+
     while (1)
     {
-      led_test.set(nspeed == 0);
-      if(pos_1.update())
+      
+      if(motor_state_1.getMode() == State402::Profiled_Position)
       {
-        speed = calc_new_speed(pos_1.speed(), pos_1.position(), target_pos, max_speed);
-        // speed is in position clicks, convert to motor-hz
-        // take into account that the multiplicator is 128 higher than it should to avoid rounding problems
-        nspeed = (speed * speed_multi_128) / 128;
-        //printf("spe %d set %d\n", speed, nspeed);
-        mot_1.set_speed(nspeed);
+        target_pos = OD_RAM.x607A_targetPosition;
+        if(pos_1.update())
+        {
+          int32_t pos = pos_1.position();
+          OD_RAM.x6064_positionActualValue = pos;
+          int32_t speed = pos_1.speed();
+          OD_RAM.x606C_velocityActualValue = speed;
+
+          speed = calc_new_speed(speed, pos, target_pos, max_speed);
+          // speed is in position clicks, convert to motor-hz
+          // take into account that the multiplicator is 128 higher than it should to avoid rounding problems
+          speed = (speed * speed_multi_128) / 128;
+          //printf("spe %d set %d\n", speed, nspeed);
+          mot_1.set_speed(speed);
+        }
       }
-      //if(pos != OD_RAM.x607A_targetPosition)
-      // if(pos != target_hz)
-      // {
-      //   pos = target_hz;
-      //   printf("new pos %d\n", pos);
-      //   ramper_1.linear(target_hz, 10);
-      // }
-      // if(!ramper_1.target_reached())
-      // {
-      //   uint32_t hz = ramper_1.current_hz();
-      //   if(cur_hz != hz)
-      //   {
-      //     cur_hz = hz;
-      //     printf("%d\n", hz);
-      //   }
-        
-      // }
       rate.sleep();
     }
   }
@@ -121,33 +108,17 @@ private:
   static int32_t calc_new_speed(int32_t cur_speed, int32_t cur_pos, int32_t target, int32_t max_speed)
   {
     int32_t speed = 0;
-    //printf("csp %d pos %d tar %d ", cur_speed, cur_pos, target);
-    
     int32_t diff = cur_pos - target;
-
-    printf("%d %d\n", diff, cur_speed);
-
-    cur_speed = abs(cur_speed);
     int32_t absdiff = abs(diff);
-    
 
-    if(absdiff > 250)
+    if(absdiff > 42)
     {
-      speed = -diff * 2;
-    }
-    else if(absdiff > 100)
-    {
-      speed = -diff;
-    }
-    else if(absdiff > 4)
-    {
-      speed = -diff / 2;
+      speed = -((diff * absdiff) / 16);
     }
     else
     {
-      return 0;
+      speed = -diff / 4;
     }
-
 
     if (speed > 0 && speed > max_speed)
     {
@@ -317,58 +288,58 @@ private:
 
 
 
-class SensorReader : public syn::Thread
-{
-public:
-  SensorReader() : syn::Thread("Sensors", SYN_OS_PRIO_NORMAL, 200, _stack)
-  {
-  }
+//class SensorReader : public syn::Thread
+//{
+//public:
+//  SensorReader() : syn::Thread("Sensors", SYN_OS_PRIO_NORMAL, 200, _stack)
+//  {
+//  }
 
-  void run()
-  {
-    pos_1.init(1, true, 30);
+//  void run()
+//  {
+//    pos_1.init(1, true, 30);
 
     
 
-    uint16_t stopper = 0;
-    syn::Rate<300> rate;
-    rate.init();
-    int32_t prev = -1;
-    int32_t pspe = -1;
-    uint32_t pstm = 0;
-    while(1)
-    {
-      pos_1.update();
+//    uint16_t stopper = 0;
+//    syn::Rate<300> rate;
+//    rate.init();
+//    int32_t prev = -1;
+//    int32_t pspe = -1;
+//    uint32_t pstm = 0;
+//    while(1)
+//    {
+//      pos_1.update();
 
-      int32_t dp = pos_1.position() - prev;
-      if(dp < 0)
-      {
-        ++stopper;
-      }
-      prev = pos_1.position();
+//      int32_t dp = pos_1.position() - prev;
+//      if(dp < 0)
+//      {
+//        ++stopper;
+//      }
+//      prev = pos_1.position();
 
-      int32_t dsp = pos_1.speed() - pspe;
-      pspe = pos_1.speed();
+//      int32_t dsp = pos_1.speed() - pspe;
+//      pspe = pos_1.speed();
 
-      uint32_t dst = pos_1.timestamp() - pstm;
-      pstm = pos_1.timestamp();
-      //if(prev != pos_1.position())
-      //{
+//      uint32_t dst = pos_1.timestamp() - pstm;
+//      pstm = pos_1.timestamp();
+//      //if(prev != pos_1.position())
+//      //{
     
 
-        printf("pos %d speed %d\n", prev, pspe);
-        printf("dpos %d dspeed %d dstamp %d \n", dp, dsp, dst);
+//        printf("pos %d speed %d\n", prev, pspe);
+//        printf("dpos %d dspeed %d dstamp %d \n", dp, dsp, dst);
 
-        //printf("%d\n", pos_1.speed());
-      //}
-      //printf("%x\n", pos_1.read_conf());
-      rate.sleep();
-    }
-  }
+//        //printf("%d\n", pos_1.speed());
+//      //}
+//      //printf("%x\n", pos_1.read_conf());
+//      rate.sleep();
+//    }
+//  }
 
-private:
-  uint32_t _stack[200];
-};
+//private:
+//  uint32_t _stack[200];
+//};
 
 // Lowest priority thread
 // process potentially long running CAN tasks
@@ -383,8 +354,8 @@ public:
 
   void run()
   {
-    //led_gr.init('a', 3);
-    //led_gr.mode(syn::Gpio::out_push_pull);
+    led_gr.init('c', 14);
+    led_gr.mode(syn::Gpio::out_push_pull);
     led_rd.init('c', 13);
     led_rd.mode(syn::Gpio::out_push_pull);
 
@@ -425,7 +396,7 @@ int main(void)
   servoloop.start();
   //motorread.start();
   //sensortask.start();
-  //canprocess.start();
+  canprocess.start();
 
   /* Start scheduler */
   syn::System::spin();
