@@ -5,6 +5,7 @@
 #define SYN_OS_PRIO_LOW    50
 #define SYN_OS_PRIO_NORMAL 100
 #define SYN_OS_PRIO_HIGH   150
+#define SYN_OS_PRIO_HIGHEST   200
 
 #define SYN_ENABLE_ADC        0
 #define SYN_ENABLE_I2C_1      400 // or 0 for off, 100 for slow, 400 for fast mode
@@ -30,7 +31,7 @@
 #define SYN_USART_1_REMAP   0
 #define SYN_CAN_1_REMAP     0 // default mapping PA11 (rx) PA12 (tx)
 //#define SYN_CAN_1_REMAP  1 // remap can 1 to PB8 (rx) PB9 (tx) (default ports for I2C1)
-#define SYN_CAN_USE_TIMER   4
+#define SYN_CAN_USE_TIMER   0
 
 // define irq types
 // 0 -> off
