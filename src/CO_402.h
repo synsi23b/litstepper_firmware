@@ -97,7 +97,9 @@ public:
   InternalState getState() const { return _state; };
   OperationMode getMode() const { return _mode; }
   //bool waitForNewState(uint32_t timeout, InternalState & state);
-
+  // set the target reached bits in the state display word
+  // I checked this only for profiled position mode, (mode specific bits!!)
+  void set_target_reached(bool reached);
 private:
   void setStatusword(InternalState is);
   void on_not_ready_to_switch_on();

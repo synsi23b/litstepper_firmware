@@ -72,11 +72,11 @@ void State402::set_clr_status_bit(int bitset, int bitclr)
 {
     syn::Atomic a;
     uint16_t state = *_pstatusword;
-    uint16_t state2 = state;
+    //uint16_t state2 = state;
     state |= bitset;
     state &= ~bitclr;
     *_pstatusword = state;
-    printf("new state %x -> %x\n", state2, state);
+    //printf("new state %x -> %x\n", state2, state);
 }
 
 void State402::on_not_ready_to_switch_on() { set_switch_on_disabled(); }
@@ -332,6 +332,19 @@ bool State402::is_faul_reset()
         return true;
     }
     return false;
+}
+
+void State402::set_target_reached(bool reached)
+{
+    uint16_t reached_bit = *_pstatusword & SW_Target_reached;
+    if(reached && reached_bit == 0)
+    {
+        set_clr_status_bit(SW_Target_reached, SW_Operation_mode_specific0);
+    }
+    else if(!reached && reached_bit != 0)
+    {
+        set_clr_status_bit(SW_Operation_mode_specific0, SW_Target_reached);
+    }
 }
 
 void State402::run_profiled_position_mode()

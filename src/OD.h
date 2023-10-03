@@ -16,7 +16,7 @@
 
         Created:      07/09/2023 19:43:13
         Created By:   
-        Modified:     19/09/2023 15:39:30
+        Modified:     01/10/2023 22:51:32
         Modified By:  
 
     Device Info:
@@ -225,6 +225,9 @@ typedef struct {
         uint32_t applicationObject7;
         uint32_t applicationObject8;
     } x1A03_TPDOMappingParameter;
+    uint32_t x67FF_deviceType;
+    uint32_t x6FFF_deviceType;
+    uint32_t x77FF_deviceType;
 } OD_PERSIST_COMM_t;
 
 typedef struct {
@@ -255,6 +258,40 @@ typedef struct {
     } x60C2_interpolationTimePeriod;
     int32_t x60FF_targetVelocity;
     uint32_t x6502_supportedDriveModes;
+    uint16_t x6840_controlWord;
+    uint16_t x6841_statusWord;
+    int8_t x6860_modesOfOperation;
+    int8_t x6861_modesOfOperationDisplay;
+    int32_t x6864_positionActualValue;
+    int32_t x686C_velocityActualValue;
+    int32_t x687A_targetPosition;
+    uint32_t x6881_profileVelocity;
+    uint32_t x6883_profileAcceleration;
+    int8_t x6898_homingMethod;
+    struct {
+        uint8_t numberOfElements;
+        uint8_t interpolationTimePeriodValue;
+        int8_t interpolationTimeIndex;
+    } x68C2_interpolationTimePeriod;
+    int32_t x68FF_targetVelocity;
+    uint32_t x6D02_supportedDriveModes;
+    uint16_t x7040_controlWord;
+    uint16_t x7041_statusWord;
+    int8_t x7060_modesOfOperation;
+    int8_t x7061_modesOfOperationDisplay;
+    int32_t x7064_positionActualValue;
+    int32_t x706C_velocityActualValue;
+    int32_t x707A_targetPosition;
+    uint32_t x7081_profileVelocity;
+    uint32_t x7083_profileAcceleration;
+    int8_t x7098_homingMethod;
+    struct {
+        uint8_t numberOfElements;
+        uint8_t interpolationTimePeriodValue;
+        int8_t interpolationTimeIndex;
+    } x70C2_interpolationTimePeriod;
+    int32_t x70FF_targetVelocity;
+    uint32_t x7502_supportedDriveModes;
 } OD_RAM_t;
 
 #ifndef OD_ATTR_PERSIST_COMM
@@ -321,6 +358,35 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H60C2 &OD->list[42]
 #define OD_ENTRY_H60FF &OD->list[43]
 #define OD_ENTRY_H6502 &OD->list[44]
+#define OD_ENTRY_H67FF &OD->list[45]
+#define OD_ENTRY_H6840 &OD->list[46]
+#define OD_ENTRY_H6841 &OD->list[47]
+#define OD_ENTRY_H6860 &OD->list[48]
+#define OD_ENTRY_H6861 &OD->list[49]
+#define OD_ENTRY_H6864 &OD->list[50]
+#define OD_ENTRY_H686C &OD->list[51]
+#define OD_ENTRY_H687A &OD->list[52]
+#define OD_ENTRY_H6881 &OD->list[53]
+#define OD_ENTRY_H6883 &OD->list[54]
+#define OD_ENTRY_H6898 &OD->list[55]
+#define OD_ENTRY_H68C2 &OD->list[56]
+#define OD_ENTRY_H68FF &OD->list[57]
+#define OD_ENTRY_H6D02 &OD->list[58]
+#define OD_ENTRY_H6FFF &OD->list[59]
+#define OD_ENTRY_H7040 &OD->list[60]
+#define OD_ENTRY_H7041 &OD->list[61]
+#define OD_ENTRY_H7060 &OD->list[62]
+#define OD_ENTRY_H7061 &OD->list[63]
+#define OD_ENTRY_H7064 &OD->list[64]
+#define OD_ENTRY_H706C &OD->list[65]
+#define OD_ENTRY_H707A &OD->list[66]
+#define OD_ENTRY_H7081 &OD->list[67]
+#define OD_ENTRY_H7083 &OD->list[68]
+#define OD_ENTRY_H7098 &OD->list[69]
+#define OD_ENTRY_H70C2 &OD->list[70]
+#define OD_ENTRY_H70FF &OD->list[71]
+#define OD_ENTRY_H7502 &OD->list[72]
+#define OD_ENTRY_H77FF &OD->list[73]
 
 
 /*******************************************************************************
@@ -371,6 +437,35 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H60C2_interpolationTimePeriod &OD->list[42]
 #define OD_ENTRY_H60FF_targetVelocity &OD->list[43]
 #define OD_ENTRY_H6502_supportedDriveModes &OD->list[44]
+#define OD_ENTRY_H67FF_deviceType &OD->list[45]
+#define OD_ENTRY_H6840_controlWord &OD->list[46]
+#define OD_ENTRY_H6841_statusWord &OD->list[47]
+#define OD_ENTRY_H6860_modesOfOperation &OD->list[48]
+#define OD_ENTRY_H6861_modesOfOperationDisplay &OD->list[49]
+#define OD_ENTRY_H6864_positionActualValue &OD->list[50]
+#define OD_ENTRY_H686C_velocityActualValue &OD->list[51]
+#define OD_ENTRY_H687A_targetPosition &OD->list[52]
+#define OD_ENTRY_H6881_profileVelocity &OD->list[53]
+#define OD_ENTRY_H6883_profileAcceleration &OD->list[54]
+#define OD_ENTRY_H6898_homingMethod &OD->list[55]
+#define OD_ENTRY_H68C2_interpolationTimePeriod &OD->list[56]
+#define OD_ENTRY_H68FF_targetVelocity &OD->list[57]
+#define OD_ENTRY_H6D02_supportedDriveModes &OD->list[58]
+#define OD_ENTRY_H6FFF_deviceType &OD->list[59]
+#define OD_ENTRY_H7040_controlWord &OD->list[60]
+#define OD_ENTRY_H7041_statusWord &OD->list[61]
+#define OD_ENTRY_H7060_modesOfOperation &OD->list[62]
+#define OD_ENTRY_H7061_modesOfOperationDisplay &OD->list[63]
+#define OD_ENTRY_H7064_positionActualValue &OD->list[64]
+#define OD_ENTRY_H706C_velocityActualValue &OD->list[65]
+#define OD_ENTRY_H707A_targetPosition &OD->list[66]
+#define OD_ENTRY_H7081_profileVelocity &OD->list[67]
+#define OD_ENTRY_H7083_profileAcceleration &OD->list[68]
+#define OD_ENTRY_H7098_homingMethod &OD->list[69]
+#define OD_ENTRY_H70C2_interpolationTimePeriod &OD->list[70]
+#define OD_ENTRY_H70FF_targetVelocity &OD->list[71]
+#define OD_ENTRY_H7502_supportedDriveModes &OD->list[72]
+#define OD_ENTRY_H77FF_deviceType &OD->list[73]
 
 
 /*******************************************************************************
