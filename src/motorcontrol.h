@@ -18,6 +18,25 @@
 #define MOT_1_TIMER_CHN 1
 #define MOT_1_USART_ADDR 0
 
+#define MOT_2_ENN_PORT 'b'
+#define MOT_2_ENN_PIN 12
+#define MOT_2_DIR_PORT 'b'
+#define MOT_2_DIR_PIN 1
+#define MOT_2_STP_PORT 'a'
+#define MOT_2_STP_PIN 15
+#define MOT_2_TIMER_NUM 2
+#define MOT_2_TIMER_CHN 1
+#define MOT_2_USART_ADDR 1
+
+#define MOT_3_ENN_PORT 'a'
+#define MOT_3_ENN_PIN 3
+#define MOT_3_DIR_PORT 'a'
+#define MOT_3_DIR_PIN 0
+#define MOT_3_STP_PORT 'b'
+#define MOT_3_STP_PIN 4
+#define MOT_3_TIMER_NUM 3
+#define MOT_3_TIMER_CHN 1
+#define MOT_3_USART_ADDR 2
 
 // copied OD struct structure / alignment from OD.h
 // this needs to be fixed if the order of these values change (i.e. new ones added in between)
@@ -71,7 +90,15 @@ typedef struct MotorData
     {
       // i2c 1, remapped = false, read status every 30 updates
       pos_sens.init(1, false, 30);
+      // set up motor and IOs
+      syn::Gpio enn(MOT_2_ENN_PORT, MOT_2_ENN_PIN);
+      syn::Gpio dir(MOT_2_DIR_PORT, MOT_2_DIR_PIN);
 
+      motor.init(enn, dir, 
+                MOT_2_TIMER_NUM, MOT_2_TIMER_CHN, 
+                MOT_2_STP_PORT, MOT_2_STP_PIN, 
+                MOTORS_USART_NUM, MOT_2_USART_ADDR,
+                false);
       // setup OD in / out data pointers
       pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x6864_positionActualValue);
       last_target_pos = 0;
@@ -80,6 +107,15 @@ typedef struct MotorData
     {
       // i2c 2, remapped = false, read status every 30 updates
       pos_sens.init(2, false, 30);
+      // set up motor and IOs
+      syn::Gpio enn(MOT_3_ENN_PORT, MOT_3_ENN_PIN);
+      syn::Gpio dir(MOT_3_DIR_PORT, MOT_3_DIR_PIN);
+
+      motor.init(enn, dir, 
+                MOT_3_TIMER_NUM, MOT_3_TIMER_CHN, 
+                MOT_3_STP_PORT, MOT_3_STP_PIN, 
+                MOTORS_USART_NUM, MOT_3_USART_ADDR,
+                false);
 
       // setup OD in / out data pointers
       pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x7064_positionActualValue);
