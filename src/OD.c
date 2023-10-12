@@ -194,10 +194,10 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .SYNCStartValue = 0x00
     },
     .x1A00_TPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x02,
+        .numberOfMappedApplicationObjectsInPDO = 0x03,
         .applicationObject1 = 0x60410010,
         .applicationObject2 = 0x68610008,
-        .applicationObject3 = 0x00000000,
+        .applicationObject3 = 0x20000010,
         .applicationObject4 = 0x00000000,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
@@ -216,10 +216,10 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .applicationObject8 = 0x00000000
     },
     .x1A02_TPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x02,
+        .numberOfMappedApplicationObjectsInPDO = 0x03,
         .applicationObject1 = 0x68410010,
         .applicationObject2 = 0x68610008,
-        .applicationObject3 = 0x00000000,
+        .applicationObject3 = 0x20010010,
         .applicationObject4 = 0x00000000,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
@@ -238,10 +238,10 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .applicationObject8 = 0x00000000
     },
     .x1A04_TPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x02,
+        .numberOfMappedApplicationObjectsInPDO = 0x03,
         .applicationObject1 = 0x70410010,
         .applicationObject2 = 0x70610008,
-        .applicationObject3 = 0x00000000,
+        .applicationObject3 = 0x20020010,
         .applicationObject4 = 0x00000000,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
@@ -275,6 +275,11 @@ OD_ATTR_RAM OD_RAM_t OD_RAM = {
         .COB_IDClientToServerRx = 0x00000600,
         .COB_IDServerToClientTx = 0x00000580
     },
+    .x2000_vtouch1 = 0x0000,
+    .x2001_vtouch2 = 0x0000,
+    .x2002_vtouch3 = 0x0000,
+    .x2003_V5v = 0x0000,
+    .x2004_vms = 0x0000,
     .x6098_homingMethod = 0,
     .x60C2_interpolationTimePeriod = {
         .numberOfElements = 0x02
@@ -338,6 +343,11 @@ typedef struct {
     OD_obj_record_t o_1A03_TPDOMappingParameter[9];
     OD_obj_record_t o_1A04_TPDOMappingParameter[9];
     OD_obj_record_t o_1A05_TPDOMappingParameter[9];
+    OD_obj_var_t o_2000_vtouch1;
+    OD_obj_var_t o_2001_vtouch2;
+    OD_obj_var_t o_2002_vtouch3;
+    OD_obj_var_t o_2003_V5v;
+    OD_obj_var_t o_2004_vms;
     OD_obj_var_t o_6040_controlWord;
     OD_obj_var_t o_6041_statusWord;
     OD_obj_var_t o_6060_modesOfOperation;
@@ -1591,6 +1601,31 @@ static CO_PROGMEM ODObjs_t ODObjs = {
             .dataLength = 4
         }
     },
+    .o_2000_vtouch1 = {
+        .dataOrig = &OD_RAM.x2000_vtouch1,
+        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
+        .dataLength = 2
+    },
+    .o_2001_vtouch2 = {
+        .dataOrig = &OD_RAM.x2001_vtouch2,
+        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
+        .dataLength = 2
+    },
+    .o_2002_vtouch3 = {
+        .dataOrig = &OD_RAM.x2002_vtouch3,
+        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
+        .dataLength = 2
+    },
+    .o_2003_V5v = {
+        .dataOrig = &OD_RAM.x2003_V5v,
+        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
+        .dataLength = 2
+    },
+    .o_2004_vms = {
+        .dataOrig = &OD_RAM.x2004_vms,
+        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
+        .dataLength = 2
+    },
     .o_6040_controlWord = {
         .dataOrig = &OD_RAM.x6040_controlWord,
         .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
@@ -1893,6 +1928,11 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x1A03, 0x09, ODT_REC, &ODObjs.o_1A03_TPDOMappingParameter, NULL},
     {0x1A04, 0x09, ODT_REC, &ODObjs.o_1A04_TPDOMappingParameter, NULL},
     {0x1A05, 0x09, ODT_REC, &ODObjs.o_1A05_TPDOMappingParameter, NULL},
+    {0x2000, 0x01, ODT_VAR, &ODObjs.o_2000_vtouch1, NULL},
+    {0x2001, 0x01, ODT_VAR, &ODObjs.o_2001_vtouch2, NULL},
+    {0x2002, 0x01, ODT_VAR, &ODObjs.o_2002_vtouch3, NULL},
+    {0x2003, 0x01, ODT_VAR, &ODObjs.o_2003_V5v, NULL},
+    {0x2004, 0x01, ODT_VAR, &ODObjs.o_2004_vms, NULL},
     {0x6040, 0x01, ODT_VAR, &ODObjs.o_6040_controlWord, NULL},
     {0x6041, 0x01, ODT_VAR, &ODObjs.o_6041_statusWord, NULL},
     {0x6060, 0x01, ODT_VAR, &ODObjs.o_6060_modesOfOperation, NULL},

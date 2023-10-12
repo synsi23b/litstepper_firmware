@@ -8,8 +8,8 @@ Description=
 CreationTime=7:43PM
 CreationDate=09-07-2023
 CreatedBy=
-ModificationTime=11:51AM
-ModificationDate=10-05-2023
+ModificationTime=2:46PM
+ModificationDate=10-11-2023
 ModifiedBy=
 
 [DeviceInfo]
@@ -1759,7 +1759,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=2
+DefaultValue=3
 PDOMapping=0
 
 [1A00sub1]
@@ -1786,7 +1786,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x20000010
 PDOMapping=0
 
 [1A00sub4]
@@ -1933,7 +1933,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=2
+DefaultValue=3
 PDOMapping=0
 
 [1A02sub1]
@@ -1960,7 +1960,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x20010010
 PDOMapping=0
 
 [1A02sub4]
@@ -2107,7 +2107,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=2
+DefaultValue=3
 PDOMapping=0
 
 [1A04sub1]
@@ -2134,7 +2134,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x20020010
 PDOMapping=0
 
 [1A04sub4]
@@ -2762,5 +2762,55 @@ DefaultValue=0x0192
 PDOMapping=0
 
 [ManufacturerObjects]
-SupportedObjects=0
+SupportedObjects=5
+1=0x2000
+2=0x2001
+3=0x2002
+4=0x2003
+5=0x2004
+
+[2000]
+ParameterName=vtouch 1
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2001]
+ParameterName=vtouch 2
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2002]
+ParameterName=vtouch 3
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2003]
+ParameterName=v5v
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2004]
+ParameterName=vms
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
 

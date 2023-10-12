@@ -88,6 +88,8 @@ typedef struct MotorData
     }
     else if(idx == 1)
     {
+      // remap alternate functions to different pins
+      syn::Gpio::remap(syn::Gpio::tim2_ch1_pa15_ch2_pb3);
       // i2c 1, remapped = false, read status every 30 updates
       pos_sens.init(1, false, 30);
       // set up motor and IOs
@@ -105,6 +107,8 @@ typedef struct MotorData
     }
     else if(idx == 2)
     {
+      // remap alternate functions to different pins
+      syn::Gpio::remap(syn::Gpio::tim3_remap_part);
       // i2c 2, remapped = false, read status every 30 updates
       pos_sens.init(2, false, 30);
       // set up motor and IOs
@@ -140,12 +144,12 @@ typedef struct MotorData
         // reached current target, reset last_target to it.
         last_target_pos = pos;
       }
-      if(motor_state.getMode() == State402::Profiled_Position)
-      {
+      //if(motor_state.getMode() == State402::Profiled_Position)
+      //{
         bool target_reached = pctrl->targetPosition == last_target_pos;
         prof_position_mode(target_reached);
         motor_state.set_target_reached(target_reached);
-      }
+      //}
     }
   }
 

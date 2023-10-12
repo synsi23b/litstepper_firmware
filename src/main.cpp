@@ -4,10 +4,23 @@
 #include "OD.h"
 #include "motorcontrol.h"
 
+#include <stdio.h>
+
 
 MotorData motors[3];
 
-syn::Gpio led_test;
+syn::Gpio led_app;
+
+void setup_adc()
+{
+  syn::Adc::init_auto_dma(&OD_RAM.x2000_vtouch1, 5);
+  syn::Adc::enable(8, 0); // B0 VTOUCH_1
+  syn::Adc::enable(6, 1); // A6 VTOUCH_2
+  syn::Adc::enable(7, 2); // A7 VTOUCH_3
+  syn::Adc::enable(5, 3); // A5 V5V
+  syn::Adc::enable(4, 4); // A4 VMS
+  syn::Adc::start();
+}
 
 class ServoLoop : public syn::Thread
 {
@@ -18,16 +31,22 @@ public:
 
   void run()
   {
+    led_app.init('c', 15);
+    led_app.mode(syn::Gpio::out_push_pull);
+    led_app.set();
+
     sleep(200); // initialize other tasks first
+
+    setup_adc();
 
     // init motors
     motors[0].init(0);
     motors[1].init(1);
     motors[2].init(2);
-
-    led_test.set();
+    
     syn::Rate<250> rate;
     rate.init();
+    int count = 250;
     // TODO enable motor according to state402, not just like that
     motors[0].motor.enable();
     motors[1].motor.enable();
@@ -37,6 +56,17 @@ public:
       motors[0].update();
       motors[1].update();
       motors[2].update();
+
+      if(motors[0].motor.target_reached() &&
+         motors[1].motor.target_reached() &&
+         motors[2].motor.target_reached())
+      {
+        led_app.set();
+      }
+      else
+      {
+        led_app.clear();
+      }
 
       rate.sleep();
     }
@@ -92,17 +122,13 @@ CANopenApp canprocess;
 
 int main(void)
 {
+  // remap some swd_jtag pins
+  syn::Gpio::set_swj_config(syn::Gpio::swj_jtag_disable);
   // initialize System and RTOS
   syn::System::init();
 
-  led_test.init('a', 9);
-  led_test.mode(syn::Gpio::out_push_pull);
-
   // start all Tasks, will run after System::spin()
   servoloop.start();
-  //motorread.start();
-  //sensortask.start();
-  
   canprocess.start();
 
   /* Start scheduler */
