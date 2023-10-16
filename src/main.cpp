@@ -7,13 +7,13 @@
 #include <stdio.h>
 
 
-MotorData motors[3];
+MotorControl motors[3];
 
 syn::Gpio led_app;
 
 void setup_adc()
 {
-  syn::Adc::init_auto_dma(&OD_RAM.x2000_vtouch1, 5);
+  syn::Adc::init_auto_dma(OD_RAM.x3000_analogVoltages, OD_CNT_ARR_3000);
   syn::Adc::enable(8, 0); // B0 VTOUCH_1
   syn::Adc::enable(6, 1); // A6 VTOUCH_2
   syn::Adc::enable(7, 2); // A7 VTOUCH_3
@@ -48,23 +48,25 @@ public:
     rate.init();
     int count = 250;
     // TODO enable motor according to state402, not just like that
-    motors[0].motor.enable();
-    motors[1].motor.enable();
-    motors[2].motor.enable();
+    //motors[0].motor.enable();
+    //motors[1].motor.enable();
+    //motors[2].motor.enable();
     while (1)
     {
       motors[0].update();
       motors[1].update();
       motors[2].update();
 
-      if(motors[0].motor.target_reached() &&
-         motors[1].motor.target_reached() &&
-         motors[2].motor.target_reached())
+      if(motors[0].is_ok() &&
+         motors[1].is_ok() &&
+         motors[2].is_ok())
       {
-        led_app.set();
+        syn::CANopenNode::set_errorbit_manufacturer(false);
+        led_app.set(); // maybe dont need LED, state is shown through canopen stack leds
       }
       else
       {
+        syn::CANopenNode::set_errorbit_manufacturer(true);
         led_app.clear();
       }
 

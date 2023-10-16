@@ -16,7 +16,7 @@
 
         Created:      07/09/2023 19:43:13
         Created By:   
-        Modified:     11/10/2023 14:46:29
+        Modified:     16/10/2023 10:55:30
         Modified By:  
 
     Device Info:
@@ -37,8 +37,6 @@
 #define OD_CNT_EM 1
 #define OD_CNT_SYNC 1
 #define OD_CNT_SYNC_PROD 1
-#define OD_CNT_STORAGE 1
-#define OD_CNT_TIME 1
 #define OD_CNT_EM_PROD 1
 #define OD_CNT_HB_PROD 1
 #define OD_CNT_SDO_SRV 1
@@ -51,8 +49,7 @@
     Sizes of OD arrays
 *******************************************************************************/
 #define OD_CNT_ARR_1003 16
-#define OD_CNT_ARR_1010 4
-#define OD_CNT_ARR_1011 4
+#define OD_CNT_ARR_3000 5
 
 
 /*******************************************************************************
@@ -63,7 +60,7 @@ typedef struct {
     uint32_t x1005_COB_ID_SYNCMessage;
     uint32_t x1006_communicationCyclePeriod;
     uint32_t x1007_synchronousWindowLength;
-    uint32_t x1012_COB_IDTimeStampObject;
+    char x100A_manufacturerSoftwareVersion[6];
     uint32_t x1014_COB_ID_EMCY;
     uint16_t x1015_inhibitTimeEMCY;
     uint16_t x1017_producerHeartbeatTime;
@@ -304,20 +301,13 @@ typedef struct {
 
 typedef struct {
     uint8_t x1001_errorRegister;
-    uint8_t x1010_storeParameters_sub0;
-    uint32_t x1010_storeParameters[OD_CNT_ARR_1010];
-    uint8_t x1011_restoreDefaultParameters_sub0;
-    uint32_t x1011_restoreDefaultParameters[OD_CNT_ARR_1011];
     struct {
         uint8_t highestSub_indexSupported;
         uint32_t COB_IDClientToServerRx;
         uint32_t COB_IDServerToClientTx;
     } x1200_SDOServerParameter;
-    uint16_t x2000_vtouch1;
-    uint16_t x2001_vtouch2;
-    uint16_t x2002_vtouch3;
-    uint16_t x2003_V5v;
-    uint16_t x2004_vms;
+    uint8_t x3000_analogVoltages_sub0;
+    uint16_t x3000_analogVoltages[OD_CNT_ARR_3000];
     uint16_t x6040_controlWord;
     uint16_t x6041_statusWord;
     int8_t x6060_modesOfOperation;
@@ -325,14 +315,10 @@ typedef struct {
     int32_t x6064_positionActualValue;
     int32_t x606C_velocityActualValue;
     int32_t x607A_targetPosition;
+    int32_t x607C_homingOffset;
     uint32_t x6081_profileVelocity;
     uint32_t x6083_profileAcceleration;
     int8_t x6098_homingMethod;
-    struct {
-        uint8_t numberOfElements;
-        uint8_t interpolationTimePeriodValue;
-        int8_t interpolationTimeIndex;
-    } x60C2_interpolationTimePeriod;
     int32_t x60FF_targetVelocity;
     uint32_t x6502_supportedDriveModes;
     uint16_t x6840_controlWord;
@@ -342,14 +328,10 @@ typedef struct {
     int32_t x6864_positionActualValue;
     int32_t x686C_velocityActualValue;
     int32_t x687A_targetPosition;
+    int32_t x687C_homingOffset;
     uint32_t x6881_profileVelocity;
     uint32_t x6883_profileAcceleration;
     int8_t x6898_homingMethod;
-    struct {
-        uint8_t numberOfElements;
-        uint8_t interpolationTimePeriodValue;
-        int8_t interpolationTimeIndex;
-    } x68C2_interpolationTimePeriod;
     int32_t x68FF_targetVelocity;
     uint32_t x6D02_supportedDriveModes;
     uint16_t x7040_controlWord;
@@ -359,14 +341,10 @@ typedef struct {
     int32_t x7064_positionActualValue;
     int32_t x706C_velocityActualValue;
     int32_t x707A_targetPosition;
+    int32_t x707C_homeingOffset;
     uint32_t x7081_profileVelocity;
     uint32_t x7083_profileAcceleration;
     int8_t x7098_homingMethod;
-    struct {
-        uint8_t numberOfElements;
-        uint8_t interpolationTimePeriodValue;
-        int8_t interpolationTimeIndex;
-    } x70C2_interpolationTimePeriod;
     int32_t x70FF_targetVelocity;
     uint32_t x7502_supportedDriveModes;
 } OD_RAM_t;
@@ -396,87 +374,81 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1005 &OD->list[3]
 #define OD_ENTRY_H1006 &OD->list[4]
 #define OD_ENTRY_H1007 &OD->list[5]
-#define OD_ENTRY_H1010 &OD->list[6]
-#define OD_ENTRY_H1011 &OD->list[7]
-#define OD_ENTRY_H1012 &OD->list[8]
-#define OD_ENTRY_H1014 &OD->list[9]
-#define OD_ENTRY_H1015 &OD->list[10]
-#define OD_ENTRY_H1017 &OD->list[11]
-#define OD_ENTRY_H1018 &OD->list[12]
-#define OD_ENTRY_H1019 &OD->list[13]
-#define OD_ENTRY_H1200 &OD->list[14]
-#define OD_ENTRY_H1280 &OD->list[15]
-#define OD_ENTRY_H1400 &OD->list[16]
-#define OD_ENTRY_H1401 &OD->list[17]
-#define OD_ENTRY_H1402 &OD->list[18]
-#define OD_ENTRY_H1403 &OD->list[19]
-#define OD_ENTRY_H1404 &OD->list[20]
-#define OD_ENTRY_H1405 &OD->list[21]
-#define OD_ENTRY_H1600 &OD->list[22]
-#define OD_ENTRY_H1601 &OD->list[23]
-#define OD_ENTRY_H1602 &OD->list[24]
-#define OD_ENTRY_H1603 &OD->list[25]
-#define OD_ENTRY_H1604 &OD->list[26]
-#define OD_ENTRY_H1605 &OD->list[27]
-#define OD_ENTRY_H1800 &OD->list[28]
-#define OD_ENTRY_H1801 &OD->list[29]
-#define OD_ENTRY_H1802 &OD->list[30]
-#define OD_ENTRY_H1803 &OD->list[31]
-#define OD_ENTRY_H1804 &OD->list[32]
-#define OD_ENTRY_H1805 &OD->list[33]
-#define OD_ENTRY_H1A00 &OD->list[34]
-#define OD_ENTRY_H1A01 &OD->list[35]
-#define OD_ENTRY_H1A02 &OD->list[36]
-#define OD_ENTRY_H1A03 &OD->list[37]
-#define OD_ENTRY_H1A04 &OD->list[38]
-#define OD_ENTRY_H1A05 &OD->list[39]
-#define OD_ENTRY_H2000 &OD->list[40]
-#define OD_ENTRY_H2001 &OD->list[41]
-#define OD_ENTRY_H2002 &OD->list[42]
-#define OD_ENTRY_H2003 &OD->list[43]
-#define OD_ENTRY_H2004 &OD->list[44]
-#define OD_ENTRY_H6040 &OD->list[45]
-#define OD_ENTRY_H6041 &OD->list[46]
-#define OD_ENTRY_H6060 &OD->list[47]
-#define OD_ENTRY_H6061 &OD->list[48]
-#define OD_ENTRY_H6064 &OD->list[49]
-#define OD_ENTRY_H606C &OD->list[50]
-#define OD_ENTRY_H607A &OD->list[51]
-#define OD_ENTRY_H6081 &OD->list[52]
-#define OD_ENTRY_H6083 &OD->list[53]
-#define OD_ENTRY_H6098 &OD->list[54]
-#define OD_ENTRY_H60C2 &OD->list[55]
-#define OD_ENTRY_H60FF &OD->list[56]
-#define OD_ENTRY_H6502 &OD->list[57]
-#define OD_ENTRY_H67FF &OD->list[58]
-#define OD_ENTRY_H6840 &OD->list[59]
-#define OD_ENTRY_H6841 &OD->list[60]
-#define OD_ENTRY_H6860 &OD->list[61]
-#define OD_ENTRY_H6861 &OD->list[62]
-#define OD_ENTRY_H6864 &OD->list[63]
-#define OD_ENTRY_H686C &OD->list[64]
-#define OD_ENTRY_H687A &OD->list[65]
-#define OD_ENTRY_H6881 &OD->list[66]
-#define OD_ENTRY_H6883 &OD->list[67]
-#define OD_ENTRY_H6898 &OD->list[68]
-#define OD_ENTRY_H68C2 &OD->list[69]
-#define OD_ENTRY_H68FF &OD->list[70]
-#define OD_ENTRY_H6D02 &OD->list[71]
-#define OD_ENTRY_H6FFF &OD->list[72]
-#define OD_ENTRY_H7040 &OD->list[73]
-#define OD_ENTRY_H7041 &OD->list[74]
-#define OD_ENTRY_H7060 &OD->list[75]
-#define OD_ENTRY_H7061 &OD->list[76]
-#define OD_ENTRY_H7064 &OD->list[77]
-#define OD_ENTRY_H706C &OD->list[78]
-#define OD_ENTRY_H707A &OD->list[79]
-#define OD_ENTRY_H7081 &OD->list[80]
-#define OD_ENTRY_H7083 &OD->list[81]
-#define OD_ENTRY_H7098 &OD->list[82]
-#define OD_ENTRY_H70C2 &OD->list[83]
-#define OD_ENTRY_H70FF &OD->list[84]
-#define OD_ENTRY_H7502 &OD->list[85]
-#define OD_ENTRY_H77FF &OD->list[86]
+#define OD_ENTRY_H100A &OD->list[6]
+#define OD_ENTRY_H1014 &OD->list[7]
+#define OD_ENTRY_H1015 &OD->list[8]
+#define OD_ENTRY_H1017 &OD->list[9]
+#define OD_ENTRY_H1018 &OD->list[10]
+#define OD_ENTRY_H1019 &OD->list[11]
+#define OD_ENTRY_H1200 &OD->list[12]
+#define OD_ENTRY_H1280 &OD->list[13]
+#define OD_ENTRY_H1400 &OD->list[14]
+#define OD_ENTRY_H1401 &OD->list[15]
+#define OD_ENTRY_H1402 &OD->list[16]
+#define OD_ENTRY_H1403 &OD->list[17]
+#define OD_ENTRY_H1404 &OD->list[18]
+#define OD_ENTRY_H1405 &OD->list[19]
+#define OD_ENTRY_H1600 &OD->list[20]
+#define OD_ENTRY_H1601 &OD->list[21]
+#define OD_ENTRY_H1602 &OD->list[22]
+#define OD_ENTRY_H1603 &OD->list[23]
+#define OD_ENTRY_H1604 &OD->list[24]
+#define OD_ENTRY_H1605 &OD->list[25]
+#define OD_ENTRY_H1800 &OD->list[26]
+#define OD_ENTRY_H1801 &OD->list[27]
+#define OD_ENTRY_H1802 &OD->list[28]
+#define OD_ENTRY_H1803 &OD->list[29]
+#define OD_ENTRY_H1804 &OD->list[30]
+#define OD_ENTRY_H1805 &OD->list[31]
+#define OD_ENTRY_H1A00 &OD->list[32]
+#define OD_ENTRY_H1A01 &OD->list[33]
+#define OD_ENTRY_H1A02 &OD->list[34]
+#define OD_ENTRY_H1A03 &OD->list[35]
+#define OD_ENTRY_H1A04 &OD->list[36]
+#define OD_ENTRY_H1A05 &OD->list[37]
+#define OD_ENTRY_H3000 &OD->list[38]
+#define OD_ENTRY_H6040 &OD->list[39]
+#define OD_ENTRY_H6041 &OD->list[40]
+#define OD_ENTRY_H6060 &OD->list[41]
+#define OD_ENTRY_H6061 &OD->list[42]
+#define OD_ENTRY_H6064 &OD->list[43]
+#define OD_ENTRY_H606C &OD->list[44]
+#define OD_ENTRY_H607A &OD->list[45]
+#define OD_ENTRY_H607C &OD->list[46]
+#define OD_ENTRY_H6081 &OD->list[47]
+#define OD_ENTRY_H6083 &OD->list[48]
+#define OD_ENTRY_H6098 &OD->list[49]
+#define OD_ENTRY_H60FF &OD->list[50]
+#define OD_ENTRY_H6502 &OD->list[51]
+#define OD_ENTRY_H67FF &OD->list[52]
+#define OD_ENTRY_H6840 &OD->list[53]
+#define OD_ENTRY_H6841 &OD->list[54]
+#define OD_ENTRY_H6860 &OD->list[55]
+#define OD_ENTRY_H6861 &OD->list[56]
+#define OD_ENTRY_H6864 &OD->list[57]
+#define OD_ENTRY_H686C &OD->list[58]
+#define OD_ENTRY_H687A &OD->list[59]
+#define OD_ENTRY_H687C &OD->list[60]
+#define OD_ENTRY_H6881 &OD->list[61]
+#define OD_ENTRY_H6883 &OD->list[62]
+#define OD_ENTRY_H6898 &OD->list[63]
+#define OD_ENTRY_H68FF &OD->list[64]
+#define OD_ENTRY_H6D02 &OD->list[65]
+#define OD_ENTRY_H6FFF &OD->list[66]
+#define OD_ENTRY_H7040 &OD->list[67]
+#define OD_ENTRY_H7041 &OD->list[68]
+#define OD_ENTRY_H7060 &OD->list[69]
+#define OD_ENTRY_H7061 &OD->list[70]
+#define OD_ENTRY_H7064 &OD->list[71]
+#define OD_ENTRY_H706C &OD->list[72]
+#define OD_ENTRY_H707A &OD->list[73]
+#define OD_ENTRY_H707C &OD->list[74]
+#define OD_ENTRY_H7081 &OD->list[75]
+#define OD_ENTRY_H7083 &OD->list[76]
+#define OD_ENTRY_H7098 &OD->list[77]
+#define OD_ENTRY_H70FF &OD->list[78]
+#define OD_ENTRY_H7502 &OD->list[79]
+#define OD_ENTRY_H77FF &OD->list[80]
 
 
 /*******************************************************************************
@@ -488,87 +460,81 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1005_COB_ID_SYNCMessage &OD->list[3]
 #define OD_ENTRY_H1006_communicationCyclePeriod &OD->list[4]
 #define OD_ENTRY_H1007_synchronousWindowLength &OD->list[5]
-#define OD_ENTRY_H1010_storeParameters &OD->list[6]
-#define OD_ENTRY_H1011_restoreDefaultParameters &OD->list[7]
-#define OD_ENTRY_H1012_COB_IDTimeStampObject &OD->list[8]
-#define OD_ENTRY_H1014_COB_ID_EMCY &OD->list[9]
-#define OD_ENTRY_H1015_inhibitTimeEMCY &OD->list[10]
-#define OD_ENTRY_H1017_producerHeartbeatTime &OD->list[11]
-#define OD_ENTRY_H1018_identity &OD->list[12]
-#define OD_ENTRY_H1019_synchronousCounterOverflowValue &OD->list[13]
-#define OD_ENTRY_H1200_SDOServerParameter &OD->list[14]
-#define OD_ENTRY_H1280_SDOClientParameter &OD->list[15]
-#define OD_ENTRY_H1400_RPDOCommunicationParameter &OD->list[16]
-#define OD_ENTRY_H1401_RPDOCommunicationParameter &OD->list[17]
-#define OD_ENTRY_H1402_RPDOCommunicationParameter &OD->list[18]
-#define OD_ENTRY_H1403_RPDOCommunicationParameter &OD->list[19]
-#define OD_ENTRY_H1404_RPDOCommunicationParameter &OD->list[20]
-#define OD_ENTRY_H1405_RPDOCommunicationParameter &OD->list[21]
-#define OD_ENTRY_H1600_RPDOMappingParameter &OD->list[22]
-#define OD_ENTRY_H1601_RPDOMappingParameter &OD->list[23]
-#define OD_ENTRY_H1602_RPDOMappingParameter &OD->list[24]
-#define OD_ENTRY_H1603_RPDOMappingParameter &OD->list[25]
-#define OD_ENTRY_H1604_RPDOMappingParameter &OD->list[26]
-#define OD_ENTRY_H1605_RPDOMappingParameter &OD->list[27]
-#define OD_ENTRY_H1800_TPDOCommunicationParameter &OD->list[28]
-#define OD_ENTRY_H1801_TPDOCommunicationParameter &OD->list[29]
-#define OD_ENTRY_H1802_TPDOCommunicationParameter &OD->list[30]
-#define OD_ENTRY_H1803_TPDOCommunicationParameter &OD->list[31]
-#define OD_ENTRY_H1804_TPDOCommunicationParameter &OD->list[32]
-#define OD_ENTRY_H1805_TPDOCommunicationParameter &OD->list[33]
-#define OD_ENTRY_H1A00_TPDOMappingParameter &OD->list[34]
-#define OD_ENTRY_H1A01_TPDOMappingParameter &OD->list[35]
-#define OD_ENTRY_H1A02_TPDOMappingParameter &OD->list[36]
-#define OD_ENTRY_H1A03_TPDOMappingParameter &OD->list[37]
-#define OD_ENTRY_H1A04_TPDOMappingParameter &OD->list[38]
-#define OD_ENTRY_H1A05_TPDOMappingParameter &OD->list[39]
-#define OD_ENTRY_H2000_vtouch1 &OD->list[40]
-#define OD_ENTRY_H2001_vtouch2 &OD->list[41]
-#define OD_ENTRY_H2002_vtouch3 &OD->list[42]
-#define OD_ENTRY_H2003_V5v &OD->list[43]
-#define OD_ENTRY_H2004_vms &OD->list[44]
-#define OD_ENTRY_H6040_controlWord &OD->list[45]
-#define OD_ENTRY_H6041_statusWord &OD->list[46]
-#define OD_ENTRY_H6060_modesOfOperation &OD->list[47]
-#define OD_ENTRY_H6061_modesOfOperationDisplay &OD->list[48]
-#define OD_ENTRY_H6064_positionActualValue &OD->list[49]
-#define OD_ENTRY_H606C_velocityActualValue &OD->list[50]
-#define OD_ENTRY_H607A_targetPosition &OD->list[51]
-#define OD_ENTRY_H6081_profileVelocity &OD->list[52]
-#define OD_ENTRY_H6083_profileAcceleration &OD->list[53]
-#define OD_ENTRY_H6098_homingMethod &OD->list[54]
-#define OD_ENTRY_H60C2_interpolationTimePeriod &OD->list[55]
-#define OD_ENTRY_H60FF_targetVelocity &OD->list[56]
-#define OD_ENTRY_H6502_supportedDriveModes &OD->list[57]
-#define OD_ENTRY_H67FF_deviceType &OD->list[58]
-#define OD_ENTRY_H6840_controlWord &OD->list[59]
-#define OD_ENTRY_H6841_statusWord &OD->list[60]
-#define OD_ENTRY_H6860_modesOfOperation &OD->list[61]
-#define OD_ENTRY_H6861_modesOfOperationDisplay &OD->list[62]
-#define OD_ENTRY_H6864_positionActualValue &OD->list[63]
-#define OD_ENTRY_H686C_velocityActualValue &OD->list[64]
-#define OD_ENTRY_H687A_targetPosition &OD->list[65]
-#define OD_ENTRY_H6881_profileVelocity &OD->list[66]
-#define OD_ENTRY_H6883_profileAcceleration &OD->list[67]
-#define OD_ENTRY_H6898_homingMethod &OD->list[68]
-#define OD_ENTRY_H68C2_interpolationTimePeriod &OD->list[69]
-#define OD_ENTRY_H68FF_targetVelocity &OD->list[70]
-#define OD_ENTRY_H6D02_supportedDriveModes &OD->list[71]
-#define OD_ENTRY_H6FFF_deviceType &OD->list[72]
-#define OD_ENTRY_H7040_controlWord &OD->list[73]
-#define OD_ENTRY_H7041_statusWord &OD->list[74]
-#define OD_ENTRY_H7060_modesOfOperation &OD->list[75]
-#define OD_ENTRY_H7061_modesOfOperationDisplay &OD->list[76]
-#define OD_ENTRY_H7064_positionActualValue &OD->list[77]
-#define OD_ENTRY_H706C_velocityActualValue &OD->list[78]
-#define OD_ENTRY_H707A_targetPosition &OD->list[79]
-#define OD_ENTRY_H7081_profileVelocity &OD->list[80]
-#define OD_ENTRY_H7083_profileAcceleration &OD->list[81]
-#define OD_ENTRY_H7098_homingMethod &OD->list[82]
-#define OD_ENTRY_H70C2_interpolationTimePeriod &OD->list[83]
-#define OD_ENTRY_H70FF_targetVelocity &OD->list[84]
-#define OD_ENTRY_H7502_supportedDriveModes &OD->list[85]
-#define OD_ENTRY_H77FF_deviceType &OD->list[86]
+#define OD_ENTRY_H100A_manufacturerSoftwareVersion &OD->list[6]
+#define OD_ENTRY_H1014_COB_ID_EMCY &OD->list[7]
+#define OD_ENTRY_H1015_inhibitTimeEMCY &OD->list[8]
+#define OD_ENTRY_H1017_producerHeartbeatTime &OD->list[9]
+#define OD_ENTRY_H1018_identity &OD->list[10]
+#define OD_ENTRY_H1019_synchronousCounterOverflowValue &OD->list[11]
+#define OD_ENTRY_H1200_SDOServerParameter &OD->list[12]
+#define OD_ENTRY_H1280_SDOClientParameter &OD->list[13]
+#define OD_ENTRY_H1400_RPDOCommunicationParameter &OD->list[14]
+#define OD_ENTRY_H1401_RPDOCommunicationParameter &OD->list[15]
+#define OD_ENTRY_H1402_RPDOCommunicationParameter &OD->list[16]
+#define OD_ENTRY_H1403_RPDOCommunicationParameter &OD->list[17]
+#define OD_ENTRY_H1404_RPDOCommunicationParameter &OD->list[18]
+#define OD_ENTRY_H1405_RPDOCommunicationParameter &OD->list[19]
+#define OD_ENTRY_H1600_RPDOMappingParameter &OD->list[20]
+#define OD_ENTRY_H1601_RPDOMappingParameter &OD->list[21]
+#define OD_ENTRY_H1602_RPDOMappingParameter &OD->list[22]
+#define OD_ENTRY_H1603_RPDOMappingParameter &OD->list[23]
+#define OD_ENTRY_H1604_RPDOMappingParameter &OD->list[24]
+#define OD_ENTRY_H1605_RPDOMappingParameter &OD->list[25]
+#define OD_ENTRY_H1800_TPDOCommunicationParameter &OD->list[26]
+#define OD_ENTRY_H1801_TPDOCommunicationParameter &OD->list[27]
+#define OD_ENTRY_H1802_TPDOCommunicationParameter &OD->list[28]
+#define OD_ENTRY_H1803_TPDOCommunicationParameter &OD->list[29]
+#define OD_ENTRY_H1804_TPDOCommunicationParameter &OD->list[30]
+#define OD_ENTRY_H1805_TPDOCommunicationParameter &OD->list[31]
+#define OD_ENTRY_H1A00_TPDOMappingParameter &OD->list[32]
+#define OD_ENTRY_H1A01_TPDOMappingParameter &OD->list[33]
+#define OD_ENTRY_H1A02_TPDOMappingParameter &OD->list[34]
+#define OD_ENTRY_H1A03_TPDOMappingParameter &OD->list[35]
+#define OD_ENTRY_H1A04_TPDOMappingParameter &OD->list[36]
+#define OD_ENTRY_H1A05_TPDOMappingParameter &OD->list[37]
+#define OD_ENTRY_H3000_analogVoltages &OD->list[38]
+#define OD_ENTRY_H6040_controlWord &OD->list[39]
+#define OD_ENTRY_H6041_statusWord &OD->list[40]
+#define OD_ENTRY_H6060_modesOfOperation &OD->list[41]
+#define OD_ENTRY_H6061_modesOfOperationDisplay &OD->list[42]
+#define OD_ENTRY_H6064_positionActualValue &OD->list[43]
+#define OD_ENTRY_H606C_velocityActualValue &OD->list[44]
+#define OD_ENTRY_H607A_targetPosition &OD->list[45]
+#define OD_ENTRY_H607C_homingOffset &OD->list[46]
+#define OD_ENTRY_H6081_profileVelocity &OD->list[47]
+#define OD_ENTRY_H6083_profileAcceleration &OD->list[48]
+#define OD_ENTRY_H6098_homingMethod &OD->list[49]
+#define OD_ENTRY_H60FF_targetVelocity &OD->list[50]
+#define OD_ENTRY_H6502_supportedDriveModes &OD->list[51]
+#define OD_ENTRY_H67FF_deviceType &OD->list[52]
+#define OD_ENTRY_H6840_controlWord &OD->list[53]
+#define OD_ENTRY_H6841_statusWord &OD->list[54]
+#define OD_ENTRY_H6860_modesOfOperation &OD->list[55]
+#define OD_ENTRY_H6861_modesOfOperationDisplay &OD->list[56]
+#define OD_ENTRY_H6864_positionActualValue &OD->list[57]
+#define OD_ENTRY_H686C_velocityActualValue &OD->list[58]
+#define OD_ENTRY_H687A_targetPosition &OD->list[59]
+#define OD_ENTRY_H687C_homingOffset &OD->list[60]
+#define OD_ENTRY_H6881_profileVelocity &OD->list[61]
+#define OD_ENTRY_H6883_profileAcceleration &OD->list[62]
+#define OD_ENTRY_H6898_homingMethod &OD->list[63]
+#define OD_ENTRY_H68FF_targetVelocity &OD->list[64]
+#define OD_ENTRY_H6D02_supportedDriveModes &OD->list[65]
+#define OD_ENTRY_H6FFF_deviceType &OD->list[66]
+#define OD_ENTRY_H7040_controlWord &OD->list[67]
+#define OD_ENTRY_H7041_statusWord &OD->list[68]
+#define OD_ENTRY_H7060_modesOfOperation &OD->list[69]
+#define OD_ENTRY_H7061_modesOfOperationDisplay &OD->list[70]
+#define OD_ENTRY_H7064_positionActualValue &OD->list[71]
+#define OD_ENTRY_H706C_velocityActualValue &OD->list[72]
+#define OD_ENTRY_H707A_targetPosition &OD->list[73]
+#define OD_ENTRY_H707C_homeingOffset &OD->list[74]
+#define OD_ENTRY_H7081_profileVelocity &OD->list[75]
+#define OD_ENTRY_H7083_profileAcceleration &OD->list[76]
+#define OD_ENTRY_H7098_homingMethod &OD->list[77]
+#define OD_ENTRY_H70FF_targetVelocity &OD->list[78]
+#define OD_ENTRY_H7502_supportedDriveModes &OD->list[79]
+#define OD_ENTRY_H77FF_deviceType &OD->list[80]
 
 
 /*******************************************************************************
@@ -591,7 +557,7 @@ extern OD_ATTR_OD OD_t *OD;
     (config).ENTRY_H1200 = OD_ENTRY_H1200;\
     (config).CNT_SDO_CLI = OD_CNT_SDO_CLI;\
     (config).ENTRY_H1280 = OD_ENTRY_H1280;\
-    (config).CNT_TIME = OD_CNT_TIME;\
+    (config).CNT_TIME = 0;\
     (config).ENTRY_H1012 = OD_ENTRY_H1012;\
     (config).CNT_SYNC = OD_CNT_SYNC;\
     (config).ENTRY_H1005 = OD_ENTRY_H1005;\

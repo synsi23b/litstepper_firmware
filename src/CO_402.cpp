@@ -347,51 +347,51 @@ void State402::set_target_reached(bool reached)
     }
 }
 
-void State402::run_profiled_position_mode()
-{
-    static bool once = false;
-    int32_t target = OD_RAM.x607A_targetPosition;
-    int32_t actual = OD_RAM.x6064_positionActualValue;
-    if (actual < target)
-    {
-        once = true;
-        OD_RAM.x6064_positionActualValue = actual + 1;
-    }
-    else if (actual > target)
-    {
-        once = true;
-        OD_RAM.x6064_positionActualValue = actual - 1;
-    }
-    else if (once)
-    {
-        once = false;
-        set_clr_status_bit(SW_Target_reached, SW_Operation_mode_specific0);
-    }
-}
+// void State402::run_profiled_position_mode()
+// {
+//     static bool once = false;
+//     int32_t target = OD_RAM.x607A_targetPosition;
+//     int32_t actual = OD_RAM.x6064_positionActualValue;
+//     if (actual < target)
+//     {
+//         once = true;
+//         OD_RAM.x6064_positionActualValue = actual + 1;
+//     }
+//     else if (actual > target)
+//     {
+//         once = true;
+//         OD_RAM.x6064_positionActualValue = actual - 1;
+//     }
+//     else if (once)
+//     {
+//         once = false;
+//         set_clr_status_bit(SW_Target_reached, SW_Operation_mode_specific0);
+//     }
+// }
 
-void State402::run_cyclic_position_mode()
-{
-    run_profiled_position_mode();
-}
+// void State402::run_cyclic_position_mode()
+// {
+//     run_profiled_position_mode();
+// }
 
-void State402::run_interpolated_position_mode()
-{
-    run_profiled_position_mode();
-}
+// void State402::run_interpolated_position_mode()
+// {
+//     run_profiled_position_mode();
+// }
 
-void State402::tick()
-{
-    static syn::DeadlineTimer dltimer(2); // run at 2 millisec interval timeout
+// void State402::tick()
+// {
+//     static syn::DeadlineTimer dltimer(2); // run at 2 millisec interval timeout
 
-    if (_runner != NULL)
-    {
-        if (dltimer.is_expired())
-        {
-            dltimer.reset(2);
-            (this->*_runner)();
-        }
-    }
-}
+//     if (_runner != NULL)
+//     {
+//         if (dltimer.is_expired())
+//         {
+//             dltimer.reset(2);
+//             (this->*_runner)();
+//         }
+//     }
+// }
 
 void State402::setStatusword(InternalState is)
 {

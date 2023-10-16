@@ -25,7 +25,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
     .x1005_COB_ID_SYNCMessage = 0x00000080,
     .x1006_communicationCyclePeriod = 0x00000000,
     .x1007_synchronousWindowLength = 0x00000000,
-    .x1012_COB_IDTimeStampObject = 0x00000100,
+    .x100A_manufacturerSoftwareVersion = {'0', '.', '1', '.', '0', 0},
     .x1014_COB_ID_EMCY = 0x00000080,
     .x1015_inhibitTimeEMCY = 0x0000,
     .x1017_producerHeartbeatTime = 0x1388,
@@ -197,7 +197,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .numberOfMappedApplicationObjectsInPDO = 0x03,
         .applicationObject1 = 0x60410010,
         .applicationObject2 = 0x68610008,
-        .applicationObject3 = 0x20000010,
+        .applicationObject3 = 0x30000110,
         .applicationObject4 = 0x00000000,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
@@ -219,7 +219,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .numberOfMappedApplicationObjectsInPDO = 0x03,
         .applicationObject1 = 0x68410010,
         .applicationObject2 = 0x68610008,
-        .applicationObject3 = 0x20010010,
+        .applicationObject3 = 0x30000210,
         .applicationObject4 = 0x00000000,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
@@ -241,7 +241,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .numberOfMappedApplicationObjectsInPDO = 0x03,
         .applicationObject1 = 0x70410010,
         .applicationObject2 = 0x70610008,
-        .applicationObject3 = 0x20020010,
+        .applicationObject3 = 0x30000310,
         .applicationObject4 = 0x00000000,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
@@ -266,35 +266,25 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
 
 OD_ATTR_RAM OD_RAM_t OD_RAM = {
     .x1001_errorRegister = 0x00,
-    .x1010_storeParameters_sub0 = 0x04,
-    .x1010_storeParameters = {0x00000001, 0x00000001, 0x00000001, 0x00000001},
-    .x1011_restoreDefaultParameters_sub0 = 0x04,
-    .x1011_restoreDefaultParameters = {0x00000001, 0x00000001, 0x00000001, 0x00000001},
     .x1200_SDOServerParameter = {
         .highestSub_indexSupported = 0x02,
         .COB_IDClientToServerRx = 0x00000600,
         .COB_IDServerToClientTx = 0x00000580
     },
-    .x2000_vtouch1 = 0x0000,
-    .x2001_vtouch2 = 0x0000,
-    .x2002_vtouch3 = 0x0000,
-    .x2003_V5v = 0x0000,
-    .x2004_vms = 0x0000,
+    .x3000_analogVoltages_sub0 = 0x05,
+    .x3000_analogVoltages = {0x0000, 0x0000, 0x0000, 0x0000, 0x0000},
+    .x607C_homingOffset = 0,
+    .x6081_profileVelocity = 0x00002000,
     .x6098_homingMethod = 0,
-    .x60C2_interpolationTimePeriod = {
-        .numberOfElements = 0x02
-    },
-    .x6502_supportedDriveModes = 0x001F0065,
+    .x6502_supportedDriveModes = 0x00000021,
+    .x687C_homingOffset = 0,
+    .x6881_profileVelocity = 0x00002000,
     .x6898_homingMethod = 0,
-    .x68C2_interpolationTimePeriod = {
-        .numberOfElements = 0x02
-    },
-    .x6D02_supportedDriveModes = 0x001F0065,
+    .x6D02_supportedDriveModes = 0x00000021,
+    .x707C_homeingOffset = 0,
+    .x7081_profileVelocity = 0x00002000,
     .x7098_homingMethod = 0,
-    .x70C2_interpolationTimePeriod = {
-        .numberOfElements = 0x02
-    },
-    .x7502_supportedDriveModes = 0x001F0065
+    .x7502_supportedDriveModes = 0x00000021
 };
 
 
@@ -309,9 +299,7 @@ typedef struct {
     OD_obj_var_t o_1005_COB_ID_SYNCMessage;
     OD_obj_var_t o_1006_communicationCyclePeriod;
     OD_obj_var_t o_1007_synchronousWindowLength;
-    OD_obj_array_t o_1010_storeParameters;
-    OD_obj_array_t o_1011_restoreDefaultParameters;
-    OD_obj_var_t o_1012_COB_IDTimeStampObject;
+    OD_obj_var_t o_100A_manufacturerSoftwareVersion;
     OD_obj_var_t o_1014_COB_ID_EMCY;
     OD_obj_var_t o_1015_inhibitTimeEMCY;
     OD_obj_var_t o_1017_producerHeartbeatTime;
@@ -343,11 +331,7 @@ typedef struct {
     OD_obj_record_t o_1A03_TPDOMappingParameter[9];
     OD_obj_record_t o_1A04_TPDOMappingParameter[9];
     OD_obj_record_t o_1A05_TPDOMappingParameter[9];
-    OD_obj_var_t o_2000_vtouch1;
-    OD_obj_var_t o_2001_vtouch2;
-    OD_obj_var_t o_2002_vtouch3;
-    OD_obj_var_t o_2003_V5v;
-    OD_obj_var_t o_2004_vms;
+    OD_obj_array_t o_3000_analogVoltages;
     OD_obj_var_t o_6040_controlWord;
     OD_obj_var_t o_6041_statusWord;
     OD_obj_var_t o_6060_modesOfOperation;
@@ -355,10 +339,10 @@ typedef struct {
     OD_obj_var_t o_6064_positionActualValue;
     OD_obj_var_t o_606C_velocityActualValue;
     OD_obj_var_t o_607A_targetPosition;
+    OD_obj_var_t o_607C_homingOffset;
     OD_obj_var_t o_6081_profileVelocity;
     OD_obj_var_t o_6083_profileAcceleration;
     OD_obj_var_t o_6098_homingMethod;
-    OD_obj_record_t o_60C2_interpolationTimePeriod[3];
     OD_obj_var_t o_60FF_targetVelocity;
     OD_obj_var_t o_6502_supportedDriveModes;
     OD_obj_var_t o_67FF_deviceType;
@@ -369,10 +353,10 @@ typedef struct {
     OD_obj_var_t o_6864_positionActualValue;
     OD_obj_var_t o_686C_velocityActualValue;
     OD_obj_var_t o_687A_targetPosition;
+    OD_obj_var_t o_687C_homingOffset;
     OD_obj_var_t o_6881_profileVelocity;
     OD_obj_var_t o_6883_profileAcceleration;
     OD_obj_var_t o_6898_homingMethod;
-    OD_obj_record_t o_68C2_interpolationTimePeriod[3];
     OD_obj_var_t o_68FF_targetVelocity;
     OD_obj_var_t o_6D02_supportedDriveModes;
     OD_obj_var_t o_6FFF_deviceType;
@@ -383,10 +367,10 @@ typedef struct {
     OD_obj_var_t o_7064_positionActualValue;
     OD_obj_var_t o_706C_velocityActualValue;
     OD_obj_var_t o_707A_targetPosition;
+    OD_obj_var_t o_707C_homeingOffset;
     OD_obj_var_t o_7081_profileVelocity;
     OD_obj_var_t o_7083_profileAcceleration;
     OD_obj_var_t o_7098_homingMethod;
-    OD_obj_record_t o_70C2_interpolationTimePeriod[3];
     OD_obj_var_t o_70FF_targetVelocity;
     OD_obj_var_t o_7502_supportedDriveModes;
     OD_obj_var_t o_77FF_deviceType;
@@ -426,26 +410,10 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .attribute = ODA_SDO_RW | ODA_MB,
         .dataLength = 4
     },
-    .o_1010_storeParameters = {
-        .dataOrig0 = &OD_RAM.x1010_storeParameters_sub0,
-        .dataOrig = &OD_RAM.x1010_storeParameters[0],
-        .attribute0 = ODA_SDO_R,
-        .attribute = ODA_SDO_RW | ODA_MB,
-        .dataElementLength = 4,
-        .dataElementSizeof = sizeof(uint32_t)
-    },
-    .o_1011_restoreDefaultParameters = {
-        .dataOrig0 = &OD_RAM.x1011_restoreDefaultParameters_sub0,
-        .dataOrig = &OD_RAM.x1011_restoreDefaultParameters[0],
-        .attribute0 = ODA_SDO_R,
-        .attribute = ODA_SDO_RW | ODA_MB,
-        .dataElementLength = 4,
-        .dataElementSizeof = sizeof(uint32_t)
-    },
-    .o_1012_COB_IDTimeStampObject = {
-        .dataOrig = &OD_PERSIST_COMM.x1012_COB_IDTimeStampObject,
-        .attribute = ODA_SDO_RW | ODA_MB,
-        .dataLength = 4
+    .o_100A_manufacturerSoftwareVersion = {
+        .dataOrig = &OD_PERSIST_COMM.x100A_manufacturerSoftwareVersion[0],
+        .attribute = ODA_SDO_R | ODA_STR,
+        .dataLength = 5
     },
     .o_1014_COB_ID_EMCY = {
         .dataOrig = &OD_PERSIST_COMM.x1014_COB_ID_EMCY,
@@ -1601,30 +1569,13 @@ static CO_PROGMEM ODObjs_t ODObjs = {
             .dataLength = 4
         }
     },
-    .o_2000_vtouch1 = {
-        .dataOrig = &OD_RAM.x2000_vtouch1,
+    .o_3000_analogVoltages = {
+        .dataOrig0 = &OD_RAM.x3000_analogVoltages_sub0,
+        .dataOrig = &OD_RAM.x3000_analogVoltages[0],
+        .attribute0 = ODA_SDO_R,
         .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 2
-    },
-    .o_2001_vtouch2 = {
-        .dataOrig = &OD_RAM.x2001_vtouch2,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 2
-    },
-    .o_2002_vtouch3 = {
-        .dataOrig = &OD_RAM.x2002_vtouch3,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 2
-    },
-    .o_2003_V5v = {
-        .dataOrig = &OD_RAM.x2003_V5v,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 2
-    },
-    .o_2004_vms = {
-        .dataOrig = &OD_RAM.x2004_vms,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 2
+        .dataElementLength = 2,
+        .dataElementSizeof = sizeof(uint16_t)
     },
     .o_6040_controlWord = {
         .dataOrig = &OD_RAM.x6040_controlWord,
@@ -1661,6 +1612,11 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
         .dataLength = 4
     },
+    .o_607C_homingOffset = {
+        .dataOrig = &OD_RAM.x607C_homingOffset,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
     .o_6081_profileVelocity = {
         .dataOrig = &OD_RAM.x6081_profileVelocity,
         .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
@@ -1675,26 +1631,6 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .dataOrig = &OD_RAM.x6098_homingMethod,
         .attribute = ODA_SDO_RW | ODA_RPDO,
         .dataLength = 1
-    },
-    .o_60C2_interpolationTimePeriod = {
-        {
-            .dataOrig = &OD_RAM.x60C2_interpolationTimePeriod.numberOfElements,
-            .subIndex = 0,
-            .attribute = ODA_SDO_R,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_RAM.x60C2_interpolationTimePeriod.interpolationTimePeriodValue,
-            .subIndex = 1,
-            .attribute = ODA_SDO_RW | ODA_RPDO,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_RAM.x60C2_interpolationTimePeriod.interpolationTimeIndex,
-            .subIndex = 2,
-            .attribute = ODA_SDO_RW | ODA_RPDO,
-            .dataLength = 1
-        }
     },
     .o_60FF_targetVelocity = {
         .dataOrig = &OD_RAM.x60FF_targetVelocity,
@@ -1746,6 +1682,11 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
         .dataLength = 4
     },
+    .o_687C_homingOffset = {
+        .dataOrig = &OD_RAM.x687C_homingOffset,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
     .o_6881_profileVelocity = {
         .dataOrig = &OD_RAM.x6881_profileVelocity,
         .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
@@ -1760,26 +1701,6 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .dataOrig = &OD_RAM.x6898_homingMethod,
         .attribute = ODA_SDO_RW | ODA_RPDO,
         .dataLength = 1
-    },
-    .o_68C2_interpolationTimePeriod = {
-        {
-            .dataOrig = &OD_RAM.x68C2_interpolationTimePeriod.numberOfElements,
-            .subIndex = 0,
-            .attribute = ODA_SDO_R,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_RAM.x68C2_interpolationTimePeriod.interpolationTimePeriodValue,
-            .subIndex = 1,
-            .attribute = ODA_SDO_RW | ODA_RPDO,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_RAM.x68C2_interpolationTimePeriod.interpolationTimeIndex,
-            .subIndex = 2,
-            .attribute = ODA_SDO_RW | ODA_RPDO,
-            .dataLength = 1
-        }
     },
     .o_68FF_targetVelocity = {
         .dataOrig = &OD_RAM.x68FF_targetVelocity,
@@ -1831,6 +1752,11 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
         .dataLength = 4
     },
+    .o_707C_homeingOffset = {
+        .dataOrig = &OD_RAM.x707C_homeingOffset,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
     .o_7081_profileVelocity = {
         .dataOrig = &OD_RAM.x7081_profileVelocity,
         .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
@@ -1845,26 +1771,6 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .dataOrig = &OD_RAM.x7098_homingMethod,
         .attribute = ODA_SDO_RW | ODA_RPDO,
         .dataLength = 1
-    },
-    .o_70C2_interpolationTimePeriod = {
-        {
-            .dataOrig = &OD_RAM.x70C2_interpolationTimePeriod.numberOfElements,
-            .subIndex = 0,
-            .attribute = ODA_SDO_R,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_RAM.x70C2_interpolationTimePeriod.interpolationTimePeriodValue,
-            .subIndex = 1,
-            .attribute = ODA_SDO_RW | ODA_RPDO,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_RAM.x70C2_interpolationTimePeriod.interpolationTimeIndex,
-            .subIndex = 2,
-            .attribute = ODA_SDO_RW | ODA_RPDO,
-            .dataLength = 1
-        }
     },
     .o_70FF_targetVelocity = {
         .dataOrig = &OD_RAM.x70FF_targetVelocity,
@@ -1894,9 +1800,7 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x1005, 0x01, ODT_VAR, &ODObjs.o_1005_COB_ID_SYNCMessage, NULL},
     {0x1006, 0x01, ODT_VAR, &ODObjs.o_1006_communicationCyclePeriod, NULL},
     {0x1007, 0x01, ODT_VAR, &ODObjs.o_1007_synchronousWindowLength, NULL},
-    {0x1010, 0x05, ODT_ARR, &ODObjs.o_1010_storeParameters, NULL},
-    {0x1011, 0x05, ODT_ARR, &ODObjs.o_1011_restoreDefaultParameters, NULL},
-    {0x1012, 0x01, ODT_VAR, &ODObjs.o_1012_COB_IDTimeStampObject, NULL},
+    {0x100A, 0x01, ODT_VAR, &ODObjs.o_100A_manufacturerSoftwareVersion, NULL},
     {0x1014, 0x01, ODT_VAR, &ODObjs.o_1014_COB_ID_EMCY, NULL},
     {0x1015, 0x01, ODT_VAR, &ODObjs.o_1015_inhibitTimeEMCY, NULL},
     {0x1017, 0x01, ODT_VAR, &ODObjs.o_1017_producerHeartbeatTime, NULL},
@@ -1928,11 +1832,7 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x1A03, 0x09, ODT_REC, &ODObjs.o_1A03_TPDOMappingParameter, NULL},
     {0x1A04, 0x09, ODT_REC, &ODObjs.o_1A04_TPDOMappingParameter, NULL},
     {0x1A05, 0x09, ODT_REC, &ODObjs.o_1A05_TPDOMappingParameter, NULL},
-    {0x2000, 0x01, ODT_VAR, &ODObjs.o_2000_vtouch1, NULL},
-    {0x2001, 0x01, ODT_VAR, &ODObjs.o_2001_vtouch2, NULL},
-    {0x2002, 0x01, ODT_VAR, &ODObjs.o_2002_vtouch3, NULL},
-    {0x2003, 0x01, ODT_VAR, &ODObjs.o_2003_V5v, NULL},
-    {0x2004, 0x01, ODT_VAR, &ODObjs.o_2004_vms, NULL},
+    {0x3000, 0x06, ODT_ARR, &ODObjs.o_3000_analogVoltages, NULL},
     {0x6040, 0x01, ODT_VAR, &ODObjs.o_6040_controlWord, NULL},
     {0x6041, 0x01, ODT_VAR, &ODObjs.o_6041_statusWord, NULL},
     {0x6060, 0x01, ODT_VAR, &ODObjs.o_6060_modesOfOperation, NULL},
@@ -1940,10 +1840,10 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x6064, 0x01, ODT_VAR, &ODObjs.o_6064_positionActualValue, NULL},
     {0x606C, 0x01, ODT_VAR, &ODObjs.o_606C_velocityActualValue, NULL},
     {0x607A, 0x01, ODT_VAR, &ODObjs.o_607A_targetPosition, NULL},
+    {0x607C, 0x01, ODT_VAR, &ODObjs.o_607C_homingOffset, NULL},
     {0x6081, 0x01, ODT_VAR, &ODObjs.o_6081_profileVelocity, NULL},
     {0x6083, 0x01, ODT_VAR, &ODObjs.o_6083_profileAcceleration, NULL},
     {0x6098, 0x01, ODT_VAR, &ODObjs.o_6098_homingMethod, NULL},
-    {0x60C2, 0x03, ODT_REC, &ODObjs.o_60C2_interpolationTimePeriod, NULL},
     {0x60FF, 0x01, ODT_VAR, &ODObjs.o_60FF_targetVelocity, NULL},
     {0x6502, 0x01, ODT_VAR, &ODObjs.o_6502_supportedDriveModes, NULL},
     {0x67FF, 0x01, ODT_VAR, &ODObjs.o_67FF_deviceType, NULL},
@@ -1954,10 +1854,10 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x6864, 0x01, ODT_VAR, &ODObjs.o_6864_positionActualValue, NULL},
     {0x686C, 0x01, ODT_VAR, &ODObjs.o_686C_velocityActualValue, NULL},
     {0x687A, 0x01, ODT_VAR, &ODObjs.o_687A_targetPosition, NULL},
+    {0x687C, 0x01, ODT_VAR, &ODObjs.o_687C_homingOffset, NULL},
     {0x6881, 0x01, ODT_VAR, &ODObjs.o_6881_profileVelocity, NULL},
     {0x6883, 0x01, ODT_VAR, &ODObjs.o_6883_profileAcceleration, NULL},
     {0x6898, 0x01, ODT_VAR, &ODObjs.o_6898_homingMethod, NULL},
-    {0x68C2, 0x03, ODT_REC, &ODObjs.o_68C2_interpolationTimePeriod, NULL},
     {0x68FF, 0x01, ODT_VAR, &ODObjs.o_68FF_targetVelocity, NULL},
     {0x6D02, 0x01, ODT_VAR, &ODObjs.o_6D02_supportedDriveModes, NULL},
     {0x6FFF, 0x01, ODT_VAR, &ODObjs.o_6FFF_deviceType, NULL},
@@ -1968,10 +1868,10 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x7064, 0x01, ODT_VAR, &ODObjs.o_7064_positionActualValue, NULL},
     {0x706C, 0x01, ODT_VAR, &ODObjs.o_706C_velocityActualValue, NULL},
     {0x707A, 0x01, ODT_VAR, &ODObjs.o_707A_targetPosition, NULL},
+    {0x707C, 0x01, ODT_VAR, &ODObjs.o_707C_homeingOffset, NULL},
     {0x7081, 0x01, ODT_VAR, &ODObjs.o_7081_profileVelocity, NULL},
     {0x7083, 0x01, ODT_VAR, &ODObjs.o_7083_profileAcceleration, NULL},
     {0x7098, 0x01, ODT_VAR, &ODObjs.o_7098_homingMethod, NULL},
-    {0x70C2, 0x03, ODT_REC, &ODObjs.o_70C2_interpolationTimePeriod, NULL},
     {0x70FF, 0x01, ODT_VAR, &ODObjs.o_70FF_targetVelocity, NULL},
     {0x7502, 0x01, ODT_VAR, &ODObjs.o_7502_supportedDriveModes, NULL},
     {0x77FF, 0x01, ODT_VAR, &ODObjs.o_77FF_deviceType, NULL},

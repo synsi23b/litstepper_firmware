@@ -141,9 +141,5 @@ private:
   bool is_relative;
   bool is_halt;
   bool is_new_setpoint;
-
-  typedef void(State402::*runner_t)(void);
-
-  runner_t _runner;
 };
 

@@ -8,8 +8,8 @@ Description=
 CreationTime=7:43PM
 CreationDate=09-07-2023
 CreatedBy=
-ModificationTime=2:46PM
-ModificationDate=10-11-2023
+ModificationTime=10:55AM
+ModificationDate=10-16-2023
 ModifiedBy=
 
 [DeviceInfo]
@@ -124,86 +124,84 @@ DefaultValue=0x00000000
 PDOMapping=0
 
 [OptionalObjects]
-SupportedObjects=79
+SupportedObjects=77
 1=0x1003
 2=0x1005
 3=0x1006
 4=0x1007
-5=0x1010
-6=0x1011
-7=0x1012
-8=0x1014
-9=0x1015
-10=0x1017
-11=0x1019
-12=0x1200
-13=0x1280
-14=0x1400
-15=0x1401
-16=0x1402
-17=0x1403
-18=0x1404
-19=0x1405
-20=0x1600
-21=0x1601
-22=0x1602
-23=0x1603
-24=0x1604
-25=0x1605
-26=0x1800
-27=0x1801
-28=0x1802
-29=0x1803
-30=0x1804
-31=0x1805
-32=0x1A00
-33=0x1A01
-34=0x1A02
-35=0x1A03
-36=0x1A04
-37=0x1A05
-38=0x6040
-39=0x6041
-40=0x6060
-41=0x6061
-42=0x6064
-43=0x606C
-44=0x607A
-45=0x6081
-46=0x6083
-47=0x6098
-48=0x60C2
-49=0x60FF
-50=0x6502
-51=0x67FF
-52=0x6840
-53=0x6841
-54=0x6860
-55=0x6861
-56=0x6864
-57=0x686C
-58=0x687A
-59=0x6881
-60=0x6883
-61=0x6898
-62=0x68C2
-63=0x68FF
-64=0x6D02
-65=0x6FFF
-66=0x7040
-67=0x7041
-68=0x7060
-69=0x7061
-70=0x7064
-71=0x706C
-72=0x707A
-73=0x7081
-74=0x7083
-75=0x7098
-76=0x70C2
-77=0x70FF
-78=0x7502
-79=0x77FF
+5=0x100A
+6=0x1014
+7=0x1015
+8=0x1017
+9=0x1019
+10=0x1200
+11=0x1280
+12=0x1400
+13=0x1401
+14=0x1402
+15=0x1403
+16=0x1404
+17=0x1405
+18=0x1600
+19=0x1601
+20=0x1602
+21=0x1603
+22=0x1604
+23=0x1605
+24=0x1800
+25=0x1801
+26=0x1802
+27=0x1803
+28=0x1804
+29=0x1805
+30=0x1A00
+31=0x1A01
+32=0x1A02
+33=0x1A03
+34=0x1A04
+35=0x1A05
+36=0x6040
+37=0x6041
+38=0x6060
+39=0x6061
+40=0x6064
+41=0x606C
+42=0x607A
+43=0x607C
+44=0x6081
+45=0x6083
+46=0x6098
+47=0x60FF
+48=0x6502
+49=0x67FF
+50=0x6840
+51=0x6841
+52=0x6860
+53=0x6861
+54=0x6864
+55=0x686C
+56=0x687A
+57=0x687C
+58=0x6881
+59=0x6883
+60=0x6898
+61=0x68FF
+62=0x6D02
+63=0x6FFF
+64=0x7040
+65=0x7041
+66=0x7060
+67=0x7061
+68=0x7064
+69=0x706C
+70=0x707A
+71=0x707C
+72=0x7081
+73=0x7083
+74=0x7098
+75=0x70FF
+76=0x7502
+77=0x77FF
 
 [1003]
 ParameterName=Pre-defined error field
@@ -391,115 +389,13 @@ AccessType=rw
 DefaultValue=0
 PDOMapping=0
 
-[1010]
-ParameterName=Store parameters
-ObjectType=0x8
-;StorageLocation=RAM
-SubNumber=0x5
-
-[1010sub0]
-ParameterName=Highest sub-index supported
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=ro
-DefaultValue=0x04
-PDOMapping=0
-
-[1010sub1]
-ParameterName=Save all parameters
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000001
-PDOMapping=0
-
-[1010sub2]
-ParameterName=Save communication parameters
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000001
-PDOMapping=0
-
-[1010sub3]
-ParameterName=Save application parameters
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000001
-PDOMapping=0
-
-[1010sub4]
-ParameterName=Save manufacturer defined parameters
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000001
-PDOMapping=0
-
-[1011]
-ParameterName=Restore default parameters
-ObjectType=0x8
-;StorageLocation=RAM
-SubNumber=0x5
-
-[1011sub0]
-ParameterName=Highest sub-index supported
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=ro
-DefaultValue=0x04
-PDOMapping=0
-
-[1011sub1]
-ParameterName=Restore all default parameters
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000001
-PDOMapping=0
-
-[1011sub2]
-ParameterName=Restore communication default parameters
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000001
-PDOMapping=0
-
-[1011sub3]
-ParameterName=Restore application default parameters
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000001
-PDOMapping=0
-
-[1011sub4]
-ParameterName=Restore manufacturer defined default parameters
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000001
-PDOMapping=0
-
-[1012]
-ParameterName=COB-ID time stamp object
+[100A]
+ParameterName=Manufacturer software version
 ObjectType=0x7
 ;StorageLocation=PERSIST_COMM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000100
+DataType=0x0009
+AccessType=ro
+DefaultValue=0.1.0
 PDOMapping=0
 
 [1014]
@@ -1786,7 +1682,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x20000010
+DefaultValue=0x30000110
 PDOMapping=0
 
 [1A00sub4]
@@ -1960,7 +1856,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x20010010
+DefaultValue=0x30000210
 PDOMapping=0
 
 [1A02sub4]
@@ -2134,7 +2030,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x20020010
+DefaultValue=0x30000310
 PDOMapping=0
 
 [1A04sub4]
@@ -2344,13 +2240,22 @@ LowLimit=-2147483648
 DefaultValue=
 PDOMapping=1
 
+[607C]
+ParameterName=Homing Offset
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
 [6081]
 ParameterName=Profile velocity
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rww
-DefaultValue=
+DefaultValue=8192
 PDOMapping=1
 
 [6083]
@@ -2373,39 +2278,6 @@ AccessType=rww
 DefaultValue=0
 PDOMapping=1
 
-[60C2]
-ParameterName=Interpolation time period
-ObjectType=0x9
-;StorageLocation=RAM
-SubNumber=0x3
-
-[60C2sub0]
-ParameterName=Number of elements
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=ro
-DefaultValue=2
-PDOMapping=0
-
-[60C2sub1]
-ParameterName=Interpolation time period value
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rww
-DefaultValue=
-PDOMapping=1
-
-[60C2sub2]
-ParameterName=Interpolation time index
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=rww
-DefaultValue=
-PDOMapping=1
-
 [60FF]
 ParameterName=Target velocity
 ObjectType=0x7
@@ -2421,7 +2293,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=ro
-DefaultValue=0x001F0065
+DefaultValue=0x21
 PDOMapping=1
 
 [67FF]
@@ -2508,13 +2380,22 @@ LowLimit=-2147483648
 DefaultValue=
 PDOMapping=1
 
+[687C]
+ParameterName=Homing Offset
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
 [6881]
 ParameterName=Profile velocity
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rww
-DefaultValue=
+DefaultValue=8192
 PDOMapping=1
 
 [6883]
@@ -2537,39 +2418,6 @@ AccessType=rww
 DefaultValue=0
 PDOMapping=1
 
-[68C2]
-ParameterName=Interpolation time period
-ObjectType=0x9
-;StorageLocation=RAM
-SubNumber=0x3
-
-[68C2sub0]
-ParameterName=Number of elements
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=ro
-DefaultValue=2
-PDOMapping=0
-
-[68C2sub1]
-ParameterName=Interpolation time period value
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rww
-DefaultValue=
-PDOMapping=1
-
-[68C2sub2]
-ParameterName=Interpolation time index
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=rww
-DefaultValue=
-PDOMapping=1
-
 [68FF]
 ParameterName=Target velocity
 ObjectType=0x7
@@ -2585,7 +2433,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=ro
-DefaultValue=0x001F0065
+DefaultValue=0x21
 PDOMapping=1
 
 [6FFF]
@@ -2672,13 +2520,22 @@ LowLimit=-2147483648
 DefaultValue=
 PDOMapping=1
 
+[707C]
+ParameterName=Homeing Offset
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
 [7081]
 ParameterName=Profile velocity
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rww
-DefaultValue=
+DefaultValue=8192
 PDOMapping=1
 
 [7083]
@@ -2701,39 +2558,6 @@ AccessType=rww
 DefaultValue=0
 PDOMapping=1
 
-[70C2]
-ParameterName=Interpolation time period
-ObjectType=0x9
-;StorageLocation=RAM
-SubNumber=0x3
-
-[70C2sub0]
-ParameterName=Number of elements
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=ro
-DefaultValue=2
-PDOMapping=0
-
-[70C2sub1]
-ParameterName=Interpolation time period value
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rww
-DefaultValue=
-PDOMapping=1
-
-[70C2sub2]
-ParameterName=Interpolation time index
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=rww
-DefaultValue=
-PDOMapping=1
-
 [70FF]
 ParameterName=Target velocity
 ObjectType=0x7
@@ -2749,7 +2573,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=ro
-DefaultValue=0x001F0065
+DefaultValue=0x21
 PDOMapping=1
 
 [77FF]
@@ -2762,15 +2586,26 @@ DefaultValue=0x0192
 PDOMapping=0
 
 [ManufacturerObjects]
-SupportedObjects=5
-1=0x2000
-2=0x2001
-3=0x2002
-4=0x2003
-5=0x2004
+SupportedObjects=1
+1=0x3000
 
-[2000]
-ParameterName=vtouch 1
+[3000]
+ParameterName=Analog Voltages
+ObjectType=0x8
+;StorageLocation=RAM
+SubNumber=0x6
+
+[3000sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x05
+PDOMapping=0
+
+[3000sub1]
+ParameterName=touch_1
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006
@@ -2778,8 +2613,8 @@ AccessType=ro
 DefaultValue=0
 PDOMapping=1
 
-[2001]
-ParameterName=vtouch 2
+[3000sub2]
+ParameterName=touch_2
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006
@@ -2787,8 +2622,8 @@ AccessType=ro
 DefaultValue=0
 PDOMapping=1
 
-[2002]
-ParameterName=vtouch 3
+[3000sub3]
+ParameterName=touch_3
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006
@@ -2796,7 +2631,7 @@ AccessType=ro
 DefaultValue=0
 PDOMapping=1
 
-[2003]
+[3000sub4]
 ParameterName=v5v
 ObjectType=0x7
 ;StorageLocation=RAM
@@ -2805,8 +2640,8 @@ AccessType=ro
 DefaultValue=0
 PDOMapping=1
 
-[2004]
-ParameterName=vms
+[3000sub5]
+ParameterName=vm
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006

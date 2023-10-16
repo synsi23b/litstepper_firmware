@@ -15,7 +15,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-10-11" fileModificationTime="14:46:55.0217435+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-10-16" fileModificationTime="11:18:35.8083911+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <q1:DeviceIdentity>
         <q1:vendorName></q1:vendorName>
         <q1:vendorID></q1:vendorID>
@@ -79,6 +79,10 @@
           <q1:array name="Error behavior object" uniqueID="UID_ARR_1029">
             <q1:subrange lowerLimit="0" upperLimit="2" />
             <USINT />
+          </q1:array>
+          <q1:array name="Analog Voltages" uniqueID="UID_ARR_3000">
+            <q1:subrange lowerLimit="0" upperLimit="5" />
+            <UINT />
           </q1:array>
           <q1:struct name="Identity" uniqueID="UID_REC_1018">
             <q1:varDeclaration name="Highest sub-index supported" uniqueID="UID_RECSUB_101800">
@@ -716,39 +720,6 @@
               <UDINT />
             </q1:varDeclaration>
           </q1:struct>
-          <q1:struct name="Interpolation time period" uniqueID="UID_REC_60C2">
-            <q1:varDeclaration name="Number of elements" uniqueID="UID_RECSUB_60C200">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Interpolation time period value" uniqueID="UID_RECSUB_60C201">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Interpolation time index" uniqueID="UID_RECSUB_60C202">
-              <SINT />
-            </q1:varDeclaration>
-          </q1:struct>
-          <q1:struct name="Interpolation time period" uniqueID="UID_REC_68C2">
-            <q1:varDeclaration name="Number of elements" uniqueID="UID_RECSUB_68C200">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Interpolation time period value" uniqueID="UID_RECSUB_68C201">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Interpolation time index" uniqueID="UID_RECSUB_68C202">
-              <SINT />
-            </q1:varDeclaration>
-          </q1:struct>
-          <q1:struct name="Interpolation time period" uniqueID="UID_REC_70C2">
-            <q1:varDeclaration name="Number of elements" uniqueID="UID_RECSUB_70C200">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Interpolation time period value" uniqueID="UID_RECSUB_70C201">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Interpolation time index" uniqueID="UID_RECSUB_70C202">
-              <SINT />
-            </q1:varDeclaration>
-          </q1:struct>
         </q1:dataTypeList>
         <q1:parameterList>
           <q1:parameter uniqueID="UID_OBJ_1000">
@@ -891,7 +862,7 @@
           <q1:parameter uniqueID="UID_OBJ_100A">
             <label lang="en">Manufacturer software version</label>
             <STRING />
-            <q1:property name="CO_disabled" value="true" />
+            <q1:defaultValue value="0.1.0" />
             <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_1010">
@@ -901,6 +872,7 @@
   * bit 0: If set, CANopen device saves parameters on command
 * Writing value 0x65766173 ('s','a','v','e' from LSB to MSB) stores corresponding data.</description>
             <q1:dataTypeIDRef uniqueIDRef="UID_ARR_1010" />
+            <q1:property name="CO_disabled" value="true" />
             <q1:property name="CO_countLabel" value="STORAGE" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_101000">
@@ -934,6 +906,7 @@
   * bit 0: If set, CANopen device restores parameters
 * Writing value 0x64616F6C ('l','o','a','d' from LSB to MSB) restores corresponding data.</description>
             <q1:dataTypeIDRef uniqueIDRef="UID_ARR_1011" />
+            <q1:property name="CO_disabled" value="true" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_101100">
             <label lang="en">Highest sub-index supported</label>
@@ -967,6 +940,7 @@
 * bit 0-10: 11-bit CAN-ID</description>
             <UDINT />
             <q1:defaultValue value="0x00000100" />
+            <q1:property name="CO_disabled" value="true" />
             <q1:property name="CO_countLabel" value="TIME" />
             <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
           </q1:parameter>
@@ -2133,7 +2107,7 @@
           <q1:parameter uniqueID="UID_SUB_1A0003" access="readWrite">
             <label lang="en">Application object 3</label>
             <UDINT />
-            <q1:defaultValue value="0x20000010" />
+            <q1:defaultValue value="0x30000110" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0004" access="readWrite">
             <label lang="en">Application object 4</label>
@@ -2233,7 +2207,7 @@
           <q1:parameter uniqueID="UID_SUB_1A0203" access="readWrite">
             <label lang="en">Application object 3</label>
             <UDINT />
-            <q1:defaultValue value="0x20010010" />
+            <q1:defaultValue value="0x30000210" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0204" access="readWrite">
             <label lang="en">Application object 4</label>
@@ -2333,7 +2307,7 @@
           <q1:parameter uniqueID="UID_SUB_1A0403" access="readWrite">
             <label lang="en">Application object 3</label>
             <UDINT />
-            <q1:defaultValue value="0x20020010" />
+            <q1:defaultValue value="0x30000310" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0404" access="readWrite">
             <label lang="en">Application object 4</label>
@@ -2410,28 +2384,37 @@
             <UDINT />
             <q1:defaultValue value="0x00000000" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_2000">
-            <label lang="en">vtouch 1</label>
+          <q1:parameter uniqueID="UID_OBJ_3000">
+            <label lang="en">Analog Voltages</label>
+            <q1:dataTypeIDRef uniqueIDRef="UID_ARR_3000" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_SUB_300000">
+            <label lang="en">Highest sub-index supported</label>
+            <USINT />
+            <q1:defaultValue value="0x05" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_SUB_300001">
+            <label lang="en">touch_1</label>
             <UINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_2001">
-            <label lang="en">vtouch 2</label>
+          <q1:parameter uniqueID="UID_SUB_300002">
+            <label lang="en">touch_2</label>
             <UINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_2002">
-            <label lang="en">vtouch 3</label>
+          <q1:parameter uniqueID="UID_SUB_300003">
+            <label lang="en">touch_3</label>
             <UINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_2003">
+          <q1:parameter uniqueID="UID_SUB_300004">
             <label lang="en">v5v</label>
             <UINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_2004">
-            <label lang="en">vms</label>
+          <q1:parameter uniqueID="UID_SUB_300005">
+            <label lang="en">vm</label>
             <UINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
@@ -2499,9 +2482,15 @@
               </q1:range>
             </q1:allowedValues>
           </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_607C" access="readWrite">
+            <description lang="en">absolute position set when reaching the homing point</description>
+            <DINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_6081" access="readWriteOutput">
             <label lang="en">Profile velocity</label>
             <UDINT />
+            <q1:defaultValue value="8192" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_6083" access="readWriteOutput">
             <label lang="en">Profile acceleration</label>
@@ -2518,23 +2507,6 @@
             <SINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_60C2">
-            <label lang="en">Interpolation time period</label>
-            <q1:dataTypeIDRef uniqueIDRef="UID_REC_60C2" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_60C200">
-            <label lang="en">Number of elements</label>
-            <USINT />
-            <q1:defaultValue value="2" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_60C201" access="readWriteOutput">
-            <label lang="en">Interpolation time period value</label>
-            <USINT />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_60C202" access="readWriteOutput">
-            <label lang="en">Interpolation time index</label>
-            <SINT />
-          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_60FF" access="readWriteOutput">
             <label lang="en">Target velocity</label>
             <DINT />
@@ -2542,7 +2514,7 @@
           <q1:parameter uniqueID="UID_OBJ_6502">
             <label lang="en">Supported drive modes</label>
             <UDINT />
-            <q1:defaultValue value="0x001F0065" />
+            <q1:defaultValue value="0x21" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_67FF">
             <description lang="en">* bit 16-31: Additional information
@@ -2615,9 +2587,15 @@
               </q1:range>
             </q1:allowedValues>
           </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_687C" access="readWrite">
+            <description lang="en">absolute position set when reaching the homing point</description>
+            <DINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_6881" access="readWriteOutput">
             <label lang="en">Profile velocity</label>
             <UDINT />
+            <q1:defaultValue value="8192" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_6883" access="readWriteOutput">
             <label lang="en">Profile acceleration</label>
@@ -2634,23 +2612,6 @@
             <SINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_68C2">
-            <label lang="en">Interpolation time period</label>
-            <q1:dataTypeIDRef uniqueIDRef="UID_REC_68C2" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_68C200">
-            <label lang="en">Number of elements</label>
-            <USINT />
-            <q1:defaultValue value="2" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_68C201" access="readWriteOutput">
-            <label lang="en">Interpolation time period value</label>
-            <USINT />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_68C202" access="readWriteOutput">
-            <label lang="en">Interpolation time index</label>
-            <SINT />
-          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_68FF" access="readWriteOutput">
             <label lang="en">Target velocity</label>
             <DINT />
@@ -2658,7 +2619,7 @@
           <q1:parameter uniqueID="UID_OBJ_6D02">
             <label lang="en">Supported drive modes</label>
             <UDINT />
-            <q1:defaultValue value="0x001F0065" />
+            <q1:defaultValue value="0x21" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_6FFF">
             <description lang="en">* bit 16-31: Additional information
@@ -2731,9 +2692,15 @@
               </q1:range>
             </q1:allowedValues>
           </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_707C" access="readWrite">
+            <description lang="en">absolute position set when reaching the homing point</description>
+            <DINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_7081" access="readWriteOutput">
             <label lang="en">Profile velocity</label>
             <UDINT />
+            <q1:defaultValue value="8192" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_7083" access="readWriteOutput">
             <label lang="en">Profile acceleration</label>
@@ -2750,23 +2717,6 @@
             <SINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_70C2">
-            <label lang="en">Interpolation time period</label>
-            <q1:dataTypeIDRef uniqueIDRef="UID_REC_70C2" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_70C200">
-            <label lang="en">Number of elements</label>
-            <USINT />
-            <q1:defaultValue value="2" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_70C201" access="readWriteOutput">
-            <label lang="en">Interpolation time period value</label>
-            <USINT />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_70C202" access="readWriteOutput">
-            <label lang="en">Interpolation time index</label>
-            <SINT />
-          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_70FF" access="readWriteOutput">
             <label lang="en">Target velocity</label>
             <DINT />
@@ -2774,7 +2724,7 @@
           <q1:parameter uniqueID="UID_OBJ_7502">
             <label lang="en">Supported drive modes</label>
             <UDINT />
-            <q1:defaultValue value="0x001F0065" />
+            <q1:defaultValue value="0x21" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_77FF">
             <description lang="en">* bit 16-31: Additional information
@@ -2800,7 +2750,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-10-11" fileModificationTime="14:46:55.0217435+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-10-16" fileModificationTime="11:18:35.8083911+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <ApplicationLayers>
         <q2:CANopenObjectList>
           <CANopenObject index="1000" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_1000" />
@@ -3140,11 +3090,14 @@
             <CANopenSubObject subIndex="07" name="Application object 7" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0507" />
             <CANopenSubObject subIndex="08" name="Application object 8" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0508" />
           </CANopenObject>
-          <CANopenObject index="2000" name="vtouch 1" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_2000" />
-          <CANopenObject index="2001" name="vtouch 2" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_2001" />
-          <CANopenObject index="2002" name="vtouch 3" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_2002" />
-          <CANopenObject index="2003" name="v5v" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_2003" />
-          <CANopenObject index="2004" name="vms" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_2004" />
+          <CANopenObject index="3000" name="Analog Voltages" objectType="8" uniqueIDRef="UID_OBJ_3000" subNumber="6">
+            <CANopenSubObject subIndex="00" name="Highest sub-index supported" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_300000" />
+            <CANopenSubObject subIndex="01" name="touch_1" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_300001" />
+            <CANopenSubObject subIndex="02" name="touch_2" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_300002" />
+            <CANopenSubObject subIndex="03" name="touch_3" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_300003" />
+            <CANopenSubObject subIndex="04" name="v5v" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_300004" />
+            <CANopenSubObject subIndex="05" name="vm" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_300005" />
+          </CANopenObject>
           <CANopenObject index="6040" name="Control word" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6040" />
           <CANopenObject index="6041" name="Status word" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_6041" />
           <CANopenObject index="6060" name="Modes of Operation" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6060" />
@@ -3152,14 +3105,10 @@
           <CANopenObject index="6064" name="Position actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_6064" />
           <CANopenObject index="606C" name="Velocity actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_606C" />
           <CANopenObject index="607A" name="Target position" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_607A" />
-          <CANopenObject index="6081" name="Profile velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6081" />
+          <CANopenObject index="607C" name="Homing Offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_607C" />
+          <CANopenObject index="6081" name="Profile velocity" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_6081" />
           <CANopenObject index="6083" name="Profile acceleration" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6083" />
           <CANopenObject index="6098" name="Homing method" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6098" />
-          <CANopenObject index="60C2" name="Interpolation time period" objectType="9" uniqueIDRef="UID_OBJ_60C2" subNumber="3">
-            <CANopenSubObject subIndex="00" name="Number of elements" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_60C200" />
-            <CANopenSubObject subIndex="01" name="Interpolation time period value" objectType="7" PDOmapping="optional" uniqueIDRef="UID_SUB_60C201" />
-            <CANopenSubObject subIndex="02" name="Interpolation time index" objectType="7" PDOmapping="optional" uniqueIDRef="UID_SUB_60C202" />
-          </CANopenObject>
           <CANopenObject index="60FF" name="Target velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_60FF" />
           <CANopenObject index="6502" name="Supported drive modes" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6502" />
           <CANopenObject index="67FF" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_67FF" />
@@ -3170,14 +3119,10 @@
           <CANopenObject index="6864" name="Position actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_6864" />
           <CANopenObject index="686C" name="Velocity actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_686C" />
           <CANopenObject index="687A" name="Target position" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_687A" />
-          <CANopenObject index="6881" name="Profile velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6881" />
+          <CANopenObject index="687C" name="Homing Offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_687C" />
+          <CANopenObject index="6881" name="Profile velocity" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_6881" />
           <CANopenObject index="6883" name="Profile acceleration" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6883" />
           <CANopenObject index="6898" name="Homing method" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6898" />
-          <CANopenObject index="68C2" name="Interpolation time period" objectType="9" uniqueIDRef="UID_OBJ_68C2" subNumber="3">
-            <CANopenSubObject subIndex="00" name="Number of elements" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_68C200" />
-            <CANopenSubObject subIndex="01" name="Interpolation time period value" objectType="7" PDOmapping="optional" uniqueIDRef="UID_SUB_68C201" />
-            <CANopenSubObject subIndex="02" name="Interpolation time index" objectType="7" PDOmapping="optional" uniqueIDRef="UID_SUB_68C202" />
-          </CANopenObject>
           <CANopenObject index="68FF" name="Target velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_68FF" />
           <CANopenObject index="6D02" name="Supported drive modes" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6D02" />
           <CANopenObject index="6FFF" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_6FFF" />
@@ -3188,14 +3133,10 @@
           <CANopenObject index="7064" name="Position actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_7064" />
           <CANopenObject index="706C" name="Velocity actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_706C" />
           <CANopenObject index="707A" name="Target position" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_707A" />
-          <CANopenObject index="7081" name="Profile velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_7081" />
+          <CANopenObject index="707C" name="Homeing Offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_707C" />
+          <CANopenObject index="7081" name="Profile velocity" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_7081" />
           <CANopenObject index="7083" name="Profile acceleration" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_7083" />
           <CANopenObject index="7098" name="Homing method" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_7098" />
-          <CANopenObject index="70C2" name="Interpolation time period" objectType="9" uniqueIDRef="UID_OBJ_70C2" subNumber="3">
-            <CANopenSubObject subIndex="00" name="Number of elements" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_70C200" />
-            <CANopenSubObject subIndex="01" name="Interpolation time period value" objectType="7" PDOmapping="optional" uniqueIDRef="UID_SUB_70C201" />
-            <CANopenSubObject subIndex="02" name="Interpolation time index" objectType="7" PDOmapping="optional" uniqueIDRef="UID_SUB_70C202" />
-          </CANopenObject>
           <CANopenObject index="70FF" name="Target velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_70FF" />
           <CANopenObject index="7502" name="Supported drive modes" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_7502" />
           <CANopenObject index="77FF" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_77FF" />
