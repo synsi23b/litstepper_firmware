@@ -42,18 +42,27 @@
 // this needs to be fixed if the order of these values change (i.e. new ones added in between)
 typedef struct OD_Motor_Control_Values_t
 {
+  uint16_t controlWord;
+  uint16_t statusWord;
+  int8_t modesOfOperation;
+  int8_t modesOfOperationDisplay;
   int32_t positionActualValue;
   int32_t velocityActualValue;
   int32_t targetPosition;
+  int32_t homingOffset;
   uint32_t profileVelocity;
   uint32_t profileAcceleration;
+  int8_t homingMethod;
+  int32_t targetVelocity;
+  uint32_t supportedDriveModes;
 } OD_Motor_Control_Values_t;
 
 
-typedef struct MotorData
+class MotorControl
 {
+public:
   static const int32_t tick_per_rev = 4096;
-  static const int32_t max_speed = tick_per_rev * 2;
+  //static const int32_t max_speed = tick_per_rev * 2; // read from Control_Values
   static const int32_t hz_per_rev = 512 * 200;
   static const int32_t speed_multi_128 = (hz_per_rev * 128) / tick_per_rev;
   // the motor CiA402 state machine
@@ -66,6 +75,8 @@ typedef struct MotorData
   int32_t last_target_pos;
   // the actual stepper executing the move
   Tmc22xx motor;
+  uint8_t sensor_errror_counter;
+  uint8_t homing_started;
 
   void init(uint16_t idx)
   {
@@ -83,8 +94,7 @@ typedef struct MotorData
                 MOTORS_USART_NUM, MOT_1_USART_ADDR,
                 false);
       // setup OD in / out data pointers
-      pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x6064_positionActualValue);
-      last_target_pos = 0;
+      pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x6040_controlWord);
     }
     else if(idx == 1)
     {
@@ -102,8 +112,7 @@ typedef struct MotorData
                 MOTORS_USART_NUM, MOT_2_USART_ADDR,
                 false);
       // setup OD in / out data pointers
-      pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x6864_positionActualValue);
-      last_target_pos = 0;
+      pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x6840_controlWord);
     }
     else if(idx == 2)
     {
@@ -122,20 +131,28 @@ typedef struct MotorData
                 false);
 
       // setup OD in / out data pointers
-      pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x7064_positionActualValue);
-      last_target_pos = 0;
+      pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x7040_controlWord);
     }
     else
     {
       while(true)
         ;
     }
+    last_target_pos = 0;
+    sensor_errror_counter = 0;
+    homing_started = 0;
   }
 
   void update()
   {
+    // enable / disable motor by state
+    // maybe should check for quickstop and so on to actually break or hold position etc.
+    motor.enable(motor_state.getState() == State402::Operation_Enable);
+    // try to update the angle sensor and its internal values
+    // returns false if there was an error reading I2C bus
     if(pos_sens.update())
     {
+      // copy newest values into OD
       int32_t pos = pos_sens.position();
       pctrl->positionActualValue = pos;
       pctrl->velocityActualValue = pos_sens.speed();
@@ -144,12 +161,48 @@ typedef struct MotorData
         // reached current target, reset last_target to it.
         last_target_pos = pos;
       }
-      //if(motor_state.getMode() == State402::Profiled_Position)
-      //{
+      // reset sesnro reading error counter and error status
+      sensor_errror_counter = 0;
+      pctrl->statusWord &= ~uint16_t(0x4);
+      // finally, run the motor according to the newest sensor values and mode
+      if(motor_state.getState() != State402::Operation_Enable)
+        return;
+      if(motor_state.getMode() == State402::Profiled_Position)
+      {
         bool target_reached = pctrl->targetPosition == last_target_pos;
         prof_position_mode(target_reached);
+        // reflect the reached_target state in the OD status word sent to the master
         motor_state.set_target_reached(target_reached);
-      //}
+      }
+      else if(motor_state.getMode() == State402::Homing)
+      {
+        if(homing_started == 0)
+        {
+          homing_started = 1;
+          motor_state.set_target_reached(false);
+          last_target_pos = pos;
+          motor.set_speed(calc_homing_speed());
+        }
+        else
+        {
+          if(homing_complete())
+          {
+            motor.set_speed(0);
+            motor_state.set_target_reached(true);
+            pos_sens.reset_position(pctrl->homingOffset);
+            homing_started = 0;
+          }
+        }
+      }
+    }
+    else if(sensor_errror_counter < 100)
+    {
+      ++sensor_errror_counter;
+    }
+    else
+    {
+      pctrl->statusWord |= 0x4;
+      motor.set_speed(0);
     }
   }
 
@@ -167,6 +220,7 @@ typedef struct MotorData
     int32_t speed = 0;
     int32_t diff = pctrl->positionActualValue - pctrl->targetPosition;
     int32_t absdiff = abs(diff);
+    int32_t max_speed = pctrl->profileVelocity;
 
     //printf("%d %d\n", cur_pos, target);
     
@@ -192,6 +246,33 @@ typedef struct MotorData
     }
     return speed;
   }
-} MotorData;
 
-extern MotorData motors[3];
+  bool homing_complete()
+  {
+    // TODO finish homing
+    return false;
+  }
+
+  int32_t calc_homing_speed()
+  {
+    int32_t speed = 0;
+    if(pctrl->homingMethod == -2)
+    {
+      // torque limit clock wise
+      speed = pctrl->profileVelocity / 16;
+    }
+    if(pctrl->homingMethod == -1)
+    {
+      // torque limit counter clock wise
+      speed = -(pctrl->profileVelocity / 16);
+    }
+    return (speed * speed_multi_128) / 128;
+  }
+
+  bool is_ok()
+  {
+    return (pctrl->statusWord & 0x4) == 0;
+  }
+};
+
+extern MotorControl motors[3];

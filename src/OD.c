@@ -155,7 +155,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
     },
     .x1801_TPDOCommunicationParameter = {
         .highestSub_indexSupported = 0x06,
-        .COB_IDUsedByTPDO = 0x80000280,
+        .COB_IDUsedByTPDO = 0x00000280,
         .transmissionType = 0xFF,
         .inhibitTime = 0x012C,
         .eventTimer = 0x0000,
@@ -163,7 +163,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
     },
     .x1802_TPDOCommunicationParameter = {
         .highestSub_indexSupported = 0x06,
-        .COB_IDUsedByTPDO = 0x80000380,
+        .COB_IDUsedByTPDO = 0x00000380,
         .transmissionType = 0xFF,
         .inhibitTime = 0x012C,
         .eventTimer = 0x0000,
@@ -171,7 +171,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
     },
     .x1803_TPDOCommunicationParameter = {
         .highestSub_indexSupported = 0x06,
-        .COB_IDUsedByTPDO = 0x80000480,
+        .COB_IDUsedByTPDO = 0x00000480,
         .transmissionType = 0xFF,
         .inhibitTime = 0x012C,
         .eventTimer = 0x0000,
@@ -179,7 +179,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
     },
     .x1804_TPDOCommunicationParameter = {
         .highestSub_indexSupported = 0x06,
-        .COB_IDUsedByTPDO = 0x80000580,
+        .COB_IDUsedByTPDO = 0x00000580,
         .transmissionType = 0xFF,
         .inhibitTime = 0x012C,
         .eventTimer = 0x0000,
@@ -187,7 +187,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
     },
     .x1805_TPDOCommunicationParameter = {
         .highestSub_indexSupported = 0x06,
-        .COB_IDUsedByTPDO = 0x80000680,
+        .COB_IDUsedByTPDO = 0x00000680,
         .transmissionType = 0xFF,
         .inhibitTime = 0x012C,
         .eventTimer = 0x0000,

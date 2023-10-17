@@ -8,8 +8,8 @@ Description=
 CreationTime=7:43PM
 CreationDate=09-07-2023
 CreatedBy=
-ModificationTime=10:55AM
-ModificationDate=10-16-2023
+ModificationTime=12:11PM
+ModificationDate=10-17-2023
 ModifiedBy=
 
 [DeviceInfo]
@@ -1364,7 +1364,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=$NODEID+0x80000280
+DefaultValue=$NODEID+0x280
 PDOMapping=0
 
 [1801sub2]
@@ -1424,7 +1424,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=$NODEID+0x80000380
+DefaultValue=$NODEID+0x380
 PDOMapping=0
 
 [1802sub2]
@@ -1484,7 +1484,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=$NODEID+0x80000480
+DefaultValue=$NODEID+0x480
 PDOMapping=0
 
 [1803sub2]
@@ -1544,7 +1544,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=$NODEID+0x80000580
+DefaultValue=$NODEID+0x580
 PDOMapping=0
 
 [1804sub2]
@@ -1604,7 +1604,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=$NODEID+0x80000680
+DefaultValue=$NODEID+0x680
 PDOMapping=0
 
 [1805sub2]
