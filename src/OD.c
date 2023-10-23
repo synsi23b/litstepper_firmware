@@ -21,7 +21,7 @@
     OD data initialization of all groups
 *******************************************************************************/
 OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
-    .x1000_deviceType = 0xFFFF0192,
+    .x1000_deviceType = 0x0000BEEF,
     .x1005_COB_ID_SYNCMessage = 0x00000080,
     .x1006_communicationCyclePeriod = 0x00000000,
     .x1007_synchronousWindowLength = 0x00000000,
@@ -63,27 +63,15 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
     },
     .x1403_RPDOCommunicationParameter = {
         .highestSub_indexSupported = 0x05,
-        .COB_IDUsedByRPDO = 0x00000500,
-        .transmissionType = 0xFF,
-        .eventTimer = 0x0000
-    },
-    .x1404_RPDOCommunicationParameter = {
-        .highestSub_indexSupported = 0x05,
-        .COB_IDUsedByRPDO = 0x00000600,
-        .transmissionType = 0xFF,
-        .eventTimer = 0x0000
-    },
-    .x1405_RPDOCommunicationParameter = {
-        .highestSub_indexSupported = 0x05,
-        .COB_IDUsedByRPDO = 0x00000700,
-        .transmissionType = 0xFF,
+        .COB_IDUsedByRPDO = 0x80000500,
+        .transmissionType = 0xFE,
         .eventTimer = 0x0000
     },
     .x1600_RPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x03,
-        .applicationObject1 = 0x60400010,
-        .applicationObject2 = 0x60600008,
-        .applicationObject3 = 0x607A0020,
+        .numberOfMappedApplicationObjectsInPDO = 0x02,
+        .applicationObject1 = 0x20170008,
+        .applicationObject2 = 0x20050020,
+        .applicationObject3 = 0x00000000,
         .applicationObject4 = 0x00000000,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
@@ -91,10 +79,10 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .applicationObject8 = 0x00000000
     },
     .x1601_RPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x03,
-        .applicationObject1 = 0x68400010,
-        .applicationObject2 = 0x68600008,
-        .applicationObject3 = 0x687A0020,
+        .numberOfMappedApplicationObjectsInPDO = 0x02,
+        .applicationObject1 = 0x30170008,
+        .applicationObject2 = 0x30050020,
+        .applicationObject3 = 0x00000000,
         .applicationObject4 = 0x00000000,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
@@ -102,10 +90,10 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .applicationObject8 = 0x00000000
     },
     .x1602_RPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x03,
-        .applicationObject1 = 0x70400010,
-        .applicationObject2 = 0x70600008,
-        .applicationObject3 = 0x707A0020,
+        .numberOfMappedApplicationObjectsInPDO = 0x02,
+        .applicationObject1 = 0x40170008,
+        .applicationObject2 = 0x40050020,
+        .applicationObject3 = 0x00000000,
         .applicationObject4 = 0x00000000,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
@@ -113,32 +101,10 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .applicationObject8 = 0x00000000
     },
     .x1603_RPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x03,
-        .applicationObject1 = 0x60400010,
-        .applicationObject2 = 0x60600008,
-        .applicationObject3 = 0x60FF0020,
-        .applicationObject4 = 0x00000000,
-        .applicationObject5 = 0x00000000,
-        .applicationObject6 = 0x00000000,
-        .applicationObject7 = 0x00000000,
-        .applicationObject8 = 0x00000000
-    },
-    .x1604_RPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x03,
-        .applicationObject1 = 0x68400010,
-        .applicationObject2 = 0x68600008,
-        .applicationObject3 = 0x68FF0020,
-        .applicationObject4 = 0x00000000,
-        .applicationObject5 = 0x00000000,
-        .applicationObject6 = 0x00000000,
-        .applicationObject7 = 0x00000000,
-        .applicationObject8 = 0x00000000
-    },
-    .x1605_RPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x03,
-        .applicationObject1 = 0x70400010,
-        .applicationObject2 = 0x70600008,
-        .applicationObject3 = 0x70FF0020,
+        .numberOfMappedApplicationObjectsInPDO = 0x00,
+        .applicationObject1 = 0x00000000,
+        .applicationObject2 = 0x00000000,
+        .applicationObject3 = 0x00000000,
         .applicationObject4 = 0x00000000,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
@@ -147,9 +113,9 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
     },
     .x1800_TPDOCommunicationParameter = {
         .highestSub_indexSupported = 0x06,
-        .COB_IDUsedByTPDO = 0x80000180,
+        .COB_IDUsedByTPDO = 0x00000180,
         .transmissionType = 0xFF,
-        .inhibitTime = 0x012C,
+        .inhibitTime = 0x0000,
         .eventTimer = 0x0000,
         .SYNCStartValue = 0x00
     },
@@ -157,7 +123,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .highestSub_indexSupported = 0x06,
         .COB_IDUsedByTPDO = 0x00000280,
         .transmissionType = 0xFF,
-        .inhibitTime = 0x012C,
+        .inhibitTime = 0x0000,
         .eventTimer = 0x0000,
         .SYNCStartValue = 0x00
     },
@@ -165,103 +131,62 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .highestSub_indexSupported = 0x06,
         .COB_IDUsedByTPDO = 0x00000380,
         .transmissionType = 0xFF,
-        .inhibitTime = 0x012C,
+        .inhibitTime = 0x0000,
         .eventTimer = 0x0000,
         .SYNCStartValue = 0x00
     },
     .x1803_TPDOCommunicationParameter = {
         .highestSub_indexSupported = 0x06,
-        .COB_IDUsedByTPDO = 0x00000480,
-        .transmissionType = 0xFF,
-        .inhibitTime = 0x012C,
-        .eventTimer = 0x0000,
-        .SYNCStartValue = 0x00
-    },
-    .x1804_TPDOCommunicationParameter = {
-        .highestSub_indexSupported = 0x06,
-        .COB_IDUsedByTPDO = 0x00000580,
-        .transmissionType = 0xFF,
-        .inhibitTime = 0x012C,
-        .eventTimer = 0x0000,
-        .SYNCStartValue = 0x00
-    },
-    .x1805_TPDOCommunicationParameter = {
-        .highestSub_indexSupported = 0x06,
-        .COB_IDUsedByTPDO = 0x00000680,
-        .transmissionType = 0xFF,
-        .inhibitTime = 0x012C,
+        .COB_IDUsedByTPDO = 0xC0000480,
+        .transmissionType = 0xFE,
+        .inhibitTime = 0x0000,
         .eventTimer = 0x0000,
         .SYNCStartValue = 0x00
     },
     .x1A00_TPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x03,
-        .applicationObject1 = 0x60410010,
-        .applicationObject2 = 0x68610008,
-        .applicationObject3 = 0x30000110,
-        .applicationObject4 = 0x00000000,
+        .numberOfMappedApplicationObjectsInPDO = 0x04,
+        .applicationObject1 = 0x20180008,
+        .applicationObject2 = 0x50000108,
+        .applicationObject3 = 0x20160010,
+        .applicationObject4 = 0x20150020,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
         .applicationObject7 = 0x00000000,
         .applicationObject8 = 0x00000000
     },
     .x1A01_TPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x02,
-        .applicationObject1 = 0x60640020,
-        .applicationObject2 = 0x606C0020,
-        .applicationObject3 = 0x00000000,
-        .applicationObject4 = 0x00000000,
+        .numberOfMappedApplicationObjectsInPDO = 0x04,
+        .applicationObject1 = 0x30180008,
+        .applicationObject2 = 0x50000208,
+        .applicationObject3 = 0x30160010,
+        .applicationObject4 = 0x30150020,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
         .applicationObject7 = 0x00000000,
         .applicationObject8 = 0x00000000
     },
     .x1A02_TPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x03,
-        .applicationObject1 = 0x68410010,
-        .applicationObject2 = 0x68610008,
-        .applicationObject3 = 0x30000210,
-        .applicationObject4 = 0x00000000,
+        .numberOfMappedApplicationObjectsInPDO = 0x04,
+        .applicationObject1 = 0x40180008,
+        .applicationObject2 = 0x50000308,
+        .applicationObject3 = 0x40160010,
+        .applicationObject4 = 0x40150020,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
         .applicationObject7 = 0x00000000,
         .applicationObject8 = 0x00000000
     },
     .x1A03_TPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x02,
-        .applicationObject1 = 0x68640020,
-        .applicationObject2 = 0x686C0020,
+        .numberOfMappedApplicationObjectsInPDO = 0x00,
+        .applicationObject1 = 0x00000000,
+        .applicationObject2 = 0x00000000,
         .applicationObject3 = 0x00000000,
         .applicationObject4 = 0x00000000,
         .applicationObject5 = 0x00000000,
         .applicationObject6 = 0x00000000,
         .applicationObject7 = 0x00000000,
         .applicationObject8 = 0x00000000
-    },
-    .x1A04_TPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x03,
-        .applicationObject1 = 0x70410010,
-        .applicationObject2 = 0x70610008,
-        .applicationObject3 = 0x30000310,
-        .applicationObject4 = 0x00000000,
-        .applicationObject5 = 0x00000000,
-        .applicationObject6 = 0x00000000,
-        .applicationObject7 = 0x00000000,
-        .applicationObject8 = 0x00000000
-    },
-    .x1A05_TPDOMappingParameter = {
-        .numberOfMappedApplicationObjectsInPDO = 0x02,
-        .applicationObject1 = 0x70640020,
-        .applicationObject2 = 0x706C0020,
-        .applicationObject3 = 0x00000000,
-        .applicationObject4 = 0x00000000,
-        .applicationObject5 = 0x00000000,
-        .applicationObject6 = 0x00000000,
-        .applicationObject7 = 0x00000000,
-        .applicationObject8 = 0x00000000
-    },
-    .x67FF_deviceType = 0xFFFF0192,
-    .x6FFF_deviceType = 0xFFFF0192,
-    .x77FF_deviceType = 0x00000192
+    }
 };
 
 OD_ATTR_RAM OD_RAM_t OD_RAM = {
@@ -271,20 +196,35 @@ OD_ATTR_RAM OD_RAM_t OD_RAM = {
         .COB_IDClientToServerRx = 0x00000600,
         .COB_IDServerToClientTx = 0x00000580
     },
-    .x3000_analogVoltages_sub0 = 0x05,
-    .x3000_analogVoltages = {0x0000, 0x0000, 0x0000, 0x0000, 0x0000},
-    .x607C_homingOffset = 0,
-    .x6081_profileVelocity = 0x00002000,
-    .x6098_homingMethod = 0,
-    .x6502_supportedDriveModes = 0x00000021,
-    .x687C_homingOffset = 0,
-    .x6881_profileVelocity = 0x00002000,
-    .x6898_homingMethod = 0,
-    .x6D02_supportedDriveModes = 0x00000021,
-    .x707C_homeingOffset = 0,
-    .x7081_profileVelocity = 0x00002000,
-    .x7098_homingMethod = 0,
-    .x7502_supportedDriveModes = 0x00000021
+    .x2000_basicConfig = 0x00000000,
+    .x2002_homingOffset = 0,
+    .x2003_profileAcceleration = 0x00000000,
+    .x2004_profileVelocity = 0x00000000,
+    .x2005_targetPosition = 0,
+    .x2015_actualPosition = 0,
+    .x2016_actualSpeed = 0,
+    .x2017_controlByte = 0x00,
+    .x2018_statusByte = 0x00,
+    .x3000_basicConfig = 0x00000000,
+    .x3002_homingOffset = 0,
+    .x3003_profileAcceleration = 0x00000000,
+    .x3004_profileVelocity = 0x00000000,
+    .x3005_targetPosition = 0,
+    .x3015_actualPosition = 0,
+    .x3016_actualSpeed = 0,
+    .x3017_controlByte = 0x00,
+    .x3018_statusByte = 0x00,
+    .x4000_basicConfig = 0x00000000,
+    .x4002_homingOffset = 0,
+    .x4003_profileAcceleration = 0x00000000,
+    .x4004_profileVelocity = 0x00000000,
+    .x4005_targetPosition = 0,
+    .x4015_actualPosition = 0,
+    .x4016_actualSpeed = 0,
+    .x4017_controlByte = 0x00,
+    .x4018_statusByte = 0x00,
+    .x5000_analogVoltages_sub0 = 0x05,
+    .x5000_analogVoltages = {0x00, 0x00, 0x00, 0x00, 0x00}
 };
 
 
@@ -311,69 +251,46 @@ typedef struct {
     OD_obj_record_t o_1401_RPDOCommunicationParameter[4];
     OD_obj_record_t o_1402_RPDOCommunicationParameter[4];
     OD_obj_record_t o_1403_RPDOCommunicationParameter[4];
-    OD_obj_record_t o_1404_RPDOCommunicationParameter[4];
-    OD_obj_record_t o_1405_RPDOCommunicationParameter[4];
     OD_obj_record_t o_1600_RPDOMappingParameter[9];
     OD_obj_record_t o_1601_RPDOMappingParameter[9];
     OD_obj_record_t o_1602_RPDOMappingParameter[9];
     OD_obj_record_t o_1603_RPDOMappingParameter[9];
-    OD_obj_record_t o_1604_RPDOMappingParameter[9];
-    OD_obj_record_t o_1605_RPDOMappingParameter[9];
     OD_obj_record_t o_1800_TPDOCommunicationParameter[6];
     OD_obj_record_t o_1801_TPDOCommunicationParameter[6];
     OD_obj_record_t o_1802_TPDOCommunicationParameter[6];
     OD_obj_record_t o_1803_TPDOCommunicationParameter[6];
-    OD_obj_record_t o_1804_TPDOCommunicationParameter[6];
-    OD_obj_record_t o_1805_TPDOCommunicationParameter[6];
     OD_obj_record_t o_1A00_TPDOMappingParameter[9];
     OD_obj_record_t o_1A01_TPDOMappingParameter[9];
     OD_obj_record_t o_1A02_TPDOMappingParameter[9];
     OD_obj_record_t o_1A03_TPDOMappingParameter[9];
-    OD_obj_record_t o_1A04_TPDOMappingParameter[9];
-    OD_obj_record_t o_1A05_TPDOMappingParameter[9];
-    OD_obj_array_t o_3000_analogVoltages;
-    OD_obj_var_t o_6040_controlWord;
-    OD_obj_var_t o_6041_statusWord;
-    OD_obj_var_t o_6060_modesOfOperation;
-    OD_obj_var_t o_6061_modesOfOperationDisplay;
-    OD_obj_var_t o_6064_positionActualValue;
-    OD_obj_var_t o_606C_velocityActualValue;
-    OD_obj_var_t o_607A_targetPosition;
-    OD_obj_var_t o_607C_homingOffset;
-    OD_obj_var_t o_6081_profileVelocity;
-    OD_obj_var_t o_6083_profileAcceleration;
-    OD_obj_var_t o_6098_homingMethod;
-    OD_obj_var_t o_60FF_targetVelocity;
-    OD_obj_var_t o_6502_supportedDriveModes;
-    OD_obj_var_t o_67FF_deviceType;
-    OD_obj_var_t o_6840_controlWord;
-    OD_obj_var_t o_6841_statusWord;
-    OD_obj_var_t o_6860_modesOfOperation;
-    OD_obj_var_t o_6861_modesOfOperationDisplay;
-    OD_obj_var_t o_6864_positionActualValue;
-    OD_obj_var_t o_686C_velocityActualValue;
-    OD_obj_var_t o_687A_targetPosition;
-    OD_obj_var_t o_687C_homingOffset;
-    OD_obj_var_t o_6881_profileVelocity;
-    OD_obj_var_t o_6883_profileAcceleration;
-    OD_obj_var_t o_6898_homingMethod;
-    OD_obj_var_t o_68FF_targetVelocity;
-    OD_obj_var_t o_6D02_supportedDriveModes;
-    OD_obj_var_t o_6FFF_deviceType;
-    OD_obj_var_t o_7040_controlWord;
-    OD_obj_var_t o_7041_statusWord;
-    OD_obj_var_t o_7060_modesOfOperation;
-    OD_obj_var_t o_7061_modesOfOperationDisplay;
-    OD_obj_var_t o_7064_positionActualValue;
-    OD_obj_var_t o_706C_velocityActualValue;
-    OD_obj_var_t o_707A_targetPosition;
-    OD_obj_var_t o_707C_homeingOffset;
-    OD_obj_var_t o_7081_profileVelocity;
-    OD_obj_var_t o_7083_profileAcceleration;
-    OD_obj_var_t o_7098_homingMethod;
-    OD_obj_var_t o_70FF_targetVelocity;
-    OD_obj_var_t o_7502_supportedDriveModes;
-    OD_obj_var_t o_77FF_deviceType;
+    OD_obj_var_t o_2000_basicConfig;
+    OD_obj_var_t o_2002_homingOffset;
+    OD_obj_var_t o_2003_profileAcceleration;
+    OD_obj_var_t o_2004_profileVelocity;
+    OD_obj_var_t o_2005_targetPosition;
+    OD_obj_var_t o_2015_actualPosition;
+    OD_obj_var_t o_2016_actualSpeed;
+    OD_obj_var_t o_2017_controlByte;
+    OD_obj_var_t o_2018_statusByte;
+    OD_obj_var_t o_3000_basicConfig;
+    OD_obj_var_t o_3002_homingOffset;
+    OD_obj_var_t o_3003_profileAcceleration;
+    OD_obj_var_t o_3004_profileVelocity;
+    OD_obj_var_t o_3005_targetPosition;
+    OD_obj_var_t o_3015_actualPosition;
+    OD_obj_var_t o_3016_actualSpeed;
+    OD_obj_var_t o_3017_controlByte;
+    OD_obj_var_t o_3018_statusByte;
+    OD_obj_var_t o_4000_basicConfig;
+    OD_obj_var_t o_4002_homingOffset;
+    OD_obj_var_t o_4003_profileAcceleration;
+    OD_obj_var_t o_4004_profileVelocity;
+    OD_obj_var_t o_4005_targetPosition;
+    OD_obj_var_t o_4015_actualPosition;
+    OD_obj_var_t o_4016_actualSpeed;
+    OD_obj_var_t o_4017_controlByte;
+    OD_obj_var_t o_4018_statusByte;
+    OD_obj_array_t o_5000_analogVoltages;
 } ODObjs_t;
 
 static CO_PROGMEM ODObjs_t ODObjs = {
@@ -617,58 +534,6 @@ static CO_PROGMEM ODObjs_t ODObjs = {
             .dataLength = 2
         }
     },
-    .o_1404_RPDOCommunicationParameter = {
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1404_RPDOCommunicationParameter.highestSub_indexSupported,
-            .subIndex = 0,
-            .attribute = ODA_SDO_R,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1404_RPDOCommunicationParameter.COB_IDUsedByRPDO,
-            .subIndex = 1,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1404_RPDOCommunicationParameter.transmissionType,
-            .subIndex = 2,
-            .attribute = ODA_SDO_RW,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1404_RPDOCommunicationParameter.eventTimer,
-            .subIndex = 5,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 2
-        }
-    },
-    .o_1405_RPDOCommunicationParameter = {
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1405_RPDOCommunicationParameter.highestSub_indexSupported,
-            .subIndex = 0,
-            .attribute = ODA_SDO_R,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1405_RPDOCommunicationParameter.COB_IDUsedByRPDO,
-            .subIndex = 1,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1405_RPDOCommunicationParameter.transmissionType,
-            .subIndex = 2,
-            .attribute = ODA_SDO_RW,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1405_RPDOCommunicationParameter.eventTimer,
-            .subIndex = 5,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 2
-        }
-    },
     .o_1600_RPDOMappingParameter = {
         {
             .dataOrig = &OD_PERSIST_COMM.x1600_RPDOMappingParameter.numberOfMappedApplicationObjectsInPDO,
@@ -893,118 +758,6 @@ static CO_PROGMEM ODObjs_t ODObjs = {
             .dataLength = 4
         }
     },
-    .o_1604_RPDOMappingParameter = {
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1604_RPDOMappingParameter.numberOfMappedApplicationObjectsInPDO,
-            .subIndex = 0,
-            .attribute = ODA_SDO_RW,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1604_RPDOMappingParameter.applicationObject1,
-            .subIndex = 1,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1604_RPDOMappingParameter.applicationObject2,
-            .subIndex = 2,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1604_RPDOMappingParameter.applicationObject3,
-            .subIndex = 3,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1604_RPDOMappingParameter.applicationObject4,
-            .subIndex = 4,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1604_RPDOMappingParameter.applicationObject5,
-            .subIndex = 5,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1604_RPDOMappingParameter.applicationObject6,
-            .subIndex = 6,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1604_RPDOMappingParameter.applicationObject7,
-            .subIndex = 7,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1604_RPDOMappingParameter.applicationObject8,
-            .subIndex = 8,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        }
-    },
-    .o_1605_RPDOMappingParameter = {
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1605_RPDOMappingParameter.numberOfMappedApplicationObjectsInPDO,
-            .subIndex = 0,
-            .attribute = ODA_SDO_RW,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1605_RPDOMappingParameter.applicationObject1,
-            .subIndex = 1,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1605_RPDOMappingParameter.applicationObject2,
-            .subIndex = 2,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1605_RPDOMappingParameter.applicationObject3,
-            .subIndex = 3,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1605_RPDOMappingParameter.applicationObject4,
-            .subIndex = 4,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1605_RPDOMappingParameter.applicationObject5,
-            .subIndex = 5,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1605_RPDOMappingParameter.applicationObject6,
-            .subIndex = 6,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1605_RPDOMappingParameter.applicationObject7,
-            .subIndex = 7,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1605_RPDOMappingParameter.applicationObject8,
-            .subIndex = 8,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        }
-    },
     .o_1800_TPDOCommunicationParameter = {
         {
             .dataOrig = &OD_PERSIST_COMM.x1800_TPDOCommunicationParameter.highestSub_indexSupported,
@@ -1152,82 +905,6 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         },
         {
             .dataOrig = &OD_PERSIST_COMM.x1803_TPDOCommunicationParameter.SYNCStartValue,
-            .subIndex = 6,
-            .attribute = ODA_SDO_RW,
-            .dataLength = 1
-        }
-    },
-    .o_1804_TPDOCommunicationParameter = {
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1804_TPDOCommunicationParameter.highestSub_indexSupported,
-            .subIndex = 0,
-            .attribute = ODA_SDO_R,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1804_TPDOCommunicationParameter.COB_IDUsedByTPDO,
-            .subIndex = 1,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1804_TPDOCommunicationParameter.transmissionType,
-            .subIndex = 2,
-            .attribute = ODA_SDO_RW,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1804_TPDOCommunicationParameter.inhibitTime,
-            .subIndex = 3,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 2
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1804_TPDOCommunicationParameter.eventTimer,
-            .subIndex = 5,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 2
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1804_TPDOCommunicationParameter.SYNCStartValue,
-            .subIndex = 6,
-            .attribute = ODA_SDO_RW,
-            .dataLength = 1
-        }
-    },
-    .o_1805_TPDOCommunicationParameter = {
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1805_TPDOCommunicationParameter.highestSub_indexSupported,
-            .subIndex = 0,
-            .attribute = ODA_SDO_R,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1805_TPDOCommunicationParameter.COB_IDUsedByTPDO,
-            .subIndex = 1,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1805_TPDOCommunicationParameter.transmissionType,
-            .subIndex = 2,
-            .attribute = ODA_SDO_RW,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1805_TPDOCommunicationParameter.inhibitTime,
-            .subIndex = 3,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 2
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1805_TPDOCommunicationParameter.eventTimer,
-            .subIndex = 5,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 2
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1805_TPDOCommunicationParameter.SYNCStartValue,
             .subIndex = 6,
             .attribute = ODA_SDO_RW,
             .dataLength = 1
@@ -1457,335 +1134,148 @@ static CO_PROGMEM ODObjs_t ODObjs = {
             .dataLength = 4
         }
     },
-    .o_1A04_TPDOMappingParameter = {
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A04_TPDOMappingParameter.numberOfMappedApplicationObjectsInPDO,
-            .subIndex = 0,
-            .attribute = ODA_SDO_RW,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A04_TPDOMappingParameter.applicationObject1,
-            .subIndex = 1,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A04_TPDOMappingParameter.applicationObject2,
-            .subIndex = 2,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A04_TPDOMappingParameter.applicationObject3,
-            .subIndex = 3,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A04_TPDOMappingParameter.applicationObject4,
-            .subIndex = 4,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A04_TPDOMappingParameter.applicationObject5,
-            .subIndex = 5,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A04_TPDOMappingParameter.applicationObject6,
-            .subIndex = 6,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A04_TPDOMappingParameter.applicationObject7,
-            .subIndex = 7,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A04_TPDOMappingParameter.applicationObject8,
-            .subIndex = 8,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        }
+    .o_2000_basicConfig = {
+        .dataOrig = &OD_RAM.x2000_basicConfig,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
     },
-    .o_1A05_TPDOMappingParameter = {
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A05_TPDOMappingParameter.numberOfMappedApplicationObjectsInPDO,
-            .subIndex = 0,
-            .attribute = ODA_SDO_RW,
-            .dataLength = 1
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A05_TPDOMappingParameter.applicationObject1,
-            .subIndex = 1,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A05_TPDOMappingParameter.applicationObject2,
-            .subIndex = 2,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A05_TPDOMappingParameter.applicationObject3,
-            .subIndex = 3,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A05_TPDOMappingParameter.applicationObject4,
-            .subIndex = 4,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A05_TPDOMappingParameter.applicationObject5,
-            .subIndex = 5,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A05_TPDOMappingParameter.applicationObject6,
-            .subIndex = 6,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A05_TPDOMappingParameter.applicationObject7,
-            .subIndex = 7,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        },
-        {
-            .dataOrig = &OD_PERSIST_COMM.x1A05_TPDOMappingParameter.applicationObject8,
-            .subIndex = 8,
-            .attribute = ODA_SDO_RW | ODA_MB,
-            .dataLength = 4
-        }
+    .o_2002_homingOffset = {
+        .dataOrig = &OD_RAM.x2002_homingOffset,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
     },
-    .o_3000_analogVoltages = {
-        .dataOrig0 = &OD_RAM.x3000_analogVoltages_sub0,
-        .dataOrig = &OD_RAM.x3000_analogVoltages[0],
+    .o_2003_profileAcceleration = {
+        .dataOrig = &OD_RAM.x2003_profileAcceleration,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
+    .o_2004_profileVelocity = {
+        .dataOrig = &OD_RAM.x2004_profileVelocity,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
+    .o_2005_targetPosition = {
+        .dataOrig = &OD_RAM.x2005_targetPosition,
+        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
+        .dataLength = 4
+    },
+    .o_2015_actualPosition = {
+        .dataOrig = &OD_RAM.x2015_actualPosition,
+        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
+        .dataLength = 4
+    },
+    .o_2016_actualSpeed = {
+        .dataOrig = &OD_RAM.x2016_actualSpeed,
+        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
+        .dataLength = 2
+    },
+    .o_2017_controlByte = {
+        .dataOrig = &OD_RAM.x2017_controlByte,
+        .attribute = ODA_SDO_RW | ODA_RPDO,
+        .dataLength = 1
+    },
+    .o_2018_statusByte = {
+        .dataOrig = &OD_RAM.x2018_statusByte,
+        .attribute = ODA_SDO_R | ODA_TPDO,
+        .dataLength = 1
+    },
+    .o_3000_basicConfig = {
+        .dataOrig = &OD_RAM.x3000_basicConfig,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
+    .o_3002_homingOffset = {
+        .dataOrig = &OD_RAM.x3002_homingOffset,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
+    .o_3003_profileAcceleration = {
+        .dataOrig = &OD_RAM.x3003_profileAcceleration,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
+    .o_3004_profileVelocity = {
+        .dataOrig = &OD_RAM.x3004_profileVelocity,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
+    .o_3005_targetPosition = {
+        .dataOrig = &OD_RAM.x3005_targetPosition,
+        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
+        .dataLength = 4
+    },
+    .o_3015_actualPosition = {
+        .dataOrig = &OD_RAM.x3015_actualPosition,
+        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
+        .dataLength = 4
+    },
+    .o_3016_actualSpeed = {
+        .dataOrig = &OD_RAM.x3016_actualSpeed,
+        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
+        .dataLength = 2
+    },
+    .o_3017_controlByte = {
+        .dataOrig = &OD_RAM.x3017_controlByte,
+        .attribute = ODA_SDO_RW | ODA_RPDO,
+        .dataLength = 1
+    },
+    .o_3018_statusByte = {
+        .dataOrig = &OD_RAM.x3018_statusByte,
+        .attribute = ODA_SDO_R | ODA_TPDO,
+        .dataLength = 1
+    },
+    .o_4000_basicConfig = {
+        .dataOrig = &OD_RAM.x4000_basicConfig,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
+    .o_4002_homingOffset = {
+        .dataOrig = &OD_RAM.x4002_homingOffset,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
+    .o_4003_profileAcceleration = {
+        .dataOrig = &OD_RAM.x4003_profileAcceleration,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
+    .o_4004_profileVelocity = {
+        .dataOrig = &OD_RAM.x4004_profileVelocity,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
+    .o_4005_targetPosition = {
+        .dataOrig = &OD_RAM.x4005_targetPosition,
+        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
+        .dataLength = 4
+    },
+    .o_4015_actualPosition = {
+        .dataOrig = &OD_RAM.x4015_actualPosition,
+        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
+        .dataLength = 4
+    },
+    .o_4016_actualSpeed = {
+        .dataOrig = &OD_RAM.x4016_actualSpeed,
+        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
+        .dataLength = 2
+    },
+    .o_4017_controlByte = {
+        .dataOrig = &OD_RAM.x4017_controlByte,
+        .attribute = ODA_SDO_RW | ODA_RPDO,
+        .dataLength = 1
+    },
+    .o_4018_statusByte = {
+        .dataOrig = &OD_RAM.x4018_statusByte,
+        .attribute = ODA_SDO_R | ODA_TPDO,
+        .dataLength = 1
+    },
+    .o_5000_analogVoltages = {
+        .dataOrig0 = &OD_RAM.x5000_analogVoltages_sub0,
+        .dataOrig = &OD_RAM.x5000_analogVoltages[0],
         .attribute0 = ODA_SDO_R,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataElementLength = 2,
-        .dataElementSizeof = sizeof(uint16_t)
-    },
-    .o_6040_controlWord = {
-        .dataOrig = &OD_RAM.x6040_controlWord,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 2
-    },
-    .o_6041_statusWord = {
-        .dataOrig = &OD_RAM.x6041_statusWord,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 2
-    },
-    .o_6060_modesOfOperation = {
-        .dataOrig = &OD_RAM.x6060_modesOfOperation,
-        .attribute = ODA_SDO_RW | ODA_RPDO,
-        .dataLength = 1
-    },
-    .o_6061_modesOfOperationDisplay = {
-        .dataOrig = &OD_RAM.x6061_modesOfOperationDisplay,
         .attribute = ODA_SDO_R | ODA_TPDO,
-        .dataLength = 1
-    },
-    .o_6064_positionActualValue = {
-        .dataOrig = &OD_RAM.x6064_positionActualValue,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_606C_velocityActualValue = {
-        .dataOrig = &OD_RAM.x606C_velocityActualValue,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_607A_targetPosition = {
-        .dataOrig = &OD_RAM.x607A_targetPosition,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_607C_homingOffset = {
-        .dataOrig = &OD_RAM.x607C_homingOffset,
-        .attribute = ODA_SDO_RW | ODA_MB,
-        .dataLength = 4
-    },
-    .o_6081_profileVelocity = {
-        .dataOrig = &OD_RAM.x6081_profileVelocity,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_6083_profileAcceleration = {
-        .dataOrig = &OD_RAM.x6083_profileAcceleration,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_6098_homingMethod = {
-        .dataOrig = &OD_RAM.x6098_homingMethod,
-        .attribute = ODA_SDO_RW | ODA_RPDO,
-        .dataLength = 1
-    },
-    .o_60FF_targetVelocity = {
-        .dataOrig = &OD_RAM.x60FF_targetVelocity,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_6502_supportedDriveModes = {
-        .dataOrig = &OD_RAM.x6502_supportedDriveModes,
-        .attribute = ODA_SDO_R | ODA_TRPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_67FF_deviceType = {
-        .dataOrig = &OD_PERSIST_COMM.x67FF_deviceType,
-        .attribute = ODA_SDO_R | ODA_MB,
-        .dataLength = 4
-    },
-    .o_6840_controlWord = {
-        .dataOrig = &OD_RAM.x6840_controlWord,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 2
-    },
-    .o_6841_statusWord = {
-        .dataOrig = &OD_RAM.x6841_statusWord,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 2
-    },
-    .o_6860_modesOfOperation = {
-        .dataOrig = &OD_RAM.x6860_modesOfOperation,
-        .attribute = ODA_SDO_RW | ODA_RPDO,
-        .dataLength = 1
-    },
-    .o_6861_modesOfOperationDisplay = {
-        .dataOrig = &OD_RAM.x6861_modesOfOperationDisplay,
-        .attribute = ODA_SDO_R | ODA_TPDO,
-        .dataLength = 1
-    },
-    .o_6864_positionActualValue = {
-        .dataOrig = &OD_RAM.x6864_positionActualValue,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_686C_velocityActualValue = {
-        .dataOrig = &OD_RAM.x686C_velocityActualValue,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_687A_targetPosition = {
-        .dataOrig = &OD_RAM.x687A_targetPosition,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_687C_homingOffset = {
-        .dataOrig = &OD_RAM.x687C_homingOffset,
-        .attribute = ODA_SDO_RW | ODA_MB,
-        .dataLength = 4
-    },
-    .o_6881_profileVelocity = {
-        .dataOrig = &OD_RAM.x6881_profileVelocity,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_6883_profileAcceleration = {
-        .dataOrig = &OD_RAM.x6883_profileAcceleration,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_6898_homingMethod = {
-        .dataOrig = &OD_RAM.x6898_homingMethod,
-        .attribute = ODA_SDO_RW | ODA_RPDO,
-        .dataLength = 1
-    },
-    .o_68FF_targetVelocity = {
-        .dataOrig = &OD_RAM.x68FF_targetVelocity,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_6D02_supportedDriveModes = {
-        .dataOrig = &OD_RAM.x6D02_supportedDriveModes,
-        .attribute = ODA_SDO_R | ODA_TRPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_6FFF_deviceType = {
-        .dataOrig = &OD_PERSIST_COMM.x6FFF_deviceType,
-        .attribute = ODA_SDO_R | ODA_MB,
-        .dataLength = 4
-    },
-    .o_7040_controlWord = {
-        .dataOrig = &OD_RAM.x7040_controlWord,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 2
-    },
-    .o_7041_statusWord = {
-        .dataOrig = &OD_RAM.x7041_statusWord,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 2
-    },
-    .o_7060_modesOfOperation = {
-        .dataOrig = &OD_RAM.x7060_modesOfOperation,
-        .attribute = ODA_SDO_RW | ODA_RPDO,
-        .dataLength = 1
-    },
-    .o_7061_modesOfOperationDisplay = {
-        .dataOrig = &OD_RAM.x7061_modesOfOperationDisplay,
-        .attribute = ODA_SDO_R | ODA_TPDO,
-        .dataLength = 1
-    },
-    .o_7064_positionActualValue = {
-        .dataOrig = &OD_RAM.x7064_positionActualValue,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_706C_velocityActualValue = {
-        .dataOrig = &OD_RAM.x706C_velocityActualValue,
-        .attribute = ODA_SDO_R | ODA_TPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_707A_targetPosition = {
-        .dataOrig = &OD_RAM.x707A_targetPosition,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_707C_homeingOffset = {
-        .dataOrig = &OD_RAM.x707C_homeingOffset,
-        .attribute = ODA_SDO_RW | ODA_MB,
-        .dataLength = 4
-    },
-    .o_7081_profileVelocity = {
-        .dataOrig = &OD_RAM.x7081_profileVelocity,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_7083_profileAcceleration = {
-        .dataOrig = &OD_RAM.x7083_profileAcceleration,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_7098_homingMethod = {
-        .dataOrig = &OD_RAM.x7098_homingMethod,
-        .attribute = ODA_SDO_RW | ODA_RPDO,
-        .dataLength = 1
-    },
-    .o_70FF_targetVelocity = {
-        .dataOrig = &OD_RAM.x70FF_targetVelocity,
-        .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_7502_supportedDriveModes = {
-        .dataOrig = &OD_RAM.x7502_supportedDriveModes,
-        .attribute = ODA_SDO_R | ODA_TRPDO | ODA_MB,
-        .dataLength = 4
-    },
-    .o_77FF_deviceType = {
-        .dataOrig = &OD_PERSIST_COMM.x77FF_deviceType,
-        .attribute = ODA_SDO_R | ODA_MB,
-        .dataLength = 4
+        .dataElementLength = 1,
+        .dataElementSizeof = sizeof(uint8_t)
     }
 };
 
@@ -1812,69 +1302,46 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x1401, 0x04, ODT_REC, &ODObjs.o_1401_RPDOCommunicationParameter, NULL},
     {0x1402, 0x04, ODT_REC, &ODObjs.o_1402_RPDOCommunicationParameter, NULL},
     {0x1403, 0x04, ODT_REC, &ODObjs.o_1403_RPDOCommunicationParameter, NULL},
-    {0x1404, 0x04, ODT_REC, &ODObjs.o_1404_RPDOCommunicationParameter, NULL},
-    {0x1405, 0x04, ODT_REC, &ODObjs.o_1405_RPDOCommunicationParameter, NULL},
     {0x1600, 0x09, ODT_REC, &ODObjs.o_1600_RPDOMappingParameter, NULL},
     {0x1601, 0x09, ODT_REC, &ODObjs.o_1601_RPDOMappingParameter, NULL},
     {0x1602, 0x09, ODT_REC, &ODObjs.o_1602_RPDOMappingParameter, NULL},
     {0x1603, 0x09, ODT_REC, &ODObjs.o_1603_RPDOMappingParameter, NULL},
-    {0x1604, 0x09, ODT_REC, &ODObjs.o_1604_RPDOMappingParameter, NULL},
-    {0x1605, 0x09, ODT_REC, &ODObjs.o_1605_RPDOMappingParameter, NULL},
     {0x1800, 0x06, ODT_REC, &ODObjs.o_1800_TPDOCommunicationParameter, NULL},
     {0x1801, 0x06, ODT_REC, &ODObjs.o_1801_TPDOCommunicationParameter, NULL},
     {0x1802, 0x06, ODT_REC, &ODObjs.o_1802_TPDOCommunicationParameter, NULL},
     {0x1803, 0x06, ODT_REC, &ODObjs.o_1803_TPDOCommunicationParameter, NULL},
-    {0x1804, 0x06, ODT_REC, &ODObjs.o_1804_TPDOCommunicationParameter, NULL},
-    {0x1805, 0x06, ODT_REC, &ODObjs.o_1805_TPDOCommunicationParameter, NULL},
     {0x1A00, 0x09, ODT_REC, &ODObjs.o_1A00_TPDOMappingParameter, NULL},
     {0x1A01, 0x09, ODT_REC, &ODObjs.o_1A01_TPDOMappingParameter, NULL},
     {0x1A02, 0x09, ODT_REC, &ODObjs.o_1A02_TPDOMappingParameter, NULL},
     {0x1A03, 0x09, ODT_REC, &ODObjs.o_1A03_TPDOMappingParameter, NULL},
-    {0x1A04, 0x09, ODT_REC, &ODObjs.o_1A04_TPDOMappingParameter, NULL},
-    {0x1A05, 0x09, ODT_REC, &ODObjs.o_1A05_TPDOMappingParameter, NULL},
-    {0x3000, 0x06, ODT_ARR, &ODObjs.o_3000_analogVoltages, NULL},
-    {0x6040, 0x01, ODT_VAR, &ODObjs.o_6040_controlWord, NULL},
-    {0x6041, 0x01, ODT_VAR, &ODObjs.o_6041_statusWord, NULL},
-    {0x6060, 0x01, ODT_VAR, &ODObjs.o_6060_modesOfOperation, NULL},
-    {0x6061, 0x01, ODT_VAR, &ODObjs.o_6061_modesOfOperationDisplay, NULL},
-    {0x6064, 0x01, ODT_VAR, &ODObjs.o_6064_positionActualValue, NULL},
-    {0x606C, 0x01, ODT_VAR, &ODObjs.o_606C_velocityActualValue, NULL},
-    {0x607A, 0x01, ODT_VAR, &ODObjs.o_607A_targetPosition, NULL},
-    {0x607C, 0x01, ODT_VAR, &ODObjs.o_607C_homingOffset, NULL},
-    {0x6081, 0x01, ODT_VAR, &ODObjs.o_6081_profileVelocity, NULL},
-    {0x6083, 0x01, ODT_VAR, &ODObjs.o_6083_profileAcceleration, NULL},
-    {0x6098, 0x01, ODT_VAR, &ODObjs.o_6098_homingMethod, NULL},
-    {0x60FF, 0x01, ODT_VAR, &ODObjs.o_60FF_targetVelocity, NULL},
-    {0x6502, 0x01, ODT_VAR, &ODObjs.o_6502_supportedDriveModes, NULL},
-    {0x67FF, 0x01, ODT_VAR, &ODObjs.o_67FF_deviceType, NULL},
-    {0x6840, 0x01, ODT_VAR, &ODObjs.o_6840_controlWord, NULL},
-    {0x6841, 0x01, ODT_VAR, &ODObjs.o_6841_statusWord, NULL},
-    {0x6860, 0x01, ODT_VAR, &ODObjs.o_6860_modesOfOperation, NULL},
-    {0x6861, 0x01, ODT_VAR, &ODObjs.o_6861_modesOfOperationDisplay, NULL},
-    {0x6864, 0x01, ODT_VAR, &ODObjs.o_6864_positionActualValue, NULL},
-    {0x686C, 0x01, ODT_VAR, &ODObjs.o_686C_velocityActualValue, NULL},
-    {0x687A, 0x01, ODT_VAR, &ODObjs.o_687A_targetPosition, NULL},
-    {0x687C, 0x01, ODT_VAR, &ODObjs.o_687C_homingOffset, NULL},
-    {0x6881, 0x01, ODT_VAR, &ODObjs.o_6881_profileVelocity, NULL},
-    {0x6883, 0x01, ODT_VAR, &ODObjs.o_6883_profileAcceleration, NULL},
-    {0x6898, 0x01, ODT_VAR, &ODObjs.o_6898_homingMethod, NULL},
-    {0x68FF, 0x01, ODT_VAR, &ODObjs.o_68FF_targetVelocity, NULL},
-    {0x6D02, 0x01, ODT_VAR, &ODObjs.o_6D02_supportedDriveModes, NULL},
-    {0x6FFF, 0x01, ODT_VAR, &ODObjs.o_6FFF_deviceType, NULL},
-    {0x7040, 0x01, ODT_VAR, &ODObjs.o_7040_controlWord, NULL},
-    {0x7041, 0x01, ODT_VAR, &ODObjs.o_7041_statusWord, NULL},
-    {0x7060, 0x01, ODT_VAR, &ODObjs.o_7060_modesOfOperation, NULL},
-    {0x7061, 0x01, ODT_VAR, &ODObjs.o_7061_modesOfOperationDisplay, NULL},
-    {0x7064, 0x01, ODT_VAR, &ODObjs.o_7064_positionActualValue, NULL},
-    {0x706C, 0x01, ODT_VAR, &ODObjs.o_706C_velocityActualValue, NULL},
-    {0x707A, 0x01, ODT_VAR, &ODObjs.o_707A_targetPosition, NULL},
-    {0x707C, 0x01, ODT_VAR, &ODObjs.o_707C_homeingOffset, NULL},
-    {0x7081, 0x01, ODT_VAR, &ODObjs.o_7081_profileVelocity, NULL},
-    {0x7083, 0x01, ODT_VAR, &ODObjs.o_7083_profileAcceleration, NULL},
-    {0x7098, 0x01, ODT_VAR, &ODObjs.o_7098_homingMethod, NULL},
-    {0x70FF, 0x01, ODT_VAR, &ODObjs.o_70FF_targetVelocity, NULL},
-    {0x7502, 0x01, ODT_VAR, &ODObjs.o_7502_supportedDriveModes, NULL},
-    {0x77FF, 0x01, ODT_VAR, &ODObjs.o_77FF_deviceType, NULL},
+    {0x2000, 0x01, ODT_VAR, &ODObjs.o_2000_basicConfig, NULL},
+    {0x2002, 0x01, ODT_VAR, &ODObjs.o_2002_homingOffset, NULL},
+    {0x2003, 0x01, ODT_VAR, &ODObjs.o_2003_profileAcceleration, NULL},
+    {0x2004, 0x01, ODT_VAR, &ODObjs.o_2004_profileVelocity, NULL},
+    {0x2005, 0x01, ODT_VAR, &ODObjs.o_2005_targetPosition, NULL},
+    {0x2015, 0x01, ODT_VAR, &ODObjs.o_2015_actualPosition, NULL},
+    {0x2016, 0x01, ODT_VAR, &ODObjs.o_2016_actualSpeed, NULL},
+    {0x2017, 0x01, ODT_VAR, &ODObjs.o_2017_controlByte, NULL},
+    {0x2018, 0x01, ODT_VAR, &ODObjs.o_2018_statusByte, NULL},
+    {0x3000, 0x01, ODT_VAR, &ODObjs.o_3000_basicConfig, NULL},
+    {0x3002, 0x01, ODT_VAR, &ODObjs.o_3002_homingOffset, NULL},
+    {0x3003, 0x01, ODT_VAR, &ODObjs.o_3003_profileAcceleration, NULL},
+    {0x3004, 0x01, ODT_VAR, &ODObjs.o_3004_profileVelocity, NULL},
+    {0x3005, 0x01, ODT_VAR, &ODObjs.o_3005_targetPosition, NULL},
+    {0x3015, 0x01, ODT_VAR, &ODObjs.o_3015_actualPosition, NULL},
+    {0x3016, 0x01, ODT_VAR, &ODObjs.o_3016_actualSpeed, NULL},
+    {0x3017, 0x01, ODT_VAR, &ODObjs.o_3017_controlByte, NULL},
+    {0x3018, 0x01, ODT_VAR, &ODObjs.o_3018_statusByte, NULL},
+    {0x4000, 0x01, ODT_VAR, &ODObjs.o_4000_basicConfig, NULL},
+    {0x4002, 0x01, ODT_VAR, &ODObjs.o_4002_homingOffset, NULL},
+    {0x4003, 0x01, ODT_VAR, &ODObjs.o_4003_profileAcceleration, NULL},
+    {0x4004, 0x01, ODT_VAR, &ODObjs.o_4004_profileVelocity, NULL},
+    {0x4005, 0x01, ODT_VAR, &ODObjs.o_4005_targetPosition, NULL},
+    {0x4015, 0x01, ODT_VAR, &ODObjs.o_4015_actualPosition, NULL},
+    {0x4016, 0x01, ODT_VAR, &ODObjs.o_4016_actualSpeed, NULL},
+    {0x4017, 0x01, ODT_VAR, &ODObjs.o_4017_controlByte, NULL},
+    {0x4018, 0x01, ODT_VAR, &ODObjs.o_4018_statusByte, NULL},
+    {0x5000, 0x06, ODT_ARR, &ODObjs.o_5000_analogVoltages, NULL},
     {0x0000, 0x00, 0, NULL, NULL}
 };
 

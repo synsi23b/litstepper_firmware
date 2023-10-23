@@ -13,7 +13,7 @@ syn::Gpio led_app;
 
 void setup_adc()
 {
-  syn::Adc::init_auto_dma(OD_RAM.x3000_analogVoltages, OD_CNT_ARR_3000);
+  syn::Adc::init_auto_dma_8bit(OD_RAM.x5000_analogVoltages, OD_CNT_ARR_5000);
   syn::Adc::enable(8, 0); // B0 VTOUCH_1
   syn::Adc::enable(6, 1); // A6 VTOUCH_2
   syn::Adc::enable(7, 2); // A7 VTOUCH_3
@@ -61,12 +61,12 @@ public:
          motors[1].is_ok() &&
          motors[2].is_ok())
       {
-        syn::CANopenNode::set_errorbit_manufacturer(false);
+        //syn::CANopenNode::set_errorbit_manufacturer(false);
         led_app.set(); // maybe dont need LED, state is shown through canopen stack leds
       }
       else
       {
-        syn::CANopenNode::set_errorbit_manufacturer(true);
+        //syn::CANopenNode::set_errorbit_manufacturer(true);
         led_app.clear();
       }
 
@@ -99,16 +99,19 @@ public:
 
     syn::CANopenNode::init(23, 500);
 
-    motors[0].motor_state.init(&OD_RAM.x6041_statusWord, &OD_RAM.x6061_modesOfOperationDisplay);
-    motors[1].motor_state.init(&OD_RAM.x6841_statusWord, &OD_RAM.x6861_modesOfOperationDisplay);
-    motors[2].motor_state.init(&OD_RAM.x7041_statusWord, &OD_RAM.x7061_modesOfOperationDisplay);
+    //OD_write_1017(100);
+    //OD_set_u16(OD_find(OD, 0x1017), 0, 100, false);
+
+    //motors[0].motor_state.init(&OD_RAM.x6041_statusWord, &OD_RAM.x6061_modesOfOperationDisplay);
+    //motors[1].motor_state.init(&OD_RAM.x6841_statusWord, &OD_RAM.x6861_modesOfOperationDisplay);
+    //motors[2].motor_state.init(&OD_RAM.x7041_statusWord, &OD_RAM.x7061_modesOfOperationDisplay);
 
     while (1)
     {
       syn::CANopenNode::process(led_gr, led_rd);
-      motors[0].motor_state.update(OD_RAM.x6040_controlWord, OD_RAM.x6060_modesOfOperation);
-      motors[1].motor_state.update(OD_RAM.x6840_controlWord, OD_RAM.x6860_modesOfOperation);
-      motors[2].motor_state.update(OD_RAM.x7040_controlWord, OD_RAM.x7060_modesOfOperation);
+      //motors[0].motor_state.update(OD_RAM.x6040_controlWord, OD_RAM.x6060_modesOfOperation);
+      //motors[1].motor_state.update(OD_RAM.x6840_controlWord, OD_RAM.x6860_modesOfOperation);
+      //motors[2].motor_state.update(OD_RAM.x7040_controlWord, OD_RAM.x7060_modesOfOperation);
       syn::Thread::sleep(1);
     }
   }

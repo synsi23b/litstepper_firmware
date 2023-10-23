@@ -15,7 +15,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-10-17" fileModificationTime="12:12:05.1452560+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-10-20" fileModificationTime="16:08:05.1990109+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <q1:DeviceIdentity>
         <q1:vendorName></q1:vendorName>
         <q1:vendorID></q1:vendorID>
@@ -80,9 +80,9 @@
             <q1:subrange lowerLimit="0" upperLimit="2" />
             <USINT />
           </q1:array>
-          <q1:array name="Analog Voltages" uniqueID="UID_ARR_3000">
+          <q1:array name="Analog Voltages" uniqueID="UID_ARR_5000">
             <q1:subrange lowerLimit="0" upperLimit="5" />
-            <UINT />
+            <USINT />
           </q1:array>
           <q1:struct name="Identity" uniqueID="UID_REC_1018">
             <q1:varDeclaration name="Highest sub-index supported" uniqueID="UID_RECSUB_101800">
@@ -224,34 +224,6 @@
               <UINT />
             </q1:varDeclaration>
           </q1:struct>
-          <q1:struct name="RPDO communication parameter" uniqueID="UID_REC_1404">
-            <q1:varDeclaration name="Highest sub-index supported" uniqueID="UID_RECSUB_140400">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="COB-ID used by RPDO" uniqueID="UID_RECSUB_140401">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Transmission type" uniqueID="UID_RECSUB_140402">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Event timer" uniqueID="UID_RECSUB_140405">
-              <UINT />
-            </q1:varDeclaration>
-          </q1:struct>
-          <q1:struct name="RPDO communication parameter" uniqueID="UID_REC_1405">
-            <q1:varDeclaration name="Highest sub-index supported" uniqueID="UID_RECSUB_140500">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="COB-ID used by RPDO" uniqueID="UID_RECSUB_140501">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Transmission type" uniqueID="UID_RECSUB_140502">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Event timer" uniqueID="UID_RECSUB_140505">
-              <UINT />
-            </q1:varDeclaration>
-          </q1:struct>
           <q1:struct name="RPDO mapping parameter" uniqueID="UID_REC_1600">
             <q1:varDeclaration name="Number of mapped application objects in PDO" uniqueID="UID_RECSUB_160000">
               <USINT />
@@ -368,64 +340,6 @@
               <UDINT />
             </q1:varDeclaration>
           </q1:struct>
-          <q1:struct name="RPDO mapping parameter" uniqueID="UID_REC_1604">
-            <q1:varDeclaration name="Number of mapped application objects in PDO" uniqueID="UID_RECSUB_160400">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 1" uniqueID="UID_RECSUB_160401">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 2" uniqueID="UID_RECSUB_160402">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 3" uniqueID="UID_RECSUB_160403">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 4" uniqueID="UID_RECSUB_160404">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 5" uniqueID="UID_RECSUB_160405">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 6" uniqueID="UID_RECSUB_160406">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 7" uniqueID="UID_RECSUB_160407">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 8" uniqueID="UID_RECSUB_160408">
-              <UDINT />
-            </q1:varDeclaration>
-          </q1:struct>
-          <q1:struct name="RPDO mapping parameter" uniqueID="UID_REC_1605">
-            <q1:varDeclaration name="Number of mapped application objects in PDO" uniqueID="UID_RECSUB_160500">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 1" uniqueID="UID_RECSUB_160501">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 2" uniqueID="UID_RECSUB_160502">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 3" uniqueID="UID_RECSUB_160503">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 4" uniqueID="UID_RECSUB_160504">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 5" uniqueID="UID_RECSUB_160505">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 6" uniqueID="UID_RECSUB_160506">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 7" uniqueID="UID_RECSUB_160507">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 8" uniqueID="UID_RECSUB_160508">
-              <UDINT />
-            </q1:varDeclaration>
-          </q1:struct>
           <q1:struct name="TPDO communication parameter" uniqueID="UID_REC_1800">
             <q1:varDeclaration name="Highest sub-index supported" uniqueID="UID_RECSUB_180000">
               <USINT />
@@ -503,46 +417,6 @@
               <UINT />
             </q1:varDeclaration>
             <q1:varDeclaration name="SYNC start value" uniqueID="UID_RECSUB_180306">
-              <USINT />
-            </q1:varDeclaration>
-          </q1:struct>
-          <q1:struct name="TPDO communication parameter" uniqueID="UID_REC_1804">
-            <q1:varDeclaration name="Highest sub-index supported" uniqueID="UID_RECSUB_180400">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="COB-ID used by TPDO" uniqueID="UID_RECSUB_180401">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Transmission type" uniqueID="UID_RECSUB_180402">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Inhibit time" uniqueID="UID_RECSUB_180403">
-              <UINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Event timer" uniqueID="UID_RECSUB_180405">
-              <UINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="SYNC start value" uniqueID="UID_RECSUB_180406">
-              <USINT />
-            </q1:varDeclaration>
-          </q1:struct>
-          <q1:struct name="TPDO communication parameter" uniqueID="UID_REC_1805">
-            <q1:varDeclaration name="Highest sub-index supported" uniqueID="UID_RECSUB_180500">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="COB-ID used by TPDO" uniqueID="UID_RECSUB_180501">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Transmission type" uniqueID="UID_RECSUB_180502">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Inhibit time" uniqueID="UID_RECSUB_180503">
-              <UINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Event timer" uniqueID="UID_RECSUB_180505">
-              <UINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="SYNC start value" uniqueID="UID_RECSUB_180506">
               <USINT />
             </q1:varDeclaration>
           </q1:struct>
@@ -662,71 +536,13 @@
               <UDINT />
             </q1:varDeclaration>
           </q1:struct>
-          <q1:struct name="TPDO mapping parameter" uniqueID="UID_REC_1A04">
-            <q1:varDeclaration name="Number of mapped application objects in PDO" uniqueID="UID_RECSUB_1A0400">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 1" uniqueID="UID_RECSUB_1A0401">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 2" uniqueID="UID_RECSUB_1A0402">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 3" uniqueID="UID_RECSUB_1A0403">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 4" uniqueID="UID_RECSUB_1A0404">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 5" uniqueID="UID_RECSUB_1A0405">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 6" uniqueID="UID_RECSUB_1A0406">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 7" uniqueID="UID_RECSUB_1A0407">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 8" uniqueID="UID_RECSUB_1A0408">
-              <UDINT />
-            </q1:varDeclaration>
-          </q1:struct>
-          <q1:struct name="TPDO mapping parameter" uniqueID="UID_REC_1A05">
-            <q1:varDeclaration name="Number of mapped application objects in PDO" uniqueID="UID_RECSUB_1A0500">
-              <USINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 1" uniqueID="UID_RECSUB_1A0501">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 2" uniqueID="UID_RECSUB_1A0502">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 3" uniqueID="UID_RECSUB_1A0503">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 4" uniqueID="UID_RECSUB_1A0504">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 5" uniqueID="UID_RECSUB_1A0505">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 6" uniqueID="UID_RECSUB_1A0506">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 7" uniqueID="UID_RECSUB_1A0507">
-              <UDINT />
-            </q1:varDeclaration>
-            <q1:varDeclaration name="Application object 8" uniqueID="UID_RECSUB_1A0508">
-              <UDINT />
-            </q1:varDeclaration>
-          </q1:struct>
         </q1:dataTypeList>
         <q1:parameterList>
           <q1:parameter uniqueID="UID_OBJ_1000">
             <description lang="en">* bit 16-31: Additional information
 * bit 0-15: Device profile number</description>
             <UDINT />
-            <q1:defaultValue value="0xFFFF0192" />
+            <q1:defaultValue value="0x0000BEEF" />
             <q1:property name="CO_countLabel" value="NMT" />
             <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
           </q1:parameter>
@@ -1317,16 +1133,7 @@
             <q1:defaultValue value="0x01" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_1400">
-            <description lang="en">* COB-ID used by RPDO:
-  * bit 31: If set, PDO does not exist / is not valid
-  * bit 11-30: set to 0
-  * bit 0-10: 11-bit CAN-ID
-* Transmission type:
-  * Value 0-240: synchronous, processed after next reception of SYNC object
-  * Value 241-253: not used
-  * Value 254: event-driven (manufacturer-specific)
-  * Value 255: event-driven (device profile and application profile specific)
-* Event timer in ms (0 = disabled) for deadline monitoring.</description>
+            <label lang="en">RPDO communication parameter</label>
             <q1:dataTypeIDRef uniqueIDRef="UID_REC_1400" />
             <q1:property name="CO_countLabel" value="RPDO" />
             <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
@@ -1352,16 +1159,7 @@
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_1401">
-            <description lang="en">* COB-ID used by RPDO:
-  * bit 31: If set, PDO does not exist / is not valid
-  * bit 11-30: set to 0
-  * bit 0-10: 11-bit CAN-ID
-* Transmission type:
-  * Value 0-240: synchronous, processed after next reception of SYNC object
-  * Value 241-253: not used
-  * Value 254: event-driven (manufacturer-specific)
-  * Value 255: event-driven (device profile and application profile specific)
-* Event timer in ms (0 = disabled) for deadline monitoring.</description>
+            <label lang="en">RPDO communication parameter</label>
             <q1:dataTypeIDRef uniqueIDRef="UID_REC_1401" />
             <q1:property name="CO_countLabel" value="RPDO" />
             <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
@@ -1387,16 +1185,7 @@
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_1402">
-            <description lang="en">* COB-ID used by RPDO:
-  * bit 31: If set, PDO does not exist / is not valid
-  * bit 11-30: set to 0
-  * bit 0-10: 11-bit CAN-ID
-* Transmission type:
-  * Value 0-240: synchronous, processed after next reception of SYNC object
-  * Value 241-253: not used
-  * Value 254: event-driven (manufacturer-specific)
-  * Value 255: event-driven (device profile and application profile specific)
-* Event timer in ms (0 = disabled) for deadline monitoring.</description>
+            <label lang="en">RPDO communication parameter</label>
             <q1:dataTypeIDRef uniqueIDRef="UID_REC_1402" />
             <q1:property name="CO_countLabel" value="RPDO" />
             <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
@@ -1422,16 +1211,7 @@
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_1403">
-            <description lang="en">* COB-ID used by RPDO:
-  * bit 31: If set, PDO does not exist / is not valid
-  * bit 11-30: set to 0
-  * bit 0-10: 11-bit CAN-ID
-* Transmission type:
-  * Value 0-240: synchronous, processed after next reception of SYNC object
-  * Value 241-253: not used
-  * Value 254: event-driven (manufacturer-specific)
-  * Value 255: event-driven (device profile and application profile specific)
-* Event timer in ms (0 = disabled) for deadline monitoring.</description>
+            <label lang="en">RPDO communication parameter</label>
             <q1:dataTypeIDRef uniqueIDRef="UID_REC_1403" />
             <q1:property name="CO_countLabel" value="RPDO" />
             <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
@@ -1444,119 +1224,42 @@
           <q1:parameter uniqueID="UID_SUB_140301" access="readWrite">
             <label lang="en">COB-ID used by RPDO</label>
             <UDINT />
-            <q1:defaultValue value="$NODEID+0x500" />
+            <q1:defaultValue value="$NODEID+0x80000500" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_140302" access="readWrite">
             <label lang="en">Transmission type</label>
             <USINT />
-            <q1:defaultValue value="255" />
+            <q1:defaultValue value="254" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_140305" access="readWrite">
             <label lang="en">Event timer</label>
             <UINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_1404">
-            <description lang="en">* COB-ID used by RPDO:
-  * bit 31: If set, PDO does not exist / is not valid
-  * bit 11-30: set to 0
-  * bit 0-10: 11-bit CAN-ID
-* Transmission type:
-  * Value 0-240: synchronous, processed after next reception of SYNC object
-  * Value 241-253: not used
-  * Value 254: event-driven (manufacturer-specific)
-  * Value 255: event-driven (device profile and application profile specific)
-* Event timer in ms (0 = disabled) for deadline monitoring.</description>
-            <q1:dataTypeIDRef uniqueIDRef="UID_REC_1404" />
-            <q1:property name="CO_countLabel" value="RPDO" />
-            <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_140400">
-            <label lang="en">Highest sub-index supported</label>
-            <USINT />
-            <q1:defaultValue value="0x05" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_140401" access="readWrite">
-            <label lang="en">COB-ID used by RPDO</label>
-            <UDINT />
-            <q1:defaultValue value="$NODEID+0x600" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_140402" access="readWrite">
-            <label lang="en">Transmission type</label>
-            <USINT />
-            <q1:defaultValue value="255" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_140405" access="readWrite">
-            <label lang="en">Event timer</label>
-            <UINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_1405">
-            <description lang="en">* COB-ID used by RPDO:
-  * bit 31: If set, PDO does not exist / is not valid
-  * bit 11-30: set to 0
-  * bit 0-10: 11-bit CAN-ID
-* Transmission type:
-  * Value 0-240: synchronous, processed after next reception of SYNC object
-  * Value 241-253: not used
-  * Value 254: event-driven (manufacturer-specific)
-  * Value 255: event-driven (device profile and application profile specific)
-* Event timer in ms (0 = disabled) for deadline monitoring.</description>
-            <q1:dataTypeIDRef uniqueIDRef="UID_REC_1405" />
-            <q1:property name="CO_countLabel" value="RPDO" />
-            <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_140500">
-            <label lang="en">Highest sub-index supported</label>
-            <USINT />
-            <q1:defaultValue value="0x05" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_140501" access="readWrite">
-            <label lang="en">COB-ID used by RPDO</label>
-            <UDINT />
-            <q1:defaultValue value="$NODEID+0x700" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_140502" access="readWrite">
-            <label lang="en">Transmission type</label>
-            <USINT />
-            <q1:defaultValue value="255" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_140505" access="readWrite">
-            <label lang="en">Event timer</label>
-            <UINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_1600">
-            <description lang="en">* Number of mapped application objects in PDO:
-  * Value 0: mapping is disabled.
-  * Value 1: sub-index 0x01 is valid.
-  * Value 2-8: sub-indexes 0x01 to (0x02 to 0x08) are valid.
-* Application object 1-8:
-  * bit 16-31: index
-  * bit 8-15: sub-index
-  * bit 0-7: data length in bits</description>
+            <label lang="en">RPDO mapping parameter</label>
             <q1:dataTypeIDRef uniqueIDRef="UID_REC_1600" />
             <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160000" access="readWrite">
             <label lang="en">Number of mapped application objects in PDO</label>
             <USINT />
-            <q1:defaultValue value="3" />
+            <q1:defaultValue value="2" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160001" access="readWrite">
             <label lang="en">Application object 1</label>
             <UDINT />
-            <q1:defaultValue value="0x60400010" />
+            <q1:defaultValue value="0x20170008" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160002" access="readWrite">
             <label lang="en">Application object 2</label>
             <UDINT />
-            <q1:defaultValue value="0x60600008" />
+            <q1:defaultValue value="0x20050020" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160003" access="readWrite">
             <label lang="en">Application object 3</label>
             <UDINT />
-            <q1:defaultValue value="0x607A0020" />
+            <q1:defaultValue value="0x00000000" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160004" access="readWrite">
             <label lang="en">Application object 4</label>
@@ -1584,36 +1287,29 @@
             <q1:defaultValue value="0x00000000" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_1601">
-            <description lang="en">* Number of mapped application objects in PDO:
-  * Value 0: mapping is disabled.
-  * Value 1: sub-index 0x01 is valid.
-  * Value 2-8: sub-indexes 0x01 to (0x02 to 0x08) are valid.
-* Application object 1-8:
-  * bit 16-31: index
-  * bit 8-15: sub-index
-  * bit 0-7: data length in bits</description>
+            <label lang="en">RPDO mapping parameter</label>
             <q1:dataTypeIDRef uniqueIDRef="UID_REC_1601" />
             <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160100" access="readWrite">
             <label lang="en">Number of mapped application objects in PDO</label>
             <USINT />
-            <q1:defaultValue value="3" />
+            <q1:defaultValue value="2" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160101" access="readWrite">
             <label lang="en">Application object 1</label>
             <UDINT />
-            <q1:defaultValue value="0x68400010" />
+            <q1:defaultValue value="0x30170008" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160102" access="readWrite">
             <label lang="en">Application object 2</label>
             <UDINT />
-            <q1:defaultValue value="0x68600008" />
+            <q1:defaultValue value="0x30050020" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160103" access="readWrite">
             <label lang="en">Application object 3</label>
             <UDINT />
-            <q1:defaultValue value="0x687A0020" />
+            <q1:defaultValue value="0x00000000" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160104" access="readWrite">
             <label lang="en">Application object 4</label>
@@ -1641,36 +1337,29 @@
             <q1:defaultValue value="0x00000000" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_1602">
-            <description lang="en">* Number of mapped application objects in PDO:
-  * Value 0: mapping is disabled.
-  * Value 1: sub-index 0x01 is valid.
-  * Value 2-8: sub-indexes 0x01 to (0x02 to 0x08) are valid.
-* Application object 1-8:
-  * bit 16-31: index
-  * bit 8-15: sub-index
-  * bit 0-7: data length in bits</description>
+            <label lang="en">RPDO mapping parameter</label>
             <q1:dataTypeIDRef uniqueIDRef="UID_REC_1602" />
             <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160200" access="readWrite">
             <label lang="en">Number of mapped application objects in PDO</label>
             <USINT />
-            <q1:defaultValue value="3" />
+            <q1:defaultValue value="2" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160201" access="readWrite">
             <label lang="en">Application object 1</label>
             <UDINT />
-            <q1:defaultValue value="0x70400010" />
+            <q1:defaultValue value="0x40170008" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160202" access="readWrite">
             <label lang="en">Application object 2</label>
             <UDINT />
-            <q1:defaultValue value="0x70600008" />
+            <q1:defaultValue value="0x40050020" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160203" access="readWrite">
             <label lang="en">Application object 3</label>
             <UDINT />
-            <q1:defaultValue value="0x707A0020" />
+            <q1:defaultValue value="0x00000000" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160204" access="readWrite">
             <label lang="en">Application object 4</label>
@@ -1698,36 +1387,29 @@
             <q1:defaultValue value="0x00000000" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_1603">
-            <description lang="en">* Number of mapped application objects in PDO:
-  * Value 0: mapping is disabled.
-  * Value 1: sub-index 0x01 is valid.
-  * Value 2-8: sub-indexes 0x01 to (0x02 to 0x08) are valid.
-* Application object 1-8:
-  * bit 16-31: index
-  * bit 8-15: sub-index
-  * bit 0-7: data length in bits</description>
+            <label lang="en">RPDO mapping parameter</label>
             <q1:dataTypeIDRef uniqueIDRef="UID_REC_1603" />
             <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160300" access="readWrite">
             <label lang="en">Number of mapped application objects in PDO</label>
             <USINT />
-            <q1:defaultValue value="3" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160301" access="readWrite">
             <label lang="en">Application object 1</label>
             <UDINT />
-            <q1:defaultValue value="0x60400010" />
+            <q1:defaultValue value="0x00000000" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160302" access="readWrite">
             <label lang="en">Application object 2</label>
             <UDINT />
-            <q1:defaultValue value="0x60600008" />
+            <q1:defaultValue value="0x00000000" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160303" access="readWrite">
             <label lang="en">Application object 3</label>
             <UDINT />
-            <q1:defaultValue value="0x60FF0020" />
+            <q1:defaultValue value="0x00000000" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160304" access="readWrite">
             <label lang="en">Application object 4</label>
@@ -1754,120 +1436,6 @@
             <UDINT />
             <q1:defaultValue value="0x00000000" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_1604">
-            <description lang="en">* Number of mapped application objects in PDO:
-  * Value 0: mapping is disabled.
-  * Value 1: sub-index 0x01 is valid.
-  * Value 2-8: sub-indexes 0x01 to (0x02 to 0x08) are valid.
-* Application object 1-8:
-  * bit 16-31: index
-  * bit 8-15: sub-index
-  * bit 0-7: data length in bits</description>
-            <q1:dataTypeIDRef uniqueIDRef="UID_REC_1604" />
-            <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160400" access="readWrite">
-            <label lang="en">Number of mapped application objects in PDO</label>
-            <USINT />
-            <q1:defaultValue value="3" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160401" access="readWrite">
-            <label lang="en">Application object 1</label>
-            <UDINT />
-            <q1:defaultValue value="0x68400010" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160402" access="readWrite">
-            <label lang="en">Application object 2</label>
-            <UDINT />
-            <q1:defaultValue value="0x68600008" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160403" access="readWrite">
-            <label lang="en">Application object 3</label>
-            <UDINT />
-            <q1:defaultValue value="0x68FF0020" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160404" access="readWrite">
-            <label lang="en">Application object 4</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160405" access="readWrite">
-            <label lang="en">Application object 5</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160406" access="readWrite">
-            <label lang="en">Application object 6</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160407" access="readWrite">
-            <label lang="en">Application object 7</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160408" access="readWrite">
-            <label lang="en">Application object 8</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_1605">
-            <description lang="en">* Number of mapped application objects in PDO:
-  * Value 0: mapping is disabled.
-  * Value 1: sub-index 0x01 is valid.
-  * Value 2-8: sub-indexes 0x01 to (0x02 to 0x08) are valid.
-* Application object 1-8:
-  * bit 16-31: index
-  * bit 8-15: sub-index
-  * bit 0-7: data length in bits</description>
-            <q1:dataTypeIDRef uniqueIDRef="UID_REC_1605" />
-            <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160500" access="readWrite">
-            <label lang="en">Number of mapped application objects in PDO</label>
-            <USINT />
-            <q1:defaultValue value="3" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160501" access="readWrite">
-            <label lang="en">Application object 1</label>
-            <UDINT />
-            <q1:defaultValue value="0x70400010" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160502" access="readWrite">
-            <label lang="en">Application object 2</label>
-            <UDINT />
-            <q1:defaultValue value="0x70600008" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160503" access="readWrite">
-            <label lang="en">Application object 3</label>
-            <UDINT />
-            <q1:defaultValue value="0x70FF0020" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160504" access="readWrite">
-            <label lang="en">Application object 4</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160505" access="readWrite">
-            <label lang="en">Application object 5</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160506" access="readWrite">
-            <label lang="en">Application object 6</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160507" access="readWrite">
-            <label lang="en">Application object 7</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_160508" access="readWrite">
-            <label lang="en">Application object 8</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_1800">
             <label lang="en">TPDO communication parameter</label>
             <q1:dataTypeIDRef uniqueIDRef="UID_REC_1800" />
@@ -1882,7 +1450,7 @@
           <q1:parameter uniqueID="UID_SUB_180001" access="readWrite">
             <label lang="en">COB-ID used by TPDO</label>
             <UDINT />
-            <q1:defaultValue value="$NODEID+0x80000180" />
+            <q1:defaultValue value="$NODEID+0x180" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_180002" access="readWrite">
             <label lang="en">Transmission type</label>
@@ -1892,7 +1460,7 @@
           <q1:parameter uniqueID="UID_SUB_180003" access="readWrite">
             <label lang="en">Inhibit time</label>
             <UINT />
-            <q1:defaultValue value="300" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_180005" access="readWrite">
             <label lang="en">Event timer</label>
@@ -1928,7 +1496,7 @@
           <q1:parameter uniqueID="UID_SUB_180103" access="readWrite">
             <label lang="en">Inhibit time</label>
             <UINT />
-            <q1:defaultValue value="300" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_180105" access="readWrite">
             <label lang="en">Event timer</label>
@@ -1964,7 +1532,7 @@
           <q1:parameter uniqueID="UID_SUB_180203" access="readWrite">
             <label lang="en">Inhibit time</label>
             <UINT />
-            <q1:defaultValue value="300" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_180205" access="readWrite">
             <label lang="en">Event timer</label>
@@ -1990,17 +1558,17 @@
           <q1:parameter uniqueID="UID_SUB_180301" access="readWrite">
             <label lang="en">COB-ID used by TPDO</label>
             <UDINT />
-            <q1:defaultValue value="$NODEID+0x480" />
+            <q1:defaultValue value="$NODEID+0xC0000480" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_180302" access="readWrite">
             <label lang="en">Transmission type</label>
             <USINT />
-            <q1:defaultValue value="255" />
+            <q1:defaultValue value="254" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_180303" access="readWrite">
             <label lang="en">Inhibit time</label>
             <UINT />
-            <q1:defaultValue value="300" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_180305" access="readWrite">
             <label lang="en">Event timer</label>
@@ -2008,78 +1576,6 @@
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_180306" access="readWrite">
-            <label lang="en">SYNC start value</label>
-            <USINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_1804">
-            <label lang="en">TPDO communication parameter</label>
-            <q1:dataTypeIDRef uniqueIDRef="UID_REC_1804" />
-            <q1:property name="CO_countLabel" value="TPDO" />
-            <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180400">
-            <label lang="en">Highest sub-index supported</label>
-            <USINT />
-            <q1:defaultValue value="0x06" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180401" access="readWrite">
-            <label lang="en">COB-ID used by TPDO</label>
-            <UDINT />
-            <q1:defaultValue value="$NODEID+0x580" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180402" access="readWrite">
-            <label lang="en">Transmission type</label>
-            <USINT />
-            <q1:defaultValue value="255" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180403" access="readWrite">
-            <label lang="en">Inhibit time</label>
-            <UINT />
-            <q1:defaultValue value="300" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180405" access="readWrite">
-            <label lang="en">Event timer</label>
-            <UINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180406" access="readWrite">
-            <label lang="en">SYNC start value</label>
-            <USINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_1805">
-            <label lang="en">TPDO communication parameter</label>
-            <q1:dataTypeIDRef uniqueIDRef="UID_REC_1805" />
-            <q1:property name="CO_countLabel" value="TPDO" />
-            <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180500">
-            <label lang="en">Highest sub-index supported</label>
-            <USINT />
-            <q1:defaultValue value="0x06" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180501" access="readWrite">
-            <label lang="en">COB-ID used by TPDO</label>
-            <UDINT />
-            <q1:defaultValue value="$NODEID+0x680" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180502" access="readWrite">
-            <label lang="en">Transmission type</label>
-            <USINT />
-            <q1:defaultValue value="255" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180503" access="readWrite">
-            <label lang="en">Inhibit time</label>
-            <UINT />
-            <q1:defaultValue value="300" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180505" access="readWrite">
-            <label lang="en">Event timer</label>
-            <UINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_180506" access="readWrite">
             <label lang="en">SYNC start value</label>
             <USINT />
             <q1:defaultValue value="0" />
@@ -2092,27 +1588,27 @@
           <q1:parameter uniqueID="UID_SUB_1A0000" access="readWrite">
             <label lang="en">Number of mapped application objects in PDO</label>
             <USINT />
-            <q1:defaultValue value="3" />
+            <q1:defaultValue value="4" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0001" access="readWrite">
             <label lang="en">Application object 1</label>
             <UDINT />
-            <q1:defaultValue value="0x60410010" />
+            <q1:defaultValue value="0x20180008" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0002" access="readWrite">
             <label lang="en">Application object 2</label>
             <UDINT />
-            <q1:defaultValue value="0x68610008" />
+            <q1:defaultValue value="0x50000108" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0003" access="readWrite">
             <label lang="en">Application object 3</label>
             <UDINT />
-            <q1:defaultValue value="0x30000110" />
+            <q1:defaultValue value="0x20160010" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0004" access="readWrite">
             <label lang="en">Application object 4</label>
             <UDINT />
-            <q1:defaultValue value="0x00000000" />
+            <q1:defaultValue value="0x20150020" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0005" access="readWrite">
             <label lang="en">Application object 5</label>
@@ -2142,27 +1638,27 @@
           <q1:parameter uniqueID="UID_SUB_1A0100" access="readWrite">
             <label lang="en">Number of mapped application objects in PDO</label>
             <USINT />
-            <q1:defaultValue value="2" />
+            <q1:defaultValue value="4" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0101" access="readWrite">
             <label lang="en">Application object 1</label>
             <UDINT />
-            <q1:defaultValue value="0x60640020" />
+            <q1:defaultValue value="0x30180008" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0102" access="readWrite">
             <label lang="en">Application object 2</label>
             <UDINT />
-            <q1:defaultValue value="0x606C0020" />
+            <q1:defaultValue value="0x50000208" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0103" access="readWrite">
             <label lang="en">Application object 3</label>
             <UDINT />
-            <q1:defaultValue value="0x00000000" />
+            <q1:defaultValue value="0x30160010" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0104" access="readWrite">
             <label lang="en">Application object 4</label>
             <UDINT />
-            <q1:defaultValue value="0x00000000" />
+            <q1:defaultValue value="0x30150020" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0105" access="readWrite">
             <label lang="en">Application object 5</label>
@@ -2192,27 +1688,27 @@
           <q1:parameter uniqueID="UID_SUB_1A0200" access="readWrite">
             <label lang="en">Number of mapped application objects in PDO</label>
             <USINT />
-            <q1:defaultValue value="3" />
+            <q1:defaultValue value="4" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0201" access="readWrite">
             <label lang="en">Application object 1</label>
             <UDINT />
-            <q1:defaultValue value="0x68410010" />
+            <q1:defaultValue value="0x40180008" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0202" access="readWrite">
             <label lang="en">Application object 2</label>
             <UDINT />
-            <q1:defaultValue value="0x68610008" />
+            <q1:defaultValue value="0x50000308" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0203" access="readWrite">
             <label lang="en">Application object 3</label>
             <UDINT />
-            <q1:defaultValue value="0x30000210" />
+            <q1:defaultValue value="0x40160010" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0204" access="readWrite">
             <label lang="en">Application object 4</label>
             <UDINT />
-            <q1:defaultValue value="0x00000000" />
+            <q1:defaultValue value="0x40150020" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0205" access="readWrite">
             <label lang="en">Application object 5</label>
@@ -2242,17 +1738,17 @@
           <q1:parameter uniqueID="UID_SUB_1A0300" access="readWrite">
             <label lang="en">Number of mapped application objects in PDO</label>
             <USINT />
-            <q1:defaultValue value="2" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0301" access="readWrite">
             <label lang="en">Application object 1</label>
             <UDINT />
-            <q1:defaultValue value="0x68640020" />
+            <q1:defaultValue value="0x00000000" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0302" access="readWrite">
             <label lang="en">Application object 2</label>
             <UDINT />
-            <q1:defaultValue value="0x686C0020" />
+            <q1:defaultValue value="0x00000000" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_1A0303" access="readWrite">
             <label lang="en">Application object 3</label>
@@ -2284,454 +1780,174 @@
             <UDINT />
             <q1:defaultValue value="0x00000000" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_1A04">
-            <label lang="en">TPDO mapping parameter</label>
-            <q1:dataTypeIDRef uniqueIDRef="UID_REC_1A04" />
-            <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
+          <q1:parameter uniqueID="UID_OBJ_2000" access="readWrite">
+            <label lang="en">basic config</label>
+            <UDINT />
+            <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0400" access="readWrite">
-            <label lang="en">Number of mapped application objects in PDO</label>
+          <q1:parameter uniqueID="UID_OBJ_2002" access="readWrite">
+            <label lang="en">homing offset</label>
+            <DINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_2003" access="readWrite">
+            <label lang="en">profile acceleration</label>
+            <UDINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_2004" access="readWrite">
+            <label lang="en">profile velocity</label>
+            <UDINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_2005" access="readWriteOutput">
+            <label lang="en">target position</label>
+            <DINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_2015">
+            <label lang="en">actual position</label>
+            <DINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_2016">
+            <label lang="en">actual speed</label>
+            <INT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_2017" access="readWriteOutput">
+            <label lang="en">control byte</label>
             <USINT />
-            <q1:defaultValue value="3" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0401" access="readWrite">
-            <label lang="en">Application object 1</label>
-            <UDINT />
-            <q1:defaultValue value="0x70410010" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0402" access="readWrite">
-            <label lang="en">Application object 2</label>
-            <UDINT />
-            <q1:defaultValue value="0x70610008" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0403" access="readWrite">
-            <label lang="en">Application object 3</label>
-            <UDINT />
-            <q1:defaultValue value="0x30000310" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0404" access="readWrite">
-            <label lang="en">Application object 4</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0405" access="readWrite">
-            <label lang="en">Application object 5</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0406" access="readWrite">
-            <label lang="en">Application object 6</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0407" access="readWrite">
-            <label lang="en">Application object 7</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0408" access="readWrite">
-            <label lang="en">Application object 8</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_1A05">
-            <label lang="en">TPDO mapping parameter</label>
-            <q1:dataTypeIDRef uniqueIDRef="UID_REC_1A05" />
-            <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0500" access="readWrite">
-            <label lang="en">Number of mapped application objects in PDO</label>
+          <q1:parameter uniqueID="UID_OBJ_2018">
+            <label lang="en">status byte</label>
             <USINT />
-            <q1:defaultValue value="2" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0501" access="readWrite">
-            <label lang="en">Application object 1</label>
+          <q1:parameter uniqueID="UID_OBJ_3000" access="readWrite">
+            <label lang="en">basic config</label>
             <UDINT />
-            <q1:defaultValue value="0x70640020" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0502" access="readWrite">
-            <label lang="en">Application object 2</label>
+          <q1:parameter uniqueID="UID_OBJ_3002" access="readWrite">
+            <label lang="en">homing offset</label>
+            <DINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_3003" access="readWrite">
+            <label lang="en">profile acceleration</label>
             <UDINT />
-            <q1:defaultValue value="0x706C0020" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0503" access="readWrite">
-            <label lang="en">Application object 3</label>
+          <q1:parameter uniqueID="UID_OBJ_3004" access="readWrite">
+            <label lang="en">profile velocity</label>
             <UDINT />
-            <q1:defaultValue value="0x00000000" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0504" access="readWrite">
-            <label lang="en">Application object 4</label>
+          <q1:parameter uniqueID="UID_OBJ_3005" access="readWriteOutput">
+            <label lang="en">target position</label>
+            <DINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_3015">
+            <label lang="en">actual position</label>
+            <DINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_3016">
+            <label lang="en">actual speed</label>
+            <INT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_3017" access="readWriteOutput">
+            <label lang="en">control byte</label>
+            <USINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_3018">
+            <label lang="en">status byte</label>
+            <USINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_4000" access="readWrite">
+            <label lang="en">basic config</label>
             <UDINT />
-            <q1:defaultValue value="0x00000000" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0505" access="readWrite">
-            <label lang="en">Application object 5</label>
+          <q1:parameter uniqueID="UID_OBJ_4002" access="readWrite">
+            <label lang="en">homing offset</label>
+            <DINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_4003" access="readWrite">
+            <label lang="en">profile acceleration</label>
             <UDINT />
-            <q1:defaultValue value="0x00000000" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0506" access="readWrite">
-            <label lang="en">Application object 6</label>
+          <q1:parameter uniqueID="UID_OBJ_4004" access="readWrite">
+            <label lang="en">profile velocity</label>
             <UDINT />
-            <q1:defaultValue value="0x00000000" />
+            <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0507" access="readWrite">
-            <label lang="en">Application object 7</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
+          <q1:parameter uniqueID="UID_OBJ_4005" access="readWriteOutput">
+            <label lang="en">target position</label>
+            <DINT />
+            <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_1A0508" access="readWrite">
-            <label lang="en">Application object 8</label>
-            <UDINT />
-            <q1:defaultValue value="0x00000000" />
+          <q1:parameter uniqueID="UID_OBJ_4015">
+            <label lang="en">actual position</label>
+            <DINT />
+            <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_3000">
+          <q1:parameter uniqueID="UID_OBJ_4016">
+            <label lang="en">actual speed</label>
+            <INT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_4017" access="readWriteOutput">
+            <label lang="en">control byte</label>
+            <USINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_4018">
+            <label lang="en">status byte</label>
+            <USINT />
+            <q1:defaultValue value="0" />
+          </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_5000">
             <label lang="en">Analog Voltages</label>
-            <q1:dataTypeIDRef uniqueIDRef="UID_ARR_3000" />
+            <q1:dataTypeIDRef uniqueIDRef="UID_ARR_5000" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_300000">
+          <q1:parameter uniqueID="UID_SUB_500000">
             <label lang="en">Highest sub-index supported</label>
             <USINT />
             <q1:defaultValue value="0x05" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_300001">
+          <q1:parameter uniqueID="UID_SUB_500001">
             <label lang="en">touch_1</label>
-            <UINT />
+            <USINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_300002">
+          <q1:parameter uniqueID="UID_SUB_500002">
             <label lang="en">touch_2</label>
-            <UINT />
+            <USINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_300003">
+          <q1:parameter uniqueID="UID_SUB_500003">
             <label lang="en">touch_3</label>
-            <UINT />
+            <USINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_300004">
+          <q1:parameter uniqueID="UID_SUB_500004">
             <label lang="en">v5v</label>
-            <UINT />
+            <USINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_SUB_300005">
+          <q1:parameter uniqueID="UID_SUB_500005">
             <label lang="en">vm</label>
-            <UINT />
+            <USINT />
             <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6040" access="readWriteOutput">
-            <label lang="en">Control word</label>
-            <UINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="0" />
-                <maxValue value="65535" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6041">
-            <label lang="en">Status word</label>
-            <UINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="0" />
-                <maxValue value="65535" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6060" access="readWriteOutput">
-            <label lang="en">Modes of Operation</label>
-            <SINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-128" />
-                <maxValue value="127" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6061">
-            <label lang="en">Modes of Operation Display</label>
-            <SINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-128" />
-                <maxValue value="127" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6064">
-            <label lang="en">Position actual value</label>
-            <DINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-2147483648" />
-                <maxValue value="2147483647" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_606C">
-            <label lang="en">Velocity actual value</label>
-            <DINT />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_607A" access="readWriteOutput">
-            <label lang="en">Target position</label>
-            <DINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-2147483648" />
-                <maxValue value="2147483647" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_607C" access="readWrite">
-            <description lang="en">absolute position set when reaching the homing point</description>
-            <DINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6081" access="readWriteOutput">
-            <label lang="en">Profile velocity</label>
-            <UDINT />
-            <q1:defaultValue value="8192" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6083" access="readWriteOutput">
-            <label lang="en">Profile acceleration</label>
-            <UDINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="0" />
-                <maxValue value="4294967295" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6098" access="readWriteOutput">
-            <label lang="en">Homing method</label>
-            <SINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_60FF" access="readWriteOutput">
-            <label lang="en">Target velocity</label>
-            <DINT />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6502">
-            <label lang="en">Supported drive modes</label>
-            <UDINT />
-            <q1:defaultValue value="0x21" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_67FF">
-            <description lang="en">* bit 16-31: Additional information
-* bit 0-15: Device profile number</description>
-            <UDINT />
-            <q1:defaultValue value="0xFFFF0192" />
-            <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6840" access="readWriteOutput">
-            <label lang="en">Control word</label>
-            <UINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="0" />
-                <maxValue value="65535" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6841">
-            <label lang="en">Status word</label>
-            <UINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="0" />
-                <maxValue value="65535" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6860" access="readWriteOutput">
-            <label lang="en">Modes of Operation</label>
-            <SINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-128" />
-                <maxValue value="127" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6861">
-            <label lang="en">Modes of Operation Display</label>
-            <SINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-128" />
-                <maxValue value="127" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6864">
-            <label lang="en">Position actual value</label>
-            <DINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-2147483648" />
-                <maxValue value="2147483647" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_686C">
-            <label lang="en">Velocity actual value</label>
-            <DINT />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_687A" access="readWriteOutput">
-            <label lang="en">Target position</label>
-            <DINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-2147483648" />
-                <maxValue value="2147483647" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_687C" access="readWrite">
-            <description lang="en">absolute position set when reaching the homing point</description>
-            <DINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6881" access="readWriteOutput">
-            <label lang="en">Profile velocity</label>
-            <UDINT />
-            <q1:defaultValue value="8192" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6883" access="readWriteOutput">
-            <label lang="en">Profile acceleration</label>
-            <UDINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="0" />
-                <maxValue value="4294967295" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6898" access="readWriteOutput">
-            <label lang="en">Homing method</label>
-            <SINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_68FF" access="readWriteOutput">
-            <label lang="en">Target velocity</label>
-            <DINT />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6D02">
-            <label lang="en">Supported drive modes</label>
-            <UDINT />
-            <q1:defaultValue value="0x21" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_6FFF">
-            <description lang="en">* bit 16-31: Additional information
-* bit 0-15: Device profile number</description>
-            <UDINT />
-            <q1:defaultValue value="0xFFFF0192" />
-            <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_7040" access="readWriteOutput">
-            <label lang="en">Control word</label>
-            <UINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="0" />
-                <maxValue value="65535" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_7041">
-            <label lang="en">Status word</label>
-            <UINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="0" />
-                <maxValue value="65535" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_7060" access="readWriteOutput">
-            <label lang="en">Modes of Operation</label>
-            <SINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-128" />
-                <maxValue value="127" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_7061">
-            <label lang="en">Modes of Operation Display</label>
-            <SINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-128" />
-                <maxValue value="127" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_7064">
-            <label lang="en">Position actual value</label>
-            <DINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-2147483648" />
-                <maxValue value="2147483647" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_706C">
-            <label lang="en">Velocity actual value</label>
-            <DINT />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_707A" access="readWriteOutput">
-            <label lang="en">Target position</label>
-            <DINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="-2147483648" />
-                <maxValue value="2147483647" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_707C" access="readWrite">
-            <description lang="en">absolute position set when reaching the homing point</description>
-            <DINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_7081" access="readWriteOutput">
-            <label lang="en">Profile velocity</label>
-            <UDINT />
-            <q1:defaultValue value="8192" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_7083" access="readWriteOutput">
-            <label lang="en">Profile acceleration</label>
-            <UDINT />
-            <q1:allowedValues>
-              <q1:range>
-                <minValue value="0" />
-                <maxValue value="4294967295" />
-              </q1:range>
-            </q1:allowedValues>
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_7098" access="readWriteOutput">
-            <label lang="en">Homing method</label>
-            <SINT />
-            <q1:defaultValue value="0" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_70FF" access="readWriteOutput">
-            <label lang="en">Target velocity</label>
-            <DINT />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_7502">
-            <label lang="en">Supported drive modes</label>
-            <UDINT />
-            <q1:defaultValue value="0x21" />
-          </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_77FF">
-            <description lang="en">* bit 16-31: Additional information
-* bit 0-15: Device profile number</description>
-            <UDINT />
-            <q1:defaultValue value="0x0192" />
-            <q1:property name="CO_storageGroup" value="PERSIST_COMM" />
           </q1:parameter>
         </q1:parameterList>
       </q1:ApplicationProcess>
@@ -2750,7 +1966,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-10-17" fileModificationTime="12:12:05.1452560+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-10-20" fileModificationTime="16:08:05.1990109+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <ApplicationLayers>
         <q2:CANopenObjectList>
           <CANopenObject index="1000" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_1000" />
@@ -2898,18 +2114,6 @@
             <CANopenSubObject subIndex="02" name="Transmission type" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_140302" />
             <CANopenSubObject subIndex="05" name="Event timer" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_140305" />
           </CANopenObject>
-          <CANopenObject index="1404" name="RPDO communication parameter" objectType="9" uniqueIDRef="UID_OBJ_1404" subNumber="4">
-            <CANopenSubObject subIndex="00" name="Highest sub-index supported" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_140400" />
-            <CANopenSubObject subIndex="01" name="COB-ID used by RPDO" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_140401" />
-            <CANopenSubObject subIndex="02" name="Transmission type" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_140402" />
-            <CANopenSubObject subIndex="05" name="Event timer" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_140405" />
-          </CANopenObject>
-          <CANopenObject index="1405" name="RPDO communication parameter" objectType="9" uniqueIDRef="UID_OBJ_1405" subNumber="4">
-            <CANopenSubObject subIndex="00" name="Highest sub-index supported" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_140500" />
-            <CANopenSubObject subIndex="01" name="COB-ID used by RPDO" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_140501" />
-            <CANopenSubObject subIndex="02" name="Transmission type" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_140502" />
-            <CANopenSubObject subIndex="05" name="Event timer" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_140505" />
-          </CANopenObject>
           <CANopenObject index="1600" name="RPDO mapping parameter" objectType="9" uniqueIDRef="UID_OBJ_1600" subNumber="9">
             <CANopenSubObject subIndex="00" name="Number of mapped application objects in PDO" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160000" />
             <CANopenSubObject subIndex="01" name="Application object 1" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160001" />
@@ -2954,28 +2158,6 @@
             <CANopenSubObject subIndex="07" name="Application object 7" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160307" />
             <CANopenSubObject subIndex="08" name="Application object 8" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160308" />
           </CANopenObject>
-          <CANopenObject index="1604" name="RPDO mapping parameter" objectType="9" uniqueIDRef="UID_OBJ_1604" subNumber="9">
-            <CANopenSubObject subIndex="00" name="Number of mapped application objects in PDO" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160400" />
-            <CANopenSubObject subIndex="01" name="Application object 1" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160401" />
-            <CANopenSubObject subIndex="02" name="Application object 2" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160402" />
-            <CANopenSubObject subIndex="03" name="Application object 3" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160403" />
-            <CANopenSubObject subIndex="04" name="Application object 4" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160404" />
-            <CANopenSubObject subIndex="05" name="Application object 5" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160405" />
-            <CANopenSubObject subIndex="06" name="Application object 6" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160406" />
-            <CANopenSubObject subIndex="07" name="Application object 7" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160407" />
-            <CANopenSubObject subIndex="08" name="Application object 8" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160408" />
-          </CANopenObject>
-          <CANopenObject index="1605" name="RPDO mapping parameter" objectType="9" uniqueIDRef="UID_OBJ_1605" subNumber="9">
-            <CANopenSubObject subIndex="00" name="Number of mapped application objects in PDO" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160500" />
-            <CANopenSubObject subIndex="01" name="Application object 1" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160501" />
-            <CANopenSubObject subIndex="02" name="Application object 2" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160502" />
-            <CANopenSubObject subIndex="03" name="Application object 3" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160503" />
-            <CANopenSubObject subIndex="04" name="Application object 4" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160504" />
-            <CANopenSubObject subIndex="05" name="Application object 5" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160505" />
-            <CANopenSubObject subIndex="06" name="Application object 6" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160506" />
-            <CANopenSubObject subIndex="07" name="Application object 7" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160507" />
-            <CANopenSubObject subIndex="08" name="Application object 8" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_160508" />
-          </CANopenObject>
           <CANopenObject index="1800" name="TPDO communication parameter" objectType="9" uniqueIDRef="UID_OBJ_1800" subNumber="6">
             <CANopenSubObject subIndex="00" name="Highest sub-index supported" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180000" />
             <CANopenSubObject subIndex="01" name="COB-ID used by TPDO" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180001" />
@@ -3007,22 +2189,6 @@
             <CANopenSubObject subIndex="03" name="Inhibit time" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180303" />
             <CANopenSubObject subIndex="05" name="Event timer" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180305" />
             <CANopenSubObject subIndex="06" name="SYNC start value" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180306" />
-          </CANopenObject>
-          <CANopenObject index="1804" name="TPDO communication parameter" objectType="9" uniqueIDRef="UID_OBJ_1804" subNumber="6">
-            <CANopenSubObject subIndex="00" name="Highest sub-index supported" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180400" />
-            <CANopenSubObject subIndex="01" name="COB-ID used by TPDO" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180401" />
-            <CANopenSubObject subIndex="02" name="Transmission type" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180402" />
-            <CANopenSubObject subIndex="03" name="Inhibit time" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180403" />
-            <CANopenSubObject subIndex="05" name="Event timer" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180405" />
-            <CANopenSubObject subIndex="06" name="SYNC start value" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180406" />
-          </CANopenObject>
-          <CANopenObject index="1805" name="TPDO communication parameter" objectType="9" uniqueIDRef="UID_OBJ_1805" subNumber="6">
-            <CANopenSubObject subIndex="00" name="Highest sub-index supported" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180500" />
-            <CANopenSubObject subIndex="01" name="COB-ID used by TPDO" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180501" />
-            <CANopenSubObject subIndex="02" name="Transmission type" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180502" />
-            <CANopenSubObject subIndex="03" name="Inhibit time" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180503" />
-            <CANopenSubObject subIndex="05" name="Event timer" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180505" />
-            <CANopenSubObject subIndex="06" name="SYNC start value" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_180506" />
           </CANopenObject>
           <CANopenObject index="1A00" name="TPDO mapping parameter" objectType="9" uniqueIDRef="UID_OBJ_1A00" subNumber="9">
             <CANopenSubObject subIndex="00" name="Number of mapped application objects in PDO" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0000" />
@@ -3068,78 +2234,41 @@
             <CANopenSubObject subIndex="07" name="Application object 7" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0307" />
             <CANopenSubObject subIndex="08" name="Application object 8" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0308" />
           </CANopenObject>
-          <CANopenObject index="1A04" name="TPDO mapping parameter" objectType="9" uniqueIDRef="UID_OBJ_1A04" subNumber="9">
-            <CANopenSubObject subIndex="00" name="Number of mapped application objects in PDO" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0400" />
-            <CANopenSubObject subIndex="01" name="Application object 1" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0401" />
-            <CANopenSubObject subIndex="02" name="Application object 2" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0402" />
-            <CANopenSubObject subIndex="03" name="Application object 3" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0403" />
-            <CANopenSubObject subIndex="04" name="Application object 4" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0404" />
-            <CANopenSubObject subIndex="05" name="Application object 5" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0405" />
-            <CANopenSubObject subIndex="06" name="Application object 6" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0406" />
-            <CANopenSubObject subIndex="07" name="Application object 7" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0407" />
-            <CANopenSubObject subIndex="08" name="Application object 8" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0408" />
+          <CANopenObject index="2000" name="basic config" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2000" />
+          <CANopenObject index="2002" name="homing offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2002" />
+          <CANopenObject index="2003" name="profile acceleration" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2003" />
+          <CANopenObject index="2004" name="profile velocity" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2004" />
+          <CANopenObject index="2005" name="target position" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_2005" />
+          <CANopenObject index="2015" name="actual position" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_2015" />
+          <CANopenObject index="2016" name="actual speed" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_2016" />
+          <CANopenObject index="2017" name="control byte" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_2017" />
+          <CANopenObject index="2018" name="status byte" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_2018" />
+          <CANopenObject index="3000" name="basic config" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3000" />
+          <CANopenObject index="3002" name="homing offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3002" />
+          <CANopenObject index="3003" name="profile acceleration" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3003" />
+          <CANopenObject index="3004" name="profile velocity" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3004" />
+          <CANopenObject index="3005" name="target position" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_3005" />
+          <CANopenObject index="3015" name="actual position" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_3015" />
+          <CANopenObject index="3016" name="actual speed" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_3016" />
+          <CANopenObject index="3017" name="control byte" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_3017" />
+          <CANopenObject index="3018" name="status byte" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_3018" />
+          <CANopenObject index="4000" name="basic config" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4000" />
+          <CANopenObject index="4002" name="homing offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4002" />
+          <CANopenObject index="4003" name="profile acceleration" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4003" />
+          <CANopenObject index="4004" name="profile velocity" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4004" />
+          <CANopenObject index="4005" name="target position" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_4005" />
+          <CANopenObject index="4015" name="actual position" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_4015" />
+          <CANopenObject index="4016" name="actual speed" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_4016" />
+          <CANopenObject index="4017" name="control byte" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_4017" />
+          <CANopenObject index="4018" name="status byte" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_4018" />
+          <CANopenObject index="5000" name="Analog Voltages" objectType="8" uniqueIDRef="UID_OBJ_5000" subNumber="6">
+            <CANopenSubObject subIndex="00" name="Highest sub-index supported" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_500000" />
+            <CANopenSubObject subIndex="01" name="touch_1" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_500001" />
+            <CANopenSubObject subIndex="02" name="touch_2" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_500002" />
+            <CANopenSubObject subIndex="03" name="touch_3" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_500003" />
+            <CANopenSubObject subIndex="04" name="v5v" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_500004" />
+            <CANopenSubObject subIndex="05" name="vm" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_500005" />
           </CANopenObject>
-          <CANopenObject index="1A05" name="TPDO mapping parameter" objectType="9" uniqueIDRef="UID_OBJ_1A05" subNumber="9">
-            <CANopenSubObject subIndex="00" name="Number of mapped application objects in PDO" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0500" />
-            <CANopenSubObject subIndex="01" name="Application object 1" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0501" />
-            <CANopenSubObject subIndex="02" name="Application object 2" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0502" />
-            <CANopenSubObject subIndex="03" name="Application object 3" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0503" />
-            <CANopenSubObject subIndex="04" name="Application object 4" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0504" />
-            <CANopenSubObject subIndex="05" name="Application object 5" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0505" />
-            <CANopenSubObject subIndex="06" name="Application object 6" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0506" />
-            <CANopenSubObject subIndex="07" name="Application object 7" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0507" />
-            <CANopenSubObject subIndex="08" name="Application object 8" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0508" />
-          </CANopenObject>
-          <CANopenObject index="3000" name="Analog Voltages" objectType="8" uniqueIDRef="UID_OBJ_3000" subNumber="6">
-            <CANopenSubObject subIndex="00" name="Highest sub-index supported" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_300000" />
-            <CANopenSubObject subIndex="01" name="touch_1" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_300001" />
-            <CANopenSubObject subIndex="02" name="touch_2" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_300002" />
-            <CANopenSubObject subIndex="03" name="touch_3" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_300003" />
-            <CANopenSubObject subIndex="04" name="v5v" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_300004" />
-            <CANopenSubObject subIndex="05" name="vm" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_300005" />
-          </CANopenObject>
-          <CANopenObject index="6040" name="Control word" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6040" />
-          <CANopenObject index="6041" name="Status word" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_6041" />
-          <CANopenObject index="6060" name="Modes of Operation" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6060" />
-          <CANopenObject index="6061" name="Modes of Operation Display" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_6061" />
-          <CANopenObject index="6064" name="Position actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_6064" />
-          <CANopenObject index="606C" name="Velocity actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_606C" />
-          <CANopenObject index="607A" name="Target position" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_607A" />
-          <CANopenObject index="607C" name="Homing Offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_607C" />
-          <CANopenObject index="6081" name="Profile velocity" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_6081" />
-          <CANopenObject index="6083" name="Profile acceleration" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6083" />
-          <CANopenObject index="6098" name="Homing method" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6098" />
-          <CANopenObject index="60FF" name="Target velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_60FF" />
-          <CANopenObject index="6502" name="Supported drive modes" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6502" />
-          <CANopenObject index="67FF" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_67FF" />
-          <CANopenObject index="6840" name="Control word" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6840" />
-          <CANopenObject index="6841" name="Status word" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_6841" />
-          <CANopenObject index="6860" name="Modes of Operation" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6860" />
-          <CANopenObject index="6861" name="Modes of Operation Display" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_6861" />
-          <CANopenObject index="6864" name="Position actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_6864" />
-          <CANopenObject index="686C" name="Velocity actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_686C" />
-          <CANopenObject index="687A" name="Target position" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_687A" />
-          <CANopenObject index="687C" name="Homing Offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_687C" />
-          <CANopenObject index="6881" name="Profile velocity" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_6881" />
-          <CANopenObject index="6883" name="Profile acceleration" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6883" />
-          <CANopenObject index="6898" name="Homing method" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6898" />
-          <CANopenObject index="68FF" name="Target velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_68FF" />
-          <CANopenObject index="6D02" name="Supported drive modes" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_6D02" />
-          <CANopenObject index="6FFF" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_6FFF" />
-          <CANopenObject index="7040" name="Control word" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_7040" />
-          <CANopenObject index="7041" name="Status word" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_7041" />
-          <CANopenObject index="7060" name="Modes of Operation" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_7060" />
-          <CANopenObject index="7061" name="Modes of Operation Display" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_7061" />
-          <CANopenObject index="7064" name="Position actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_7064" />
-          <CANopenObject index="706C" name="Velocity actual value" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_706C" />
-          <CANopenObject index="707A" name="Target position" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_707A" />
-          <CANopenObject index="707C" name="Homeing Offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_707C" />
-          <CANopenObject index="7081" name="Profile velocity" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_7081" />
-          <CANopenObject index="7083" name="Profile acceleration" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_7083" />
-          <CANopenObject index="7098" name="Homing method" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_7098" />
-          <CANopenObject index="70FF" name="Target velocity" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_70FF" />
-          <CANopenObject index="7502" name="Supported drive modes" objectType="7" PDOmapping="optional" uniqueIDRef="UID_OBJ_7502" />
-          <CANopenObject index="77FF" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_77FF" />
         </q2:CANopenObjectList>
         <dummyUsage>
           <dummy entry="Dummy0001=0" />
@@ -3159,7 +2288,7 @@
         </PhysicalLayer>
       </TransportLayers>
       <NetworkManagement>
-        <CANopenGeneralFeatures granularity="8" nrOfRxPDO="6" nrOfTxPDO="6" layerSettingServiceSlave="true" />
+        <CANopenGeneralFeatures granularity="8" nrOfRxPDO="4" nrOfTxPDO="4" layerSettingServiceSlave="true" />
         <CANopenMasterFeatures />
       </NetworkManagement>
     </ProfileBody>

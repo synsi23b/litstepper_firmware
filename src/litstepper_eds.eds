@@ -8,8 +8,8 @@ Description=
 CreationTime=7:43PM
 CreationDate=09-07-2023
 CreatedBy=
-ModificationTime=12:11PM
-ModificationDate=10-17-2023
+ModificationTime=4:07PM
+ModificationDate=10-20-2023
 ModifiedBy=
 
 [DeviceInfo]
@@ -32,8 +32,8 @@ Granularity=8
 DynamicChannelsSupported=0
 CompactPDO=0
 GroupMessaging=0
-NrOfRXPDO=6
-NrOfTXPDO=6
+NrOfRXPDO=4
+NrOfTXPDO=4
 LSS_Supported=1
 
 [DummyUsage]
@@ -60,7 +60,7 @@ ObjectType=0x7
 ;StorageLocation=PERSIST_COMM
 DataType=0x0007
 AccessType=ro
-DefaultValue=0xFFFF0192
+DefaultValue=0x0000BEEF
 PDOMapping=0
 
 [1001]
@@ -124,7 +124,7 @@ DefaultValue=0x00000000
 PDOMapping=0
 
 [OptionalObjects]
-SupportedObjects=77
+SupportedObjects=27
 1=0x1003
 2=0x1005
 3=0x1006
@@ -140,68 +140,18 @@ SupportedObjects=77
 13=0x1401
 14=0x1402
 15=0x1403
-16=0x1404
-17=0x1405
-18=0x1600
-19=0x1601
-20=0x1602
-21=0x1603
-22=0x1604
-23=0x1605
-24=0x1800
-25=0x1801
-26=0x1802
-27=0x1803
-28=0x1804
-29=0x1805
-30=0x1A00
-31=0x1A01
-32=0x1A02
-33=0x1A03
-34=0x1A04
-35=0x1A05
-36=0x6040
-37=0x6041
-38=0x6060
-39=0x6061
-40=0x6064
-41=0x606C
-42=0x607A
-43=0x607C
-44=0x6081
-45=0x6083
-46=0x6098
-47=0x60FF
-48=0x6502
-49=0x67FF
-50=0x6840
-51=0x6841
-52=0x6860
-53=0x6861
-54=0x6864
-55=0x686C
-56=0x687A
-57=0x687C
-58=0x6881
-59=0x6883
-60=0x6898
-61=0x68FF
-62=0x6D02
-63=0x6FFF
-64=0x7040
-65=0x7041
-66=0x7060
-67=0x7061
-68=0x7064
-69=0x706C
-70=0x707A
-71=0x707C
-72=0x7081
-73=0x7083
-74=0x7098
-75=0x70FF
-76=0x7502
-77=0x77FF
+16=0x1600
+17=0x1601
+18=0x1602
+19=0x1603
+20=0x1800
+21=0x1801
+22=0x1802
+23=0x1803
+24=0x1A00
+25=0x1A01
+26=0x1A02
+27=0x1A03
 
 [1003]
 ParameterName=Pre-defined error field
@@ -656,7 +606,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=$NODEID+0x500
+DefaultValue=$NODEID+0x80000500
 PDOMapping=0
 
 [1403sub2]
@@ -665,94 +615,10 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=255
+DefaultValue=254
 PDOMapping=0
 
 [1403sub5]
-ParameterName=Event timer
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=rw
-DefaultValue=0
-PDOMapping=0
-
-[1404]
-ParameterName=RPDO communication parameter
-ObjectType=0x9
-;StorageLocation=PERSIST_COMM
-SubNumber=0x4
-
-[1404sub0]
-ParameterName=Highest sub-index supported
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=ro
-DefaultValue=0x05
-PDOMapping=0
-
-[1404sub1]
-ParameterName=COB-ID used by RPDO
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=$NODEID+0x600
-PDOMapping=0
-
-[1404sub2]
-ParameterName=Transmission type
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rw
-DefaultValue=255
-PDOMapping=0
-
-[1404sub5]
-ParameterName=Event timer
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=rw
-DefaultValue=0
-PDOMapping=0
-
-[1405]
-ParameterName=RPDO communication parameter
-ObjectType=0x9
-;StorageLocation=PERSIST_COMM
-SubNumber=0x4
-
-[1405sub0]
-ParameterName=Highest sub-index supported
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=ro
-DefaultValue=0x05
-PDOMapping=0
-
-[1405sub1]
-ParameterName=COB-ID used by RPDO
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=$NODEID+0x700
-PDOMapping=0
-
-[1405sub2]
-ParameterName=Transmission type
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rw
-DefaultValue=255
-PDOMapping=0
-
-[1405sub5]
 ParameterName=Event timer
 ObjectType=0x7
 ;StorageLocation=RAM
@@ -773,7 +639,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=3
+DefaultValue=2
 PDOMapping=0
 
 [1600sub1]
@@ -782,7 +648,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x60400010
+DefaultValue=0x20170008
 PDOMapping=0
 
 [1600sub2]
@@ -791,7 +657,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x60600008
+DefaultValue=0x20050020
 PDOMapping=0
 
 [1600sub3]
@@ -800,7 +666,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x607A0020
+DefaultValue=0x00000000
 PDOMapping=0
 
 [1600sub4]
@@ -860,7 +726,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=3
+DefaultValue=2
 PDOMapping=0
 
 [1601sub1]
@@ -869,7 +735,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x68400010
+DefaultValue=0x30170008
 PDOMapping=0
 
 [1601sub2]
@@ -878,7 +744,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x68600008
+DefaultValue=0x30050020
 PDOMapping=0
 
 [1601sub3]
@@ -887,7 +753,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x687A0020
+DefaultValue=0x00000000
 PDOMapping=0
 
 [1601sub4]
@@ -947,7 +813,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=3
+DefaultValue=2
 PDOMapping=0
 
 [1602sub1]
@@ -956,7 +822,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x70400010
+DefaultValue=0x40170008
 PDOMapping=0
 
 [1602sub2]
@@ -965,7 +831,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x70600008
+DefaultValue=0x40050020
 PDOMapping=0
 
 [1602sub3]
@@ -974,7 +840,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x707A0020
+DefaultValue=0x00000000
 PDOMapping=0
 
 [1602sub4]
@@ -1034,7 +900,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=3
+DefaultValue=0
 PDOMapping=0
 
 [1603sub1]
@@ -1043,7 +909,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x60400010
+DefaultValue=0x00000000
 PDOMapping=0
 
 [1603sub2]
@@ -1052,7 +918,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x60600008
+DefaultValue=0x00000000
 PDOMapping=0
 
 [1603sub3]
@@ -1061,7 +927,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x60FF0020
+DefaultValue=0x00000000
 PDOMapping=0
 
 [1603sub4]
@@ -1109,180 +975,6 @@ AccessType=rw
 DefaultValue=0x00000000
 PDOMapping=0
 
-[1604]
-ParameterName=RPDO mapping parameter
-ObjectType=0x9
-;StorageLocation=PERSIST_COMM
-SubNumber=0x9
-
-[1604sub0]
-ParameterName=Number of mapped application objects in PDO
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rw
-DefaultValue=3
-PDOMapping=0
-
-[1604sub1]
-ParameterName=Application object 1
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x68400010
-PDOMapping=0
-
-[1604sub2]
-ParameterName=Application object 2
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x68600008
-PDOMapping=0
-
-[1604sub3]
-ParameterName=Application object 3
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x68FF0020
-PDOMapping=0
-
-[1604sub4]
-ParameterName=Application object 4
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1604sub5]
-ParameterName=Application object 5
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1604sub6]
-ParameterName=Application object 6
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1604sub7]
-ParameterName=Application object 7
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1604sub8]
-ParameterName=Application object 8
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1605]
-ParameterName=RPDO mapping parameter
-ObjectType=0x9
-;StorageLocation=PERSIST_COMM
-SubNumber=0x9
-
-[1605sub0]
-ParameterName=Number of mapped application objects in PDO
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rw
-DefaultValue=3
-PDOMapping=0
-
-[1605sub1]
-ParameterName=Application object 1
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x70400010
-PDOMapping=0
-
-[1605sub2]
-ParameterName=Application object 2
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x70600008
-PDOMapping=0
-
-[1605sub3]
-ParameterName=Application object 3
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x70FF0020
-PDOMapping=0
-
-[1605sub4]
-ParameterName=Application object 4
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1605sub5]
-ParameterName=Application object 5
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1605sub6]
-ParameterName=Application object 6
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1605sub7]
-ParameterName=Application object 7
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1605sub8]
-ParameterName=Application object 8
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
 [1800]
 ParameterName=TPDO communication parameter
 ObjectType=0x9
@@ -1304,7 +996,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=$NODEID+0x80000180
+DefaultValue=$NODEID+0x180
 PDOMapping=0
 
 [1800sub2]
@@ -1322,7 +1014,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006
 AccessType=rw
-DefaultValue=300
+DefaultValue=0
 PDOMapping=0
 
 [1800sub5]
@@ -1382,7 +1074,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006
 AccessType=rw
-DefaultValue=300
+DefaultValue=0
 PDOMapping=0
 
 [1801sub5]
@@ -1442,7 +1134,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006
 AccessType=rw
-DefaultValue=300
+DefaultValue=0
 PDOMapping=0
 
 [1802sub5]
@@ -1484,7 +1176,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=$NODEID+0x480
+DefaultValue=$NODEID+0xC0000480
 PDOMapping=0
 
 [1803sub2]
@@ -1493,7 +1185,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=255
+DefaultValue=254
 PDOMapping=0
 
 [1803sub3]
@@ -1502,7 +1194,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006
 AccessType=rw
-DefaultValue=300
+DefaultValue=0
 PDOMapping=0
 
 [1803sub5]
@@ -1523,126 +1215,6 @@ AccessType=rw
 DefaultValue=0
 PDOMapping=0
 
-[1804]
-ParameterName=TPDO communication parameter
-ObjectType=0x9
-;StorageLocation=PERSIST_COMM
-SubNumber=0x6
-
-[1804sub0]
-ParameterName=Highest sub-index supported
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=ro
-DefaultValue=0x06
-PDOMapping=0
-
-[1804sub1]
-ParameterName=COB-ID used by TPDO
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=$NODEID+0x580
-PDOMapping=0
-
-[1804sub2]
-ParameterName=Transmission type
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rw
-DefaultValue=255
-PDOMapping=0
-
-[1804sub3]
-ParameterName=Inhibit time
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=rw
-DefaultValue=300
-PDOMapping=0
-
-[1804sub5]
-ParameterName=Event timer
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=rw
-DefaultValue=0
-PDOMapping=0
-
-[1804sub6]
-ParameterName=SYNC start value
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rw
-DefaultValue=0
-PDOMapping=0
-
-[1805]
-ParameterName=TPDO communication parameter
-ObjectType=0x9
-;StorageLocation=PERSIST_COMM
-SubNumber=0x6
-
-[1805sub0]
-ParameterName=Highest sub-index supported
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=ro
-DefaultValue=0x06
-PDOMapping=0
-
-[1805sub1]
-ParameterName=COB-ID used by TPDO
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=$NODEID+0x680
-PDOMapping=0
-
-[1805sub2]
-ParameterName=Transmission type
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rw
-DefaultValue=255
-PDOMapping=0
-
-[1805sub3]
-ParameterName=Inhibit time
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=rw
-DefaultValue=300
-PDOMapping=0
-
-[1805sub5]
-ParameterName=Event timer
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=rw
-DefaultValue=0
-PDOMapping=0
-
-[1805sub6]
-ParameterName=SYNC start value
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rw
-DefaultValue=0
-PDOMapping=0
-
 [1A00]
 ParameterName=TPDO mapping parameter
 ObjectType=0x9
@@ -1655,7 +1227,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=3
+DefaultValue=4
 PDOMapping=0
 
 [1A00sub1]
@@ -1664,7 +1236,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x60410010
+DefaultValue=0x20180008
 PDOMapping=0
 
 [1A00sub2]
@@ -1673,7 +1245,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x68610008
+DefaultValue=0x50000108
 PDOMapping=0
 
 [1A00sub3]
@@ -1682,7 +1254,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x30000110
+DefaultValue=0x20160010
 PDOMapping=0
 
 [1A00sub4]
@@ -1691,7 +1263,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x20150020
 PDOMapping=0
 
 [1A00sub5]
@@ -1742,7 +1314,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=2
+DefaultValue=4
 PDOMapping=0
 
 [1A01sub1]
@@ -1751,7 +1323,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x60640020
+DefaultValue=0x30180008
 PDOMapping=0
 
 [1A01sub2]
@@ -1760,7 +1332,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x606C0020
+DefaultValue=0x50000208
 PDOMapping=0
 
 [1A01sub3]
@@ -1769,7 +1341,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x30160010
 PDOMapping=0
 
 [1A01sub4]
@@ -1778,7 +1350,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x30150020
 PDOMapping=0
 
 [1A01sub5]
@@ -1829,7 +1401,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=3
+DefaultValue=4
 PDOMapping=0
 
 [1A02sub1]
@@ -1838,7 +1410,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x68410010
+DefaultValue=0x40180008
 PDOMapping=0
 
 [1A02sub2]
@@ -1847,7 +1419,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x68610008
+DefaultValue=0x50000308
 PDOMapping=0
 
 [1A02sub3]
@@ -1856,7 +1428,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x30000210
+DefaultValue=0x40160010
 PDOMapping=0
 
 [1A02sub4]
@@ -1865,7 +1437,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x40150020
 PDOMapping=0
 
 [1A02sub5]
@@ -1916,7 +1488,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=2
+DefaultValue=0
 PDOMapping=0
 
 [1A03sub1]
@@ -1925,7 +1497,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x68640020
+DefaultValue=0x00000000
 PDOMapping=0
 
 [1A03sub2]
@@ -1934,7 +1506,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x686C0020
+DefaultValue=0x00000000
 PDOMapping=0
 
 [1A03sub3]
@@ -1991,611 +1563,287 @@ AccessType=rw
 DefaultValue=0x00000000
 PDOMapping=0
 
-[1A04]
-ParameterName=TPDO mapping parameter
-ObjectType=0x9
-;StorageLocation=PERSIST_COMM
-SubNumber=0x9
-
-[1A04sub0]
-ParameterName=Number of mapped application objects in PDO
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rw
-DefaultValue=3
-PDOMapping=0
-
-[1A04sub1]
-ParameterName=Application object 1
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x70410010
-PDOMapping=0
-
-[1A04sub2]
-ParameterName=Application object 2
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x70610008
-PDOMapping=0
-
-[1A04sub3]
-ParameterName=Application object 3
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x30000310
-PDOMapping=0
-
-[1A04sub4]
-ParameterName=Application object 4
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1A04sub5]
-ParameterName=Application object 5
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1A04sub6]
-ParameterName=Application object 6
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1A04sub7]
-ParameterName=Application object 7
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1A04sub8]
-ParameterName=Application object 8
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1A05]
-ParameterName=TPDO mapping parameter
-ObjectType=0x9
-;StorageLocation=PERSIST_COMM
-SubNumber=0x9
-
-[1A05sub0]
-ParameterName=Number of mapped application objects in PDO
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0005
-AccessType=rw
-DefaultValue=2
-PDOMapping=0
-
-[1A05sub1]
-ParameterName=Application object 1
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x70640020
-PDOMapping=0
-
-[1A05sub2]
-ParameterName=Application object 2
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x706C0020
-PDOMapping=0
-
-[1A05sub3]
-ParameterName=Application object 3
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1A05sub4]
-ParameterName=Application object 4
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1A05sub5]
-ParameterName=Application object 5
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1A05sub6]
-ParameterName=Application object 6
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1A05sub7]
-ParameterName=Application object 7
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[1A05sub8]
-ParameterName=Application object 8
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rw
-DefaultValue=0x00000000
-PDOMapping=0
-
-[6040]
-ParameterName=Control word
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=rww
-HighLimit=65535
-LowLimit=0
-DefaultValue=
-PDOMapping=1
-
-[6041]
-ParameterName=Status word
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=ro
-HighLimit=65535
-LowLimit=0
-DefaultValue=
-PDOMapping=1
-
-[6060]
-ParameterName=Modes of Operation
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=rww
-HighLimit=127
-LowLimit=-128
-DefaultValue=
-PDOMapping=1
-
-[6061]
-ParameterName=Modes of Operation Display
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=ro
-HighLimit=127
-LowLimit=-128
-DefaultValue=
-PDOMapping=1
-
-[6064]
-ParameterName=Position actual value
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=ro
-HighLimit=2147483647
-LowLimit=-2147483648
-DefaultValue=
-PDOMapping=1
-
-[606C]
-ParameterName=Velocity actual value
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=ro
-DefaultValue=
-PDOMapping=1
-
-[607A]
-ParameterName=Target position
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=rww
-HighLimit=2147483647
-LowLimit=-2147483648
-DefaultValue=
-PDOMapping=1
-
-[607C]
-ParameterName=Homing Offset
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=rw
-DefaultValue=0
-PDOMapping=0
-
-[6081]
-ParameterName=Profile velocity
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rww
-DefaultValue=8192
-PDOMapping=1
-
-[6083]
-ParameterName=Profile acceleration
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rww
-HighLimit=4294967295
-LowLimit=0
-DefaultValue=
-PDOMapping=1
-
-[6098]
-ParameterName=Homing method
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=rww
-DefaultValue=0
-PDOMapping=1
-
-[60FF]
-ParameterName=Target velocity
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=rww
-DefaultValue=
-PDOMapping=1
-
-[6502]
-ParameterName=Supported drive modes
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=ro
-DefaultValue=0x21
-PDOMapping=1
-
-[67FF]
-ParameterName=Device type
-ObjectType=0x7
-;StorageLocation=PERSIST_COMM
-DataType=0x0007
-AccessType=ro
-DefaultValue=0xFFFF0192
-PDOMapping=0
-
-[6840]
-ParameterName=Control word
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=rww
-HighLimit=65535
-LowLimit=0
-DefaultValue=
-PDOMapping=1
-
-[6841]
-ParameterName=Status word
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=ro
-HighLimit=65535
-LowLimit=0
-DefaultValue=
-PDOMapping=1
-
-[6860]
-ParameterName=Modes of Operation
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=rww
-HighLimit=127
-LowLimit=-128
-DefaultValue=
-PDOMapping=1
-
-[6861]
-ParameterName=Modes of Operation Display
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=ro
-HighLimit=127
-LowLimit=-128
-DefaultValue=
-PDOMapping=1
-
-[6864]
-ParameterName=Position actual value
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=ro
-HighLimit=2147483647
-LowLimit=-2147483648
-DefaultValue=
-PDOMapping=1
-
-[686C]
-ParameterName=Velocity actual value
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=ro
-DefaultValue=
-PDOMapping=1
-
-[687A]
-ParameterName=Target position
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=rww
-HighLimit=2147483647
-LowLimit=-2147483648
-DefaultValue=
-PDOMapping=1
-
-[687C]
-ParameterName=Homing Offset
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=rw
-DefaultValue=0
-PDOMapping=0
-
-[6881]
-ParameterName=Profile velocity
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rww
-DefaultValue=8192
-PDOMapping=1
-
-[6883]
-ParameterName=Profile acceleration
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rww
-HighLimit=4294967295
-LowLimit=0
-DefaultValue=
-PDOMapping=1
-
-[6898]
-ParameterName=Homing method
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=rww
-DefaultValue=0
-PDOMapping=1
-
-[68FF]
-ParameterName=Target velocity
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=rww
-DefaultValue=
-PDOMapping=1
-
-[6D02]
-ParameterName=Supported drive modes
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=ro
-DefaultValue=0x21
-PDOMapping=1
-
-[6FFF]
-ParameterName=Device type
-ObjectType=0x7
-;StorageLocation=PERSIST_COMM
-DataType=0x0007
-AccessType=ro
-DefaultValue=0xFFFF0192
-PDOMapping=0
-
-[7040]
-ParameterName=Control word
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=rww
-HighLimit=65535
-LowLimit=0
-DefaultValue=
-PDOMapping=1
-
-[7041]
-ParameterName=Status word
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0006
-AccessType=ro
-HighLimit=65535
-LowLimit=0
-DefaultValue=
-PDOMapping=1
-
-[7060]
-ParameterName=Modes of Operation
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=rww
-HighLimit=127
-LowLimit=-128
-DefaultValue=
-PDOMapping=1
-
-[7061]
-ParameterName=Modes of Operation Display
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=ro
-HighLimit=127
-LowLimit=-128
-DefaultValue=
-PDOMapping=1
-
-[7064]
-ParameterName=Position actual value
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=ro
-HighLimit=2147483647
-LowLimit=-2147483648
-DefaultValue=
-PDOMapping=1
-
-[706C]
-ParameterName=Velocity actual value
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=ro
-DefaultValue=
-PDOMapping=1
-
-[707A]
-ParameterName=Target position
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=rww
-HighLimit=2147483647
-LowLimit=-2147483648
-DefaultValue=
-PDOMapping=1
-
-[707C]
-ParameterName=Homeing Offset
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=rw
-DefaultValue=0
-PDOMapping=0
-
-[7081]
-ParameterName=Profile velocity
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rww
-DefaultValue=8192
-PDOMapping=1
-
-[7083]
-ParameterName=Profile acceleration
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=rww
-HighLimit=4294967295
-LowLimit=0
-DefaultValue=
-PDOMapping=1
-
-[7098]
-ParameterName=Homing method
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0002
-AccessType=rww
-DefaultValue=0
-PDOMapping=1
-
-[70FF]
-ParameterName=Target velocity
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=rww
-DefaultValue=
-PDOMapping=1
-
-[7502]
-ParameterName=Supported drive modes
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0007
-AccessType=ro
-DefaultValue=0x21
-PDOMapping=1
-
-[77FF]
-ParameterName=Device type
-ObjectType=0x7
-;StorageLocation=PERSIST_COMM
-DataType=0x0007
-AccessType=ro
-DefaultValue=0x0192
-PDOMapping=0
-
 [ManufacturerObjects]
-SupportedObjects=1
-1=0x3000
+SupportedObjects=28
+1=0x2000
+2=0x2002
+3=0x2003
+4=0x2004
+5=0x2005
+6=0x2015
+7=0x2016
+8=0x2017
+9=0x2018
+10=0x3000
+11=0x3002
+12=0x3003
+13=0x3004
+14=0x3005
+15=0x3015
+16=0x3016
+17=0x3017
+18=0x3018
+19=0x4000
+20=0x4002
+21=0x4003
+22=0x4004
+23=0x4005
+24=0x4015
+25=0x4016
+26=0x4017
+27=0x4018
+28=0x5000
+
+[2000]
+ParameterName=basic config
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[2002]
+ParameterName=homing offset
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[2003]
+ParameterName=profile acceleration
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[2004]
+ParameterName=profile velocity
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[2005]
+ParameterName=target position
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=rww
+DefaultValue=0
+PDOMapping=1
+
+[2015]
+ParameterName=actual position
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2016]
+ParameterName=actual speed
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0003
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2017]
+ParameterName=control byte
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0005
+AccessType=rww
+DefaultValue=0
+PDOMapping=1
+
+[2018]
+ParameterName=status byte
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0005
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
 
 [3000]
+ParameterName=basic config
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[3002]
+ParameterName=homing offset
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[3003]
+ParameterName=profile acceleration
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[3004]
+ParameterName=profile velocity
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[3005]
+ParameterName=target position
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=rww
+DefaultValue=0
+PDOMapping=1
+
+[3015]
+ParameterName=actual position
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[3016]
+ParameterName=actual speed
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0003
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[3017]
+ParameterName=control byte
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0005
+AccessType=rww
+DefaultValue=0
+PDOMapping=1
+
+[3018]
+ParameterName=status byte
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0005
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[4000]
+ParameterName=basic config
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[4002]
+ParameterName=homing offset
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[4003]
+ParameterName=profile acceleration
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[4004]
+ParameterName=profile velocity
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[4005]
+ParameterName=target position
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=rww
+DefaultValue=0
+PDOMapping=1
+
+[4015]
+ParameterName=actual position
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[4016]
+ParameterName=actual speed
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0003
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[4017]
+ParameterName=control byte
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0005
+AccessType=rww
+DefaultValue=0
+PDOMapping=1
+
+[4018]
+ParameterName=status byte
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0005
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[5000]
 ParameterName=Analog Voltages
 ObjectType=0x8
 ;StorageLocation=RAM
 SubNumber=0x6
 
-[3000sub0]
+[5000sub0]
 ParameterName=Highest sub-index supported
 ObjectType=0x7
 ;StorageLocation=RAM
@@ -2604,47 +1852,47 @@ AccessType=ro
 DefaultValue=0x05
 PDOMapping=0
 
-[3000sub1]
+[5000sub1]
 ParameterName=touch_1
 ObjectType=0x7
 ;StorageLocation=RAM
-DataType=0x0006
+DataType=0x0005
 AccessType=ro
 DefaultValue=0
 PDOMapping=1
 
-[3000sub2]
+[5000sub2]
 ParameterName=touch_2
 ObjectType=0x7
 ;StorageLocation=RAM
-DataType=0x0006
+DataType=0x0005
 AccessType=ro
 DefaultValue=0
 PDOMapping=1
 
-[3000sub3]
+[5000sub3]
 ParameterName=touch_3
 ObjectType=0x7
 ;StorageLocation=RAM
-DataType=0x0006
+DataType=0x0005
 AccessType=ro
 DefaultValue=0
 PDOMapping=1
 
-[3000sub4]
+[5000sub4]
 ParameterName=v5v
 ObjectType=0x7
 ;StorageLocation=RAM
-DataType=0x0006
+DataType=0x0005
 AccessType=ro
 DefaultValue=0
 PDOMapping=1
 
-[3000sub5]
+[5000sub5]
 ParameterName=vm
 ObjectType=0x7
 ;StorageLocation=RAM
-DataType=0x0006
+DataType=0x0005
 AccessType=ro
 DefaultValue=0
 PDOMapping=1
