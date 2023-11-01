@@ -61,13 +61,13 @@ public:
          motors[1].is_ok() &&
          motors[2].is_ok())
       {
-        //syn::CANopenNode::set_errorbit_manufacturer(false);
-        led_app.set(); // maybe dont need LED, state is shown through canopen stack leds
+        syn::CANopenNode::set_errorbit_manufacturer(false);
+        //led_app.set(); // maybe dont need LED, state is shown through canopen stack leds
       }
       else
       {
-        //syn::CANopenNode::set_errorbit_manufacturer(true);
-        led_app.clear();
+        syn::CANopenNode::set_errorbit_manufacturer(true);
+        //led_app.clear();
       }
 
       rate.sleep();

@@ -60,32 +60,46 @@ public:
   enum Control {
     disabled = 0x0,
     disabled_homing = 0x2,
-    disabled_control = 0x4,
+    disabled_position = 0x4,
+    disabled_velocity = 0x8,
     enabled = 0x1,
     homing = 0x3,
     position_control = 0x5,
+    velocity_control = 0x9,
   };
   enum State {
     motor_enabled = 0x01,
-    target_reached = 0x02
+    motor_homing = 0x02,
+    motor_position_ctrl = 0x04,
+    motor_velocity_ctrl = 0x06,
+    target_reached = 0x10,
+  };
+  enum Mode {
+    mode_homing = 0x02,
+    mode_position = 0x04,
+    mode_velocity = 0x06
   };
   enum Error {
-    i2c_com = 0x10,
-    tmc_drv = 0x20
+    i2c_com = 0x20,
+    tmc_drv = 0x40
   };
   enum Config {
-    motor_dir = 0x01,
-    sensor_dir = 0x02,
+    motor_slot_enabled = 0x01,
+    motor_dir = 0x02,
+    sensor_dir = 0x04,
     homing_cw = 0x10,
     homing_ccw = 0x20
   };
 
   Control get_control() { return static_cast<Control>(pctrl->controlByte); }
   bool is_control_bit(Control c) { return get_control() & static_cast<uint8_t>(c); }
-  bool is_enabled() { return pctrl->controlByte & 0x01; }
+  bool is_enabled() { return pctrl->controlByte & State::motor_enabled; }
 
-  uint8_t get_state() { return pctrl->statusByte & 0x0F; }
-  uint8_t get_error() { return pctrl->statusByte & 0xF0; }
+  uint8_t get_state() { return pctrl->statusByte & 0x1F; }
+  uint8_t get_error() { return pctrl->statusByte & 0xE0; }
+  Mode get_mode() { return static_cast<Mode>(pctrl->statusByte & 0x0E); }
+  Mode get_mode_ctrl() { return static_cast<Mode>(pctrl->controlByte & 0x0E); }
+  void set_mode_display(Mode m) { pctrl->statusByte = pctrl->statusByte & 0xF1 | uint8_t(m); }
   void set_status_bit(State s) { pctrl->statusByte |= static_cast<uint8_t>(s); }
   void clr_status_bit(State s) { pctrl->statusByte &= ~static_cast<uint8_t>(s); }
   void set_error_bit(Error e) { pctrl->statusByte |= static_cast<uint8_t>(e); }
@@ -180,6 +194,9 @@ public:
 
   void update()
   {
+    if(!is_config_set(motor_slot_enabled))
+      return;
+
     check_control();
 
     // try to update the angle sensor and its internal values
@@ -201,7 +218,8 @@ public:
       // finally, run the motor according to the newest sensor values and mode
       if(!is_enabled())
         return;
-      if(is_control_bit(Control::position_control))
+      Mode m = get_mode();
+      if(m == Mode::mode_position)
       {
         bool target_reached = pctrl->targetPosition == last_target_pos;
         prof_position_mode(target_reached);
@@ -211,7 +229,7 @@ public:
         else
           clr_status_bit(State::target_reached);
       }
-      else if(is_control_bit(Control::homing))
+      else if(m == Mode::mode_homing)
       {
         if(homing_started == 0)
         {
@@ -222,7 +240,7 @@ public:
         }
         else
         {
-          if(homing_complete())
+          if(homing_complete() && homing_started == 1)
           {
             motor.set_speed(0);
             set_status_bit(State::target_reached);
@@ -264,6 +282,7 @@ public:
         motor.enable(true);
         set_status_bit(State::motor_enabled);
       }
+      set_mode_display(get_mode_ctrl());
       previous_control = get_control();
     }
   }
@@ -333,7 +352,9 @@ public:
 
   bool is_ok()
   {
-    return get_error() == 0;
+    if(is_config_set(motor_slot_enabled))
+      return get_error() == 0;
+    return true;
   }
 };
 
