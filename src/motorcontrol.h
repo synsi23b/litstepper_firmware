@@ -99,7 +99,7 @@ public:
   uint8_t get_error() { return pctrl->statusByte & 0xE0; }
   Mode get_mode() { return static_cast<Mode>(pctrl->statusByte & 0x0E); }
   Mode get_mode_ctrl() { return static_cast<Mode>(pctrl->controlByte & 0x0E); }
-  void set_mode_display(Mode m) { pctrl->statusByte = pctrl->statusByte & 0xF1 | uint8_t(m); }
+  void set_mode_display(Mode m) { pctrl->statusByte = (pctrl->statusByte & 0xF1) | uint8_t(m); }
   void set_status_bit(State s) { pctrl->statusByte |= static_cast<uint8_t>(s); }
   void clr_status_bit(State s) { pctrl->statusByte &= ~static_cast<uint8_t>(s); }
   void set_error_bit(Error e) { pctrl->statusByte |= static_cast<uint8_t>(e); }

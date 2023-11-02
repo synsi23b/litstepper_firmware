@@ -9,8 +9,6 @@
 
 MotorControl motors[3];
 
-syn::Gpio led_app;
-
 void setup_adc()
 {
   syn::Adc::init_auto_dma_8bit(OD_RAM.x5000_analogVoltages, OD_CNT_ARR_5000);
@@ -22,6 +20,9 @@ void setup_adc()
   syn::Adc::start();
 }
 
+#define BITS_VMS_5V5 SYN_MILLIVOLT_TO_BITS_8_DIVIDER(5500, 18.0, 2.2)
+#define COND_VMS_UNDER_5V5 OD_RAM.x5000_analogVoltages[4] < BITS_VMS_5V5
+
 class ServoLoop : public syn::Thread
 {
 public:
@@ -31,13 +32,17 @@ public:
 
   void run()
   {
-    led_app.init('c', 15);
-    led_app.mode(syn::Gpio::out_push_pull);
-    led_app.set();
-
     sleep(200); // initialize other tasks first
 
     setup_adc();
+
+    
+    sleep(10);
+    while(COND_VMS_UNDER_5V5)
+    {
+      printf("Motor voltage below 5V5\n");
+      sleep(1000);
+    }
 
     // init motors
     motors[0].init(0);
@@ -46,11 +51,6 @@ public:
     
     syn::Rate<250> rate;
     rate.init();
-    int count = 250;
-    // TODO enable motor according to state402, not just like that
-    //motors[0].motor.enable();
-    //motors[1].motor.enable();
-    //motors[2].motor.enable();
     while (1)
     {
       motors[0].update();
@@ -59,15 +59,14 @@ public:
 
       if(motors[0].is_ok() &&
          motors[1].is_ok() &&
-         motors[2].is_ok())
+         motors[2].is_ok() &&
+         (!(COND_VMS_UNDER_5V5)))
       {
         syn::CANopenNode::set_errorbit_manufacturer(false);
-        //led_app.set(); // maybe dont need LED, state is shown through canopen stack leds
       }
       else
       {
         syn::CANopenNode::set_errorbit_manufacturer(true);
-        //led_app.clear();
       }
 
       rate.sleep();
@@ -92,32 +91,34 @@ public:
 
   void run()
   {
-    led_gr.init('c', 14);
-    led_gr.mode(syn::Gpio::out_push_pull);
     led_rd.init('c', 13);
     led_rd.mode(syn::Gpio::out_push_pull);
+    led_gr.init('c', 14);
+    led_gr.mode(syn::Gpio::out_push_pull);
+    led_app.init('c', 15);
+    led_app.mode(syn::Gpio::out_push_pull);
 
-    syn::CANopenNode::init(23, 500);
+    syn::CANopenNode::init(24, 500);
 
-    //OD_write_1017(100);
+    // set heartbeat timer to 100ms using CANopen node OD interface
     //OD_set_u16(OD_find(OD, 0x1017), 0, 100, false);
 
-    //motors[0].motor_state.init(&OD_RAM.x6041_statusWord, &OD_RAM.x6061_modesOfOperationDisplay);
-    //motors[1].motor_state.init(&OD_RAM.x6841_statusWord, &OD_RAM.x6861_modesOfOperationDisplay);
-    //motors[2].motor_state.init(&OD_RAM.x7041_statusWord, &OD_RAM.x7061_modesOfOperationDisplay);
-
+    uint16_t counter = 0;
     while (1)
     {
       syn::CANopenNode::process(led_gr, led_rd);
-      //motors[0].motor_state.update(OD_RAM.x6040_controlWord, OD_RAM.x6060_modesOfOperation);
-      //motors[1].motor_state.update(OD_RAM.x6840_controlWord, OD_RAM.x6860_modesOfOperation);
-      //motors[2].motor_state.update(OD_RAM.x7040_controlWord, OD_RAM.x7060_modesOfOperation);
+      if(++counter == 500)
+      {
+        counter = 0;
+        led_app.toggle();
+      }
       syn::Thread::sleep(1);
     }
   }
 private:
   syn::Gpio led_gr;
   syn::Gpio led_rd;
+  syn::Gpio led_app;
 
   uint32_t _stack[200];
 };
