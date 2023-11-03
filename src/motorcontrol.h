@@ -5,7 +5,7 @@
 //#include "CO_402.h"
 
 #include <cmath>
-#include <stdio.h>"
+#include <stdio.h>
 
 
 #define MOTORS_USART_NUM 2
