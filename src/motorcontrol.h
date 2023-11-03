@@ -5,6 +5,7 @@
 //#include "CO_402.h"
 
 #include <cmath>
+#include <stdio.h>"
 
 
 #define MOTORS_USART_NUM 2
@@ -84,11 +85,11 @@ public:
     tmc_drv = 0x40
   };
   enum Config {
-    motor_slot_enabled = 0x01,
-    motor_dir = 0x02,
-    sensor_dir = 0x04,
-    homing_cw = 0x10,
-    homing_ccw = 0x20
+    motor_slot_enabled = 0x01, // required to enable the update of the motor at all, or skip it in the loop
+    motor_dir = 0x02,          // reverse the motor direction
+    sensor_dir = 0x04,         // reverse the sensor direction
+    homing_cw = 0x10,          // home the motor in clockwise direction
+    homing_ccw = 0x20          // home the motor in counter-clockwise direction
   };
 
   Control get_control() { return static_cast<Control>(pctrl->controlByte); }
@@ -135,11 +136,14 @@ public:
       syn::Gpio enn(MOT_1_ENN_PORT, MOT_1_ENN_PIN);
       syn::Gpio dir(MOT_1_DIR_PORT, MOT_1_DIR_PIN);
 
-      motor.init(enn, dir, 
+      if(!motor.init(enn, dir, 
                 MOT_1_TIMER_NUM, MOT_1_TIMER_CHN, 
                 MOT_1_STP_PORT, MOT_1_STP_PIN, 
                 MOTORS_USART_NUM, MOT_1_USART_ADDR,
-                false);
+                false))
+      {
+        printf("Error init Mot 1\n");
+      }
       // setup OD in / out data pointers
       pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x2000_basicConfig);
     }
@@ -153,11 +157,14 @@ public:
       syn::Gpio enn(MOT_2_ENN_PORT, MOT_2_ENN_PIN);
       syn::Gpio dir(MOT_2_DIR_PORT, MOT_2_DIR_PIN);
 
-      motor.init(enn, dir, 
+      if(!motor.init(enn, dir, 
                 MOT_2_TIMER_NUM, MOT_2_TIMER_CHN, 
                 MOT_2_STP_PORT, MOT_2_STP_PIN, 
                 MOTORS_USART_NUM, MOT_2_USART_ADDR,
-                false);
+                false))
+      {
+        printf("Error init Mot 2\n");
+      }
       // setup OD in / out data pointers
       pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x3000_basicConfig);
     }
@@ -171,12 +178,14 @@ public:
       syn::Gpio enn(MOT_3_ENN_PORT, MOT_3_ENN_PIN);
       syn::Gpio dir(MOT_3_DIR_PORT, MOT_3_DIR_PIN);
 
-      motor.init(enn, dir, 
+      if(!motor.init(enn, dir, 
                 MOT_3_TIMER_NUM, MOT_3_TIMER_CHN, 
                 MOT_3_STP_PORT, MOT_3_STP_PIN, 
                 MOTORS_USART_NUM, MOT_3_USART_ADDR,
-                false);
-
+                false))
+      {
+        printf("Error init Mot 3\n");
+      }
       // setup OD in / out data pointers
       pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x4000_basicConfig);
     }
@@ -278,6 +287,7 @@ public:
         if((previous_control & Control::enabled) == 0)
         {
           motor.set_motor_reverse(is_config_set(Config::motor_dir));
+          pos_sens.set_reverse(is_config_set(Config::sensor_dir));
         }
         motor.enable(true);
         set_status_bit(State::motor_enabled);
