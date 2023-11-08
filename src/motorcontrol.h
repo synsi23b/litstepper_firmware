@@ -39,6 +39,10 @@
 #define MOT_3_TIMER_CHN 1
 #define MOT_3_USART_ADDR 2
 
+#define CO_EM_MANUFACTURER_VOLTAGE    0x40
+#define CO_EM_MANUFACTURER_MOTOR      0x41
+#define CO_EM_MANUFACTURER_SENSOR     0x42
+
 // copied OD struct structure / alignment from OD.h
 // this needs to be fixed if the order of these values change (i.e. new ones added in between)
 typedef struct OD_Motor_Control_Values_t
@@ -47,7 +51,7 @@ typedef struct OD_Motor_Control_Values_t
   int32_t homingOffset;
   uint32_t profileAcceleration;
   uint32_t profileVelocity;
-  int32_t targetPosition;
+  int32_t target;
   int32_t actualPosition;
   int16_t actualSpeed;
   uint8_t controlByte;
@@ -76,6 +80,7 @@ public:
     target_reached = 0x10,
   };
   enum Mode {
+    mode_none = 0x00,
     mode_homing = 0x02,
     mode_position = 0x04,
     mode_velocity = 0x06
@@ -100,7 +105,6 @@ public:
   uint8_t get_error() { return pctrl->statusByte & 0xE0; }
   Mode get_mode() { return static_cast<Mode>(pctrl->statusByte & 0x0E); }
   Mode get_mode_ctrl() { return static_cast<Mode>(pctrl->controlByte & 0x0E); }
-  void set_mode_display(Mode m) { pctrl->statusByte = (pctrl->statusByte & 0xF1) | uint8_t(m); }
   void set_status_bit(State s) { pctrl->statusByte |= static_cast<uint8_t>(s); }
   void clr_status_bit(State s) { pctrl->statusByte &= ~static_cast<uint8_t>(s); }
   void set_error_bit(Error e) { pctrl->statusByte |= static_cast<uint8_t>(e); }
@@ -118,16 +122,20 @@ public:
   AS5600Multiturn pos_sens;
   // pointers to OD values
   OD_Motor_Control_Values_t* pctrl;
-  // helper to remember the last pos executed
-  int32_t last_target_pos;
+  // helper to remember the last target
+  int32_t last_target;
+  // helper to remember timestamp of sensor in homing mode
+  uint32_t last_pos_timestamp;
   // the actual stepper executing the move
   Tmc22xx motor;
   uint8_t sensor_error_counter;
-  uint8_t homing_started;
+  uint8_t homing_step;
   uint8_t previous_control;
+  uint8_t mot_idx;
 
   void init(uint16_t idx)
   {
+    mot_idx = idx + 1;
     if(idx == 0)
     {
       // i2c 1, remapped = true, read status every 30 updates
@@ -194,9 +202,9 @@ public:
       while(true)
         ;
     }
-    last_target_pos = 0;
+    last_target = 0;
     sensor_error_counter = 0;
-    homing_started = 0;
+    homing_step = 0;
     previous_control = 0;
   }
 
@@ -216,11 +224,6 @@ public:
       int32_t pos = pos_sens.position();
       pctrl->actualPosition = pos;
       pctrl->actualSpeed = pos_sens.speed();
-      if(pctrl->targetPosition == pos)
-      {
-        // reached current target, reset last_target to it.
-        last_target_pos = pos;
-      }
       // reset sensor reading error counter and error status
       sensor_error_counter = 0;
       clr_error_bit(Error::i2c_com);
@@ -230,33 +233,15 @@ public:
       Mode m = get_mode();
       if(m == Mode::mode_position)
       {
-        bool target_reached = pctrl->targetPosition == last_target_pos;
-        prof_position_mode(target_reached);
-        // reflect the reached_target state in the OD status word sent to the master
-        if(target_reached)
-          set_status_bit(State::target_reached);
-        else
-          clr_status_bit(State::target_reached);
+        prof_position_mode();
+      }
+      else if(m == Mode::mode_velocity)
+      {
+        prof_velocity_mode();
       }
       else if(m == Mode::mode_homing)
       {
-        if(homing_started == 0)
-        {
-          homing_started = 1;
-          clr_status_bit(State::target_reached);
-          last_target_pos = pos;
-          motor.set_speed(calc_homing_speed());
-        }
-        else
-        {
-          if(homing_complete() && homing_started == 1)
-          {
-            motor.set_speed(0);
-            set_status_bit(State::target_reached);
-            pos_sens.reset_position(pctrl->homingOffset);
-            homing_started = 0;
-          }
-        }
+        homing_mode();
       }
     }
     else if(sensor_error_counter < 100)
@@ -270,9 +255,27 @@ public:
     }
   }
 
+  void set_mode(Mode m)
+  {
+    if(m != get_mode())
+    {
+      printf("Motor %d enter Mode: %d\n", mot_idx, uint8_t(m));
+      // new mode -> clear target reached
+      clr_status_bit(State::target_reached);
+      // reset some vars
+      last_target = 0;
+      homing_step = 0;
+      // set new mode
+      pctrl->statusByte = (pctrl->statusByte & 0xF1) | uint8_t(m);
+      // stop motor
+      motor.set_speed(0);
+    }
+  }
+
   void check_control()
   {
-    if(get_control() != previous_control)
+    Control control = get_control();
+    if(control != previous_control)
     {
       // enable / disable motor by state
       // maybe should check for quickstop and so on to actually break or hold position etc.
@@ -292,24 +295,112 @@ public:
         motor.enable(true);
         set_status_bit(State::motor_enabled);
       }
-      set_mode_display(get_mode_ctrl());
-      previous_control = get_control();
+      set_mode(get_mode_ctrl());
+      previous_control = control;
     }
   }
 
-  void prof_position_mode(bool target_reached)
+  void prof_position_mode()
   {
-    int32_t speed = calc_new_speed(target_reached);
+    if(pctrl->target == pctrl->actualPosition)
+    {
+      // reached current target, reset last_target to it.
+      last_target = pctrl->actualPosition;
+    }
+    bool target_reached = pctrl->target == last_target;
+    // reflect the reached_target state in the OD status word sent to the master
+    if(target_reached)
+      set_status_bit(State::target_reached);
+    else
+      clr_status_bit(State::target_reached);
+    // control motor according to target
+    int32_t speed = calc_speed_prof_pos(target_reached);
     // speed is in position clicks, convert to motor-hz
     // take into account that the multiplicator is 128 higher than it should to avoid rounding problems
     speed = (speed * speed_multi_128) / 128;
     motor.set_speed(speed);
   }
 
-  int32_t calc_new_speed(bool target_reached)
+  void prof_velocity_mode()
+  {
+    if(pctrl->target == last_target)
+    {
+      if(motor.target_reached())
+        set_status_bit(State::target_reached);
+      else
+        clr_status_bit(State::target_reached);
+    }
+    else
+    {
+      last_target = pctrl->target;
+      clr_status_bit(State::target_reached);
+      int32_t speed = calc_speed_prof_vel(false);
+      // speed is in position clicks, convert to motor-hz
+      // take into account that the multiplicator is 128 higher than it should to avoid rounding problems
+      speed = (speed * speed_multi_128) / 128;
+      motor.set_speed(speed);
+    }
+  }
+
+  void homing_mode()
+  {
+    if(homing_step == 0)
+    {
+      homing_step = 1;
+      clr_status_bit(State::target_reached);
+      motor.set_speed((calc_speed_homing() * speed_multi_128) / 128);
+      last_pos_timestamp = pos_sens.timestamp();
+    }
+    else if(homing_step == 1)
+    {
+      // check if last timestamp (in micro seconds) is greater than 150 milliseconds
+      // this is done to give the motor at least 150 + 50 miliseconds time to speed up before
+      // testing if the speed is to low 
+      uint32_t ts = pos_sens.timestamp();
+      uint32_t diff = ts - last_pos_timestamp;
+      if(diff > 150000)
+      {
+        last_pos_timestamp = ts;
+        homing_step = 2;
+      }
+    }
+    else if(homing_step == 2)
+    {
+      // check if last timestamp (in micro seconds is greater than 50 milliseconds
+      uint32_t ts = pos_sens.timestamp();
+      uint32_t diff = ts - last_pos_timestamp;
+      if(diff > 50000)
+      {
+        last_pos_timestamp = ts;
+        int32_t threshold = calc_speed_homing() / 4;
+        int32_t actual_speed = pos_sens.speed();
+        //printf("%d\n",actual_speed);
+        bool homing_complete = false;
+        if(threshold > 0)
+        {
+          if(actual_speed < threshold)
+            homing_complete = true;
+        }
+        else
+        {
+          if(actual_speed > threshold)
+            homing_complete = true;
+        }
+        if(homing_complete)
+        {
+          motor.set_speed(0);
+          pos_sens.reset_position(pctrl->homingOffset);
+          set_status_bit(State::target_reached);
+          homing_step = 3;
+        }
+      }
+    }
+  }
+
+  int32_t calc_speed_prof_pos(bool target_reached)
   {
     int32_t speed = 0;
-    int32_t diff = pctrl->actualPosition - pctrl->targetPosition;
+    int32_t diff = pctrl->actualPosition - pctrl->target;
     int32_t absdiff = abs(diff);
     int32_t max_speed = pctrl->profileVelocity;
 
@@ -338,13 +429,24 @@ public:
     return speed;
   }
 
-  bool homing_complete()
+  int32_t calc_speed_prof_vel(bool target_reached)
   {
-    // TODO finish homing
-    return false;
+    (void) target_reached;
+    int32_t speed = pctrl->target;
+    int32_t max_speed = pctrl->profileVelocity;
+
+    if (speed > 0 && speed > max_speed)
+    {
+      speed = max_speed;
+    }
+    else if (speed < 0 && speed < (-max_speed))
+    {
+      speed = -max_speed;
+    }
+    return speed;
   }
 
-  int32_t calc_homing_speed()
+  int32_t calc_speed_homing()
   {
     int32_t speed = 0;
     if(is_config_set(Config::homing_cw))
@@ -357,7 +459,7 @@ public:
       // torque limit counter clock wise
       speed = -(pctrl->profileVelocity / 16);
     }
-    return (speed * speed_multi_128) / 128;
+    return speed;
   }
 
   bool is_ok()

@@ -8,6 +8,29 @@
 
 
 MotorControl motors[3];
+syn::Gpio led_app;
+uint16_t cyc_blink_app_on = 100;
+uint16_t cyc_blink_app_total = 201;
+uint16_t cyc_blink_app_counter = 0;
+
+void set_blink_cyc(uint16_t on_cyc, uint16_t off_cyc)
+{
+  cyc_blink_app_on = on_cyc;
+  cyc_blink_app_total = on_cyc + off_cyc + 1;
+  cyc_blink_app_counter = 0;
+}
+
+void update_cyc_app_led()
+{
+  ++cyc_blink_app_counter;
+  if(cyc_blink_app_counter == cyc_blink_app_total)
+  {
+    cyc_blink_app_counter = 0;
+    led_app.set();
+  }
+  else if(cyc_blink_app_counter == cyc_blink_app_on)
+    led_app.clear();
+}
 
 void setup_adc()
 {
@@ -38,16 +61,23 @@ public:
 
     
     sleep(10);
+    if(COND_VMS_UNDER_5V5)
+    {
+      syn::CANopenNode::set_error(COND_VMS_UNDER_5V5, CO_EM_MANUFACTURER_VOLTAGE, CO_EMC401_IN_VOLT_LOW, 0);
+    }
     while(COND_VMS_UNDER_5V5)
     {
       printf("Motor voltage below 5V5\n");
       sleep(1000);
     }
+    syn::CANopenNode::set_error(COND_VMS_UNDER_5V5, CO_EM_MANUFACTURER_VOLTAGE, CO_EMC401_IN_VOLT_LOW, 0);
 
     // init motors
     motors[0].init(0);
     motors[1].init(1);
     motors[2].init(2);
+
+    set_blink_cyc(100, 1900);
     
     syn::Rate<250> rate;
     rate.init();
@@ -57,17 +87,16 @@ public:
       motors[1].update();
       motors[2].update();
 
-      if(motors[0].is_ok() &&
-         motors[1].is_ok() &&
-         motors[2].is_ok() &&
-         (!(COND_VMS_UNDER_5V5)))
-      {
-        syn::CANopenNode::set_errorbit_manufacturer(false);
-      }
-      else
-      {
-        syn::CANopenNode::set_errorbit_manufacturer(true);
-      }
+      uint32_t info = 0;
+      if(!motors[0].is_ok())
+        info |= 0x01;
+      if(!motors[1].is_ok())
+        info |= 0x02;
+      if(!motors[2].is_ok())
+        info |= 0x04;
+      syn::CANopenNode::set_error(info != 0, CO_EM_MANUFACTURER_MOTOR, CO_EMC_GENERIC, info);
+
+      syn::CANopenNode::set_error(COND_VMS_UNDER_5V5, CO_EM_MANUFACTURER_VOLTAGE, CO_EMC401_IN_VOLT_LOW, 0);
 
       rate.sleep();
     }
@@ -103,22 +132,16 @@ public:
     // set heartbeat timer to 100ms using CANopen node OD interface
     //OD_set_u16(OD_find(OD, 0x1017), 0, 100, false);
 
-    uint16_t counter = 0;
     while (1)
     {
       syn::CANopenNode::process(led_gr, led_rd);
-      if(++counter == 500)
-      {
-        counter = 0;
-        led_app.toggle();
-      }
+      update_cyc_app_led();
       syn::Thread::sleep(1);
     }
   }
 private:
   syn::Gpio led_gr;
   syn::Gpio led_rd;
-  syn::Gpio led_app;
 
   uint32_t _stack[200];
 };

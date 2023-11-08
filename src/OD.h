@@ -16,7 +16,7 @@
 
         Created:      07/09/2023 19:43:13
         Created By:   
-        Modified:     20/10/2023 16:07:37
+        Modified:     08/11/2023 11:42:52
         Modified By:  
 
     Device Info:
@@ -235,7 +235,7 @@ typedef struct {
     int32_t x2002_homingOffset;
     uint32_t x2003_profileAcceleration;
     uint32_t x2004_profileVelocity;
-    int32_t x2005_targetPosition;
+    int32_t x2005_target;
     int32_t x2015_actualPosition;
     int16_t x2016_actualSpeed;
     uint8_t x2017_controlByte;
@@ -244,7 +244,7 @@ typedef struct {
     int32_t x3002_homingOffset;
     uint32_t x3003_profileAcceleration;
     uint32_t x3004_profileVelocity;
-    int32_t x3005_targetPosition;
+    int32_t x3005_target;
     int32_t x3015_actualPosition;
     int16_t x3016_actualSpeed;
     uint8_t x3017_controlByte;
@@ -253,7 +253,7 @@ typedef struct {
     int32_t x4002_homingOffset;
     uint32_t x4003_profileAcceleration;
     uint32_t x4004_profileVelocity;
-    int32_t x4005_targetPosition;
+    int32_t x4005_target;
     int32_t x4015_actualPosition;
     int16_t x4016_actualSpeed;
     uint8_t x4017_controlByte;
@@ -378,7 +378,7 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H2002_homingOffset &OD->list[31]
 #define OD_ENTRY_H2003_profileAcceleration &OD->list[32]
 #define OD_ENTRY_H2004_profileVelocity &OD->list[33]
-#define OD_ENTRY_H2005_targetPosition &OD->list[34]
+#define OD_ENTRY_H2005_target &OD->list[34]
 #define OD_ENTRY_H2015_actualPosition &OD->list[35]
 #define OD_ENTRY_H2016_actualSpeed &OD->list[36]
 #define OD_ENTRY_H2017_controlByte &OD->list[37]
@@ -387,7 +387,7 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H3002_homingOffset &OD->list[40]
 #define OD_ENTRY_H3003_profileAcceleration &OD->list[41]
 #define OD_ENTRY_H3004_profileVelocity &OD->list[42]
-#define OD_ENTRY_H3005_targetPosition &OD->list[43]
+#define OD_ENTRY_H3005_target &OD->list[43]
 #define OD_ENTRY_H3015_actualPosition &OD->list[44]
 #define OD_ENTRY_H3016_actualSpeed &OD->list[45]
 #define OD_ENTRY_H3017_controlByte &OD->list[46]
@@ -396,7 +396,7 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H4002_homingOffset &OD->list[49]
 #define OD_ENTRY_H4003_profileAcceleration &OD->list[50]
 #define OD_ENTRY_H4004_profileVelocity &OD->list[51]
-#define OD_ENTRY_H4005_targetPosition &OD->list[52]
+#define OD_ENTRY_H4005_target &OD->list[52]
 #define OD_ENTRY_H4015_actualPosition &OD->list[53]
 #define OD_ENTRY_H4016_actualSpeed &OD->list[54]
 #define OD_ENTRY_H4017_controlByte &OD->list[55]

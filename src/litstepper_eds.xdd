@@ -15,7 +15,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-10-20" fileModificationTime="16:08:05.1990109+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-11-08" fileModificationTime="11:43:20.5084734+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <q1:DeviceIdentity>
         <q1:vendorName></q1:vendorName>
         <q1:vendorID></q1:vendorID>
@@ -1801,7 +1801,7 @@
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_2005" access="readWriteOutput">
-            <label lang="en">target position</label>
+            <label lang="en">target</label>
             <DINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
@@ -1846,7 +1846,7 @@
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_3005" access="readWriteOutput">
-            <label lang="en">target position</label>
+            <label lang="en">target</label>
             <DINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
@@ -1891,7 +1891,7 @@
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_4005" access="readWriteOutput">
-            <label lang="en">target position</label>
+            <label lang="en">target</label>
             <DINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
@@ -1966,7 +1966,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-10-20" fileModificationTime="16:08:05.1990109+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-11-08" fileModificationTime="11:43:20.5084734+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <ApplicationLayers>
         <q2:CANopenObjectList>
           <CANopenObject index="1000" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_1000" />
@@ -2238,7 +2238,7 @@
           <CANopenObject index="2002" name="homing offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2002" />
           <CANopenObject index="2003" name="profile acceleration" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2003" />
           <CANopenObject index="2004" name="profile velocity" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2004" />
-          <CANopenObject index="2005" name="target position" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_2005" />
+          <CANopenObject index="2005" name="target" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_2005" />
           <CANopenObject index="2015" name="actual position" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_2015" />
           <CANopenObject index="2016" name="actual speed" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_2016" />
           <CANopenObject index="2017" name="control byte" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_2017" />
@@ -2247,7 +2247,7 @@
           <CANopenObject index="3002" name="homing offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3002" />
           <CANopenObject index="3003" name="profile acceleration" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3003" />
           <CANopenObject index="3004" name="profile velocity" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3004" />
-          <CANopenObject index="3005" name="target position" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_3005" />
+          <CANopenObject index="3005" name="target" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_3005" />
           <CANopenObject index="3015" name="actual position" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_3015" />
           <CANopenObject index="3016" name="actual speed" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_3016" />
           <CANopenObject index="3017" name="control byte" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_3017" />
@@ -2256,7 +2256,7 @@
           <CANopenObject index="4002" name="homing offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4002" />
           <CANopenObject index="4003" name="profile acceleration" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4003" />
           <CANopenObject index="4004" name="profile velocity" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4004" />
-          <CANopenObject index="4005" name="target position" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_4005" />
+          <CANopenObject index="4005" name="target" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_4005" />
           <CANopenObject index="4015" name="actual position" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_4015" />
           <CANopenObject index="4016" name="actual speed" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_4016" />
           <CANopenObject index="4017" name="control byte" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_4017" />

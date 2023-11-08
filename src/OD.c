@@ -200,7 +200,7 @@ OD_ATTR_RAM OD_RAM_t OD_RAM = {
     .x2002_homingOffset = 0,
     .x2003_profileAcceleration = 0x00000000,
     .x2004_profileVelocity = 0x00000000,
-    .x2005_targetPosition = 0,
+    .x2005_target = 0,
     .x2015_actualPosition = 0,
     .x2016_actualSpeed = 0,
     .x2017_controlByte = 0x00,
@@ -209,7 +209,7 @@ OD_ATTR_RAM OD_RAM_t OD_RAM = {
     .x3002_homingOffset = 0,
     .x3003_profileAcceleration = 0x00000000,
     .x3004_profileVelocity = 0x00000000,
-    .x3005_targetPosition = 0,
+    .x3005_target = 0,
     .x3015_actualPosition = 0,
     .x3016_actualSpeed = 0,
     .x3017_controlByte = 0x00,
@@ -218,7 +218,7 @@ OD_ATTR_RAM OD_RAM_t OD_RAM = {
     .x4002_homingOffset = 0,
     .x4003_profileAcceleration = 0x00000000,
     .x4004_profileVelocity = 0x00000000,
-    .x4005_targetPosition = 0,
+    .x4005_target = 0,
     .x4015_actualPosition = 0,
     .x4016_actualSpeed = 0,
     .x4017_controlByte = 0x00,
@@ -267,7 +267,7 @@ typedef struct {
     OD_obj_var_t o_2002_homingOffset;
     OD_obj_var_t o_2003_profileAcceleration;
     OD_obj_var_t o_2004_profileVelocity;
-    OD_obj_var_t o_2005_targetPosition;
+    OD_obj_var_t o_2005_target;
     OD_obj_var_t o_2015_actualPosition;
     OD_obj_var_t o_2016_actualSpeed;
     OD_obj_var_t o_2017_controlByte;
@@ -276,7 +276,7 @@ typedef struct {
     OD_obj_var_t o_3002_homingOffset;
     OD_obj_var_t o_3003_profileAcceleration;
     OD_obj_var_t o_3004_profileVelocity;
-    OD_obj_var_t o_3005_targetPosition;
+    OD_obj_var_t o_3005_target;
     OD_obj_var_t o_3015_actualPosition;
     OD_obj_var_t o_3016_actualSpeed;
     OD_obj_var_t o_3017_controlByte;
@@ -285,7 +285,7 @@ typedef struct {
     OD_obj_var_t o_4002_homingOffset;
     OD_obj_var_t o_4003_profileAcceleration;
     OD_obj_var_t o_4004_profileVelocity;
-    OD_obj_var_t o_4005_targetPosition;
+    OD_obj_var_t o_4005_target;
     OD_obj_var_t o_4015_actualPosition;
     OD_obj_var_t o_4016_actualSpeed;
     OD_obj_var_t o_4017_controlByte;
@@ -1154,8 +1154,8 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .attribute = ODA_SDO_RW | ODA_MB,
         .dataLength = 4
     },
-    .o_2005_targetPosition = {
-        .dataOrig = &OD_RAM.x2005_targetPosition,
+    .o_2005_target = {
+        .dataOrig = &OD_RAM.x2005_target,
         .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
         .dataLength = 4
     },
@@ -1199,8 +1199,8 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .attribute = ODA_SDO_RW | ODA_MB,
         .dataLength = 4
     },
-    .o_3005_targetPosition = {
-        .dataOrig = &OD_RAM.x3005_targetPosition,
+    .o_3005_target = {
+        .dataOrig = &OD_RAM.x3005_target,
         .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
         .dataLength = 4
     },
@@ -1244,8 +1244,8 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .attribute = ODA_SDO_RW | ODA_MB,
         .dataLength = 4
     },
-    .o_4005_targetPosition = {
-        .dataOrig = &OD_RAM.x4005_targetPosition,
+    .o_4005_target = {
+        .dataOrig = &OD_RAM.x4005_target,
         .attribute = ODA_SDO_RW | ODA_RPDO | ODA_MB,
         .dataLength = 4
     },
@@ -1318,7 +1318,7 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x2002, 0x01, ODT_VAR, &ODObjs.o_2002_homingOffset, NULL},
     {0x2003, 0x01, ODT_VAR, &ODObjs.o_2003_profileAcceleration, NULL},
     {0x2004, 0x01, ODT_VAR, &ODObjs.o_2004_profileVelocity, NULL},
-    {0x2005, 0x01, ODT_VAR, &ODObjs.o_2005_targetPosition, NULL},
+    {0x2005, 0x01, ODT_VAR, &ODObjs.o_2005_target, NULL},
     {0x2015, 0x01, ODT_VAR, &ODObjs.o_2015_actualPosition, NULL},
     {0x2016, 0x01, ODT_VAR, &ODObjs.o_2016_actualSpeed, NULL},
     {0x2017, 0x01, ODT_VAR, &ODObjs.o_2017_controlByte, NULL},
@@ -1327,7 +1327,7 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x3002, 0x01, ODT_VAR, &ODObjs.o_3002_homingOffset, NULL},
     {0x3003, 0x01, ODT_VAR, &ODObjs.o_3003_profileAcceleration, NULL},
     {0x3004, 0x01, ODT_VAR, &ODObjs.o_3004_profileVelocity, NULL},
-    {0x3005, 0x01, ODT_VAR, &ODObjs.o_3005_targetPosition, NULL},
+    {0x3005, 0x01, ODT_VAR, &ODObjs.o_3005_target, NULL},
     {0x3015, 0x01, ODT_VAR, &ODObjs.o_3015_actualPosition, NULL},
     {0x3016, 0x01, ODT_VAR, &ODObjs.o_3016_actualSpeed, NULL},
     {0x3017, 0x01, ODT_VAR, &ODObjs.o_3017_controlByte, NULL},
@@ -1336,7 +1336,7 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x4002, 0x01, ODT_VAR, &ODObjs.o_4002_homingOffset, NULL},
     {0x4003, 0x01, ODT_VAR, &ODObjs.o_4003_profileAcceleration, NULL},
     {0x4004, 0x01, ODT_VAR, &ODObjs.o_4004_profileVelocity, NULL},
-    {0x4005, 0x01, ODT_VAR, &ODObjs.o_4005_targetPosition, NULL},
+    {0x4005, 0x01, ODT_VAR, &ODObjs.o_4005_target, NULL},
     {0x4015, 0x01, ODT_VAR, &ODObjs.o_4015_actualPosition, NULL},
     {0x4016, 0x01, ODT_VAR, &ODObjs.o_4016_actualSpeed, NULL},
     {0x4017, 0x01, ODT_VAR, &ODObjs.o_4017_controlByte, NULL},

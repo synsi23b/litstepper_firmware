@@ -8,8 +8,8 @@ Description=
 CreationTime=7:43PM
 CreationDate=09-07-2023
 CreatedBy=
-ModificationTime=4:07PM
-ModificationDate=10-20-2023
+ModificationTime=11:43AM
+ModificationDate=11-08-2023
 ModifiedBy=
 
 [DeviceInfo]
@@ -1631,7 +1631,7 @@ DefaultValue=0
 PDOMapping=0
 
 [2005]
-ParameterName=target position
+ParameterName=target
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0004
@@ -1712,7 +1712,7 @@ DefaultValue=0
 PDOMapping=0
 
 [3005]
-ParameterName=target position
+ParameterName=target
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0004
@@ -1793,7 +1793,7 @@ DefaultValue=0
 PDOMapping=0
 
 [4005]
-ParameterName=target position
+ParameterName=target
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0004
