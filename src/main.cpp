@@ -106,6 +106,8 @@ private:
   uint32_t _stack[256];
 };
 
+ServoLoop servoloop;
+
 
 // Lowest priority thread
 // process potentially long running CAN tasks
@@ -127,7 +129,15 @@ public:
     led_app.init('c', 15);
     led_app.mode(syn::Gpio::out_push_pull);
 
-    syn::CANopenNode::init(24, 500);
+    syn::VirtualEeprom storage(0);
+    syn::CANopenNode::init_lss_store(&storage, 0x2323);
+    {
+      int32_t ret = syn::CANopenNode::init(0xFF, 500);
+      if(ret == 0)
+        servoloop.start();
+      else
+        printf("CAN init return %d\n", ret);
+    }
 
     // set heartbeat timer to 100ms using CANopen node OD interface
     //OD_set_u16(OD_find(OD, 0x1017), 0, 100, false);
@@ -146,7 +156,7 @@ private:
   uint32_t _stack[200];
 };
 
-ServoLoop servoloop;
+
 CANopenApp canprocess;
 
 int main(void)
@@ -157,7 +167,7 @@ int main(void)
   syn::System::init();
 
   // start all Tasks, will run after System::spin()
-  servoloop.start();
+  //servoloop.start();
   canprocess.start();
 
   /* Start scheduler */

@@ -16,7 +16,7 @@
 #define SYN_ENABLE_SPI_1      0
 #define SYN_ENABLE_SPI_2      0
 #define SYN_ENABLE_USBRPC     0
-#define SYN_ENABLE_EEPROM     0
+#define SYN_ENABLE_EEPROM     1
 
 #define SYN_USART1_RXBUF_SIZE 256
 #define SYN_USART2_RXBUF_SIZE 8

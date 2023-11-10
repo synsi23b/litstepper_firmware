@@ -75,4 +75,4 @@ The board has a voltage divider prepared to read out resistive touch sensors tha
 
 ## I2C
 
-Since the SDA line is shared between the 3 buses, only one I2C device can be active at a time. To avoid bus errors beeing detece           
+Since the SDA line is shared between the 3 buses, only one I2C device can be active at a time.        

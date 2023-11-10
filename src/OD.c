@@ -31,9 +31,9 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
     .x1017_producerHeartbeatTime = 0x1388,
     .x1018_identity = {
         .highestSub_indexSupported = 0x04,
-        .vendor_ID = 0x000001A3,
-        .productCode = 0x00000000,
-        .revisionNumber = 0x00000000,
+        .vendor_ID = 0x6C656170,
+        .productCode = 0x73746570,
+        .revisionNumber = 0x00000001,
         .serialNumber = 0x00000000
     },
     .x1019_synchronousCounterOverflowValue = 0x00,
