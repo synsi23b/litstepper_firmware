@@ -5,18 +5,43 @@
 __important steps__
 - after cloning the canopen submodule, delete file `stmbase/CANOpenNode/301/CO_config.h` It has been edited and moved to the project src folder.
 
-# Install tools:
-- For sending basic CANopen commands
-```
-sudo add-apt-repository ppa:lely/ppa
-sudo apt install can-utils liblely-coapp-dev liblely-co-tools python3-dcf-tools
-```
+## Segger Embedded Studio
 
-# CANopen
+1. Download "Embedded Studio for Arm" for your plattform (windows / linux / Mac)
 
-find additional information in stmbase -> CANopen.md
+    __!! Tested with Version 7.30 !!__
 
-__Notable__, after flashing this firmware, you need to assign a Node-id to the device once using LSS like:
+    https://www.segger.com/downloads/embedded-studio/
+
+    when asked to install drivers for j-link and so on, accept
+
+2. Install stm32f1xx board support package
+
+    open package manager.
+
+    ![open package manager](./img/embedded_studio_1.png)
+
+    install package
+
+    ![install package](./img/embedded_studio_2.png)
+
+3. Open the project / solution
+
+    ![open project](./img/embedded_studio_3.png)
+
+4. Connect a board
+
+5. Build, download and run the firmware
+
+    on the left, you can also select "Release" instead of Debug if you have no interest in debugging.
+
+    ![open project](./img/embedded_studio_5.png)
+
+
+# Setting a CANopen Node id
+
+after flashing this firmware, you need to assign a Node-id to the device once using the Lely-Bridge tools and CANopen LSS commands.
+Check the file stmbase/CANopen.pdf
 
 ```
 [5] lss_set_node 23
@@ -27,4 +52,5 @@ __Notable__, after flashing this firmware, you need to assign a Node-id to the d
 
 # Device
 
-The hardware files are located in the Folder "schematic". Additional Info on the LEDs and parameters in the file hardware.md
+- The hardware files are located in the Folder "schematic".
+- Additional Info on the LEDs and connector in the file hardware.md / hardware.pdf
