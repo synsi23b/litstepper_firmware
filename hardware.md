@@ -46,62 +46,85 @@ The LED is connected to the output of the LDO providing visual feedback that the
 
 There is a minimum current when the flat side of the potientiometer points outward like in the picture (red bar on potentiometer number 3) This is also the factory default. Turning even lower has no effect. On my testbench the lowest current setting was about 400mA. When increasing, the current quickly rises over 1A. Increasig further to around 1.4A triggered a shutdown of the driver. I didn't test the full capacity as the maximum that should flow on any motor connection pin is 1A.
 
-![top view](./img/lit-stepper_current_setting.png)
+![current setting](./img/lit-stepper_current_setting_2.png)
 
-# Connection
+# Board Connection
+
+![board connectors](./img/lit-stepper_connectors_pins.png)
 
 ## Motor port
 
-- Vin 6 .. 25 Volt
-- combined up to 4 Ampere
+### Motor 1 phases
+- Pins 1 + 2
+- Pins 3 + 4
 
-The connector for the three motors and their power supply is on the left side (view from top and looking at the connectors).
+### Motor 2 phases
+- Pins 5 + 6
+- Pins 7 + 8
 
-![motor schematic](./img/motschem.png)
+### Motor 3 phases
+- Pins 9 + 10
+- Pins 11 + 12
 
-![motor connection](./img/motcon.png)
+### Positive motor voltage
+- Pins 19, 17, 15, 13
+- Vin 6 .. 25 volt
+- connector rated for up to 4 ampere
 
-One pin of the connector can carry up to 1A, the power supply uses 8 Pins (4 Supply, 4 GND) so the 3 motors can use up to 4A together.
-
-Since each motor coil also uses a single pin, phase current should not exceed 1A over long periods.
+### Negative motor voltage / GND
+- Pins 20, 18, 16, 14 
+- Motor side GND
+- connector rated for up to 4 ampere
 
 ## Data port
 
-- CANopen bus on pin #1 and #3, the board has no termination resistor
-- 5V input between pin #2 and #4, 100mA should be enough
-- 3 I2C buses on pin #5 to #10
-- JTAG SW interface on pin #11 to #16, only needed for debugging and flashing firmware
-- 3 ADC Inputs and their common supply voltage on pin #17 to #20
+### CAN connection / Digital supply voltage
+| Pin | Connection |
+|--|--|
+| 1 | CAN High |
+| 2 | Digital Ground |
+| 3 | CAN Low |
+| 4 | Digital V+ (5 Volt) |
 
-![data schematic](./img/datschem.png)
+- The 5 Volt and GND feed in here are forwarded to the I2C portion of the connector.
+- The CAN connection has no termination resistor. The termination is required on the bus at both ends
 
-![data connection](./img/datcon.png)
+### I2C Sensor connection
+| Pin | Connection | Target
+|--|--|--
+| 5 | I2C SCL 1 | Position sensor 1 SCL
+| 6 | Digital Ground | Position sensor GND
+| 7 | I2C SCL 2 | Position sensor 2 SCL
+| 8 | Digital 5 Volt | Position sensor VCC
+| 9 | I2C SCL 3 | Position sensor 3 SCL
+| 10 | I2C SDA shared | Position sensor SDA
 
-### Can Port
+The position sensor should be supplied by Pin 6 and 8. The SCL Pins are pulled up on the board by a 2k2 Resistor, so external sensors dont need this pullup. With the default 10k resistor on the white AS5600 breakout board, it should work fine, even without removing it.
 
-The can port is the connection to the robot system to report the motor status and receive commands. The 5 Volt input powers the controller and is also split to the I2C subsystem to simplify the wiring.
+The SDA line is shared between all 3 I2C ports, so only one sensor can be active at any time. Actually, seeing SDA go low while SCL stays high is a error condition, but it seems AS5600 sensors dont care about this. The SDA line is not pulled up on the board, but with the 10k resistor on 3 AS5600 breakout boards, we get a equivalent pullup resistor of 3k3, which is just about right.
 
-### I2C Port
+### SWD Flashing / Debugging connection
+| Pin | Connection | Info
+|--|--|--
+| 11 | SWDIO | SW data in / out
+| 12 | Digital Ground
+| 13 | SWCLK | SW clock
+| 14 | Digital 3V3 | Do not feed voltage in, use the 5V for supply
+| 15 | SWO | debugging data ouput, optional
+| 16 | NRST | reset the chip on megative edge, optional
 
-The I2C Port exposes 3 I2c buses which share a single SDA line. This means only one bus will be active at a time. Some devices count SDA going low with SCL high as a bus error, so this might be a problem, however not for the AS5200 sensors we plan to use.
+connect to segger j-link to flash new firmware or debug. Not required during regular use.
 
-The SCL lines contain a 2k2 pull up to 5V, the SDA line doesn't. This is because the AS5200 breakout boards already have a 10k pull up. By combining 3 of them it becomes a compound pull up resistor of 3k3.
-
-### JTAG SW
-
-the absolute minimum to connect to the board s CLK, DIO 3v3 and GND, but under some circumstances NRST might be necessary to flash a new firmware to the board. SWO is an optional Trace output, if it becomes necessary to output  more debug data at high speed.
-
-### Touch
+### Analog sensor input
+| Pin | Connection | Info
+|--|--|--
+| 17 | VTOUCH 1 | Pulled down by 18k
+| 18 | VTOUCH 3 | Pulled down by 18k
+| 19 | VTOUCH 2 | Pulled down by 18k
+| 20 | Digital 3V3 | Use to supply touch sensitive resistors
 
 The board has a voltage divider prepared to read out resistive touch sensors that range from 2M to 4k in resistance depending on their load. By using the common supply 3v3 and the 18k resistor to ground on the board it yields a sensing voltage off:
 
 - no pressure -> 2M + 18k -> 0.03V
 - light pressure (20g) -> 200k + 18k -> 0.27V
-- strong pressure (2000g) -> 4k + 18k -> 2.7V
-
-
-# Programming
-
-## I2C
-
-Since the SDA line is shared between the 3 buses, only one I2C device can be active at a time.        
+- strong pressure (2000g) -> 4k + 18k -> 2.7 
