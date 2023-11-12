@@ -1,3 +1,53 @@
+# Top view
+
+![top view](./img/lit-stepper_topview.png)
+
+## LEDs
+
+### CANopen
+
+  CIA 303-3 standard specifies indicator LED diodes, which reflects state of
+  the CANopen device. Green and red leds or bi-color led can be used.
+ 
+  CANopen green led - run led:
+  - flickering: LSS configuration state is active
+  - blinking: device is in NMT pre-operational state
+  - single flash: device is in NMT stopped state
+  - triple flash: a software download is running in the device
+  - on: device is in NMT operational state
+ 
+  CANopen red led - error led:
+  - off: no error
+  - flickering: LSS node id is not configured, CANopen is not initialized
+  - blinking: invalid configuration, general error
+  - single flash: CAN warning limit reached
+  - double flash: heartbeat consumer - error in remote monitored node
+  - triple flash: sync message reception timeout
+  - quadruple flash: PDO has not been received before the event timer elapsed
+  - on: CAN bus off
+
+### Blue App Status
+
+on startup, it blinks at 2 Hz. If the Motor voltage is present and the Servo Control started, it will flash once every 2 seconds. The flashing is done in the Loop processing CAN messages, acting like a hearbeat of the device
+
+### TMC2209 Driver Error
+
+The LEDs are connected to their respective Drivers DIAG output line. In case of an Error they will light up. The controller can sense this signal and read the specific error from the Driver and take action accordignly / notify the host / shut down operation >> *not implemented yet* <<
+
+### TMC2209 Driver Active
+
+The LEDs are connected to their respective Drivers enable input line. They give visual feedback if the motor is enabled or not.
+
+### Digital Voltage 3V3
+
+The LED is connected to the output of the LDO providing visual feedback that there is a digital source voltage on the data connector (5V) and the controllers are supplied.
+
+## Motor current setting
+
+There is a minimum current when the flat side of the potientiometer points outward like in the picture (red bar on potentiometer number 3) This is also the factory default. Turning even lower has no effect. On my testbench the lowest current setting was about 400mA. When increasing, the current quickly rises over 1A. Increasig further to around 1.4A triggered a shutdown of the driver. I didn't test the full capacity as the maximum that should flow on any motor connection pin is 1A.
+
+![top view](./img/lit-stepper_current_setting.png)
+
 # Connection
 
 ## Motor port
@@ -49,27 +99,6 @@ The board has a voltage divider prepared to read out resistive touch sensors tha
 - light pressure (20g) -> 200k + 18k -> 0.27V
 - strong pressure (2000g) -> 4k + 18k -> 2.7V
 
-### LEDs
-
-  CIA 303-3 standard specifies indicator LED diodes, which reflects state of
-  the CANopen device. Green and red leds or bi-color led can be used.
- 
-  CANopen green led - run led:
-  - flickering: LSS configuration state is active
-  - blinking: device is in NMT pre-operational state
-  - single flash: device is in NMT stopped state
-  - triple flash: a software download is running in the device
-  - on: device is in NMT operational state
- 
-  CANopen red led - error led:
-  - off: no error
-  - flickering: LSS node id is not configured, CANopen is not initialized
-  - blinking: invalid configuration, general error
-  - single flash: CAN warning limit reached
-  - double flash: heartbeat consumer - error in remote monitored node
-  - triple flash: sync message reception timeout
-  - quadruple flash: PDO has not been received before the event timer elapsed
-  - on: CAN bus off
 
 # Programming
 
