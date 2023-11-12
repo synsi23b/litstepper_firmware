@@ -16,14 +16,14 @@
 
         Created:      07/09/2023 19:43:13
         Created By:   
-        Modified:     10/11/2023 15:25:07
+        Modified:     12/11/2023 09:01:19
         Modified By:  
 
     Device Info:
-        Vendor Name:  
-        Vendor ID:    
+        Vendor Name:  leap in time GmbH
+        Vendor ID:    0x6c656170
         Product Name: LITstepper
-        Product ID:   
+        Product ID:   0x73746570
 
         Description:  
 *******************************************************************************/

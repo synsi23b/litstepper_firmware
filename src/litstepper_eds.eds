@@ -8,16 +8,16 @@ Description=
 CreationTime=7:43PM
 CreationDate=09-07-2023
 CreatedBy=
-ModificationTime=3:25PM
-ModificationDate=11-10-2023
+ModificationTime=9:01AM
+ModificationDate=11-12-2023
 ModifiedBy=
 
 [DeviceInfo]
-VendorName=
-VendorNumber=
+VendorName=leap in time GmbH
+VendorNumber=0x6c656170
 ProductName=LITstepper
-ProductNumber=
-RevisionNumber=0
+ProductNumber=0x73746570
+RevisionNumber=1
 BaudRate_10=0
 BaudRate_20=0
 BaudRate_50=0
@@ -111,7 +111,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=ro
-DefaultValue=0x00000001
+DefaultValue=1
 PDOMapping=0
 
 [1018sub4]
