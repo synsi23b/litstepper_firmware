@@ -127,4 +127,49 @@ The board has a voltage divider prepared to read out resistive touch sensors tha
 
 - no pressure -> 2M + 18k -> 0.03V
 - light pressure (20g) -> 200k + 18k -> 0.27V
-- strong pressure (2000g) -> 4k + 18k -> 2.7 
+- strong pressure (2000g) -> 4k + 18k -> 2.7
+
+# Adapter cables
+
+The cables send to Daniel on November 15
+
+![board apatders](./img/adapter_cables_1.png)
+
+## Firmware flashing adapter
+
+to use the adapter as shown in the picture, the J-Link needs the 5 Volt supply output enabled.
+
+- download and install the software pack https://www.segger.com/downloads/jlink#J-LinkSoftwareAndDocumentationPack
+- Connect the J-link to the PC
+- run Segger J-link commander
+- enter the command `power on`
+- disconnect and connect the j-link
+
+if the chinese fake adapter does not support this feature, you need to supply 5V through the little red connector. Use some of the spare cables or the motor power adapter (which has a 5V output)
+
+
+![board apatders](./img/adapter_cables_4.png)
+
+## CAN bus connections
+
+connect the GND from the power cable to the center line of the CAN USB adapter.
+
+![board apatders](./img/adapter_cables_2.png)
+
+Connection to the USB dongle. There are 2 CAN data cables, if using the left and right hand controllers, connect both to the Adapter at CAN L / CAN H and disable the 120 Ohm termination resistor of the dongle (small switch next to screw terminal).
+
+![board apatders](./img/adapter_cables_3.png)
+
+## Position sensor connections
+
+![board apatders](./img/adapter_cables_5.png)
+
+## Motor connections
+
+the motor connectors have a roman number indicating if it is motor I II or III
+
+![board apatders](./img/adapter_cables_6.png)
+
+## Final remarks
+
+To run a CANopen network, there need to be at least 2 devices. SO flashing 2 Boards and connectimg them like in the motor Picture should to the trick.
