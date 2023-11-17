@@ -161,6 +161,8 @@ CANopenApp canprocess;
 
 int main(void)
 {
+  // disable motors before anything else
+  MotorControl::disable_motors();
   // remap some swd_jtag pins
   syn::Gpio::set_swj_config(syn::Gpio::swj_jtag_disable);
   // initialize System and RTOS

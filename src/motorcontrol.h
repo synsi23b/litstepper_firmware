@@ -133,13 +133,35 @@ public:
   uint8_t previous_control;
   uint8_t mot_idx;
 
+  static void disable_motors()
+  {
+    syn::Gpio enn;
+    for(uint16_t i = 0; i < 3; ++i)
+    {
+      if(i == 0)
+      {
+        enn = syn::Gpio(MOT_1_ENN_PORT, MOT_1_ENN_PIN);
+      }
+      else if(i == 1)
+      {
+        enn = syn::Gpio(MOT_2_ENN_PORT, MOT_2_ENN_PIN);
+      }
+      else if(i == 2)
+      {
+        enn = syn::Gpio(MOT_3_ENN_PORT, MOT_3_ENN_PIN);
+      }
+      enn.mode(syn::Gpio::Mode::out_push_pull);
+      enn.set();
+    }
+  }
+
   void init(uint16_t idx)
   {
     mot_idx = idx + 1;
     if(idx == 0)
     {
-      // i2c 1, remapped = true, read status every 30 updates
-      pos_sens.init(1, true, 30);
+      // i2c 1, remapped = false, read status every 30 updates
+      pos_sens.init(1, false, 30);
       // set up motor and IOs
       syn::Gpio enn(MOT_1_ENN_PORT, MOT_1_ENN_PIN);
       syn::Gpio dir(MOT_1_DIR_PORT, MOT_1_DIR_PIN);
@@ -159,8 +181,8 @@ public:
     {
       // remap alternate functions to different pins
       syn::Gpio::remap(syn::Gpio::tim2_ch1_pa15_ch2_pb3);
-      // i2c 1, remapped = false, read status every 30 updates
-      pos_sens.init(1, false, 30);
+      // i2c 1, remapped = true, read status every 30 updates
+      pos_sens.init(1, true, 30);
       // set up motor and IOs
       syn::Gpio enn(MOT_2_ENN_PORT, MOT_2_ENN_PIN);
       syn::Gpio dir(MOT_2_DIR_PORT, MOT_2_DIR_PIN);
