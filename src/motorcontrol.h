@@ -42,6 +42,7 @@
 #define CO_EM_MANUFACTURER_VOLTAGE    0x40
 #define CO_EM_MANUFACTURER_MOTOR      0x41
 #define CO_EM_MANUFACTURER_SENSOR     0x42
+#define CO_EM_MANUFACTURER_MOTOR_INIT 0x43
 
 // copied OD struct structure / alignment from OD.h
 // this needs to be fixed if the order of these values change (i.e. new ones added in between)
@@ -155,8 +156,9 @@ public:
     }
   }
 
-  void init(uint16_t idx)
+  bool init(uint16_t idx)
   {
+    bool tmc_init_error = false;
     mot_idx = idx + 1;
     if(idx == 0)
     {
@@ -173,6 +175,7 @@ public:
                 false))
       {
         printf("Error init Mot 1\n");
+        tmc_init_error = true;
       }
       // setup OD in / out data pointers
       pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x2000_basicConfig);
@@ -194,6 +197,7 @@ public:
                 false))
       {
         printf("Error init Mot 2\n");
+        tmc_init_error = true;
       }
       // setup OD in / out data pointers
       pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x3000_basicConfig);
@@ -215,6 +219,7 @@ public:
                 false))
       {
         printf("Error init Mot 3\n");
+        tmc_init_error = true;
       }
       // setup OD in / out data pointers
       pctrl = reinterpret_cast<OD_Motor_Control_Values_t*>(&OD_RAM.x4000_basicConfig);
@@ -228,6 +233,7 @@ public:
     sensor_error_counter = 0;
     homing_step = 0;
     previous_control = 0;
+    return !tmc_init_error;
   }
 
 
@@ -308,14 +314,24 @@ public:
       }
       else
       {
+        bool unlock_enable = true;
         // check to reload config or not (rising flank on enable)
         if((previous_control & Control::enabled) == 0)
         {
-          motor.set_motor_reverse(is_config_set(Config::motor_dir));
+          unlock_enable = false;
+          uint32_t cfg = motor.set_motor_reverse(is_config_set(Config::motor_dir));
+          uint32_t val;
+          if(motor.r_gconf(val) && cfg == val)
+          {
+            unlock_enable = true;
+          }
           pos_sens.set_reverse(is_config_set(Config::sensor_dir));
         }
-        motor.enable(true);
-        set_status_bit(State::motor_enabled);
+        motor.enable(unlock_enable);
+        if(unlock_enable)
+          set_status_bit(State::motor_enabled);
+        else
+          clr_status_bit(State::motor_enabled);
       }
       set_mode(get_mode_ctrl());
       previous_control = control;
