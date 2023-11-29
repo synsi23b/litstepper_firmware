@@ -28,7 +28,14 @@
 
 ### Blue App Status
 
-on startup, it blinks at 2 Hz. If the Motor voltage is present and the Servo Control started, it will flash once every 2 seconds. The flashing is done in the Loop processing CAN messages, acting like a hearbeat of the device
+The blue LED presents a simple status of the device and errors during startup
+| on time | off time | status |
+|--|--|--|
+| 500ms | 500ms | booted, CAN processing active, Motor voltage to Low / missing -> motor control loop waiting |
+| 100ms | 1900ms | bootup normal, CAN and Motor process active |
+| 1000ms | 2000ms | motor voltage present, CAN message processing active, TMC2209 driver config writing error* |
+
+* Even if there is an error writing the config once, it will be written every time the driver switches from disable to enable state. So this might not be a big problem. If it can not be written at the time of enabling the driver, the driver won't be enabled.
 
 ### TMC2209 Driver Error
 
