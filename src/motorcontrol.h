@@ -314,11 +314,10 @@ public:
       }
       else
       {
-        bool unlock_enable = true;
         // check to reload config or not (rising flank on enable)
         if((previous_control & Control::enabled) == 0)
         {
-          unlock_enable = false;
+          bool unlock_enable = false;
           uint32_t cfg = motor.set_motor_reverse(is_config_set(Config::motor_dir));
           uint32_t val;
           if(motor.r_gconf(val) && cfg == val)
@@ -326,12 +325,13 @@ public:
             unlock_enable = true;
           }
           pos_sens.set_reverse(is_config_set(Config::sensor_dir));
+          // only enable motor when transitioning from disable to enable and loading cfg was successfull
+          motor.enable(unlock_enable);
+          if(unlock_enable)
+            set_status_bit(State::motor_enabled);
+          else
+            clr_status_bit(State::motor_enabled);
         }
-        motor.enable(unlock_enable);
-        if(unlock_enable)
-          set_status_bit(State::motor_enabled);
-        else
-          clr_status_bit(State::motor_enabled);
       }
       set_mode(get_mode_ctrl());
       previous_control = control;
