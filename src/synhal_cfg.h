@@ -19,7 +19,7 @@
 #define SYN_ENABLE_EEPROM     1
 
 #define SYN_USART1_RXBUF_SIZE 256
-#define SYN_USART2_RXBUF_SIZE 8
+#define SYN_USART2_RXBUF_SIZE 12
 #define SYN_USART3_RXBUF_SIZE 256
 
 #define SYN_USBRPC_BUFFSIZE   10 // ammount of packets
