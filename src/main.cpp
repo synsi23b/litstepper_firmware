@@ -72,7 +72,7 @@ public:
       sleep(1000);
     }
     syn::CANopenNode::set_error(COND_VMS_UNDER_5V5, CO_EM_MANUFACTURER_VOLTAGE, CO_EMC401_IN_VOLT_LOW, 0);
-
+    syn::Thread::sleep(10);
     
     // init motors
     bool motor_trouble = false;
@@ -81,11 +81,13 @@ public:
       syn::CANopenNode::set_error(true, CO_EM_MANUFACTURER_MOTOR_INIT, CO_EMC_GENERIC, 1);
       motor_trouble = true;
     }
+    syn::Thread::sleep(1);
     if(!motors[1].init(1))
     {
       syn::CANopenNode::set_error(true, CO_EM_MANUFACTURER_MOTOR_INIT, CO_EMC_GENERIC, 2);
       motor_trouble = true;
     }
+    syn::Thread::sleep(1);
     if(!motors[2].init(2))
     {
       syn::CANopenNode::set_error(true, CO_EM_MANUFACTURER_MOTOR_INIT, CO_EMC_GENERIC, 3);
