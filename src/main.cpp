@@ -161,12 +161,19 @@ public:
 
     // set heartbeat timer to 100ms using CANopen node OD interface
     //OD_set_u16(OD_find(OD, 0x1017), 0, 100, false);
-
+    //int counter = 0;
     while (1)
     {
       syn::CANopenNode::process(led_gr, led_rd);
       update_cyc_app_led();
       syn::Thread::sleep(1);
+      //if(++counter == 1000)
+      //{
+      //  counter = 0;
+      //  uint32_t val;
+      //  motors[0].motor.read_reg(val, 0x6f);
+      //  printf("%x\n", val);
+      //}
     }
   }
 private:

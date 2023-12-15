@@ -88,12 +88,13 @@ public:
   };
   enum Error {
     i2c_com = 0x20,
-    tmc_drv = 0x40
+    tmc_drv = 0x40,
+    self_setup_incomplete = 0x80
   };
   enum Config {
     motor_slot_enabled = 0x01, // required to enable the update of the motor at all, or skip it in the loop
     motor_dir = 0x02,          // reverse the motor direction
-    sensor_dir = 0x04,         // reverse the sensor direction
+    //sensor_dir = 0x04,         // reverse the sensor direction
     homing_cw = 0x10,          // home the motor in clockwise direction
     homing_ccw = 0x20          // home the motor in counter-clockwise direction
   };
@@ -110,6 +111,7 @@ public:
   void clr_status_bit(State s) { pctrl->statusByte &= ~static_cast<uint8_t>(s); }
   void set_error_bit(Error e) { pctrl->statusByte |= static_cast<uint8_t>(e); }
   void clr_error_bit(Error e) { pctrl->statusByte &= ~static_cast<uint8_t>(e); }
+  bool is_error_bit(Error e) { return pctrl->statusByte & static_cast<uint8_t>(e); }
 
   bool is_config_set(Config c) { return pctrl->basicConfig & uint32_t(c); }
 
@@ -117,6 +119,15 @@ public:
   //static const int32_t max_speed = tick_per_rev * 2; // read from Control_Values
   static const int32_t hz_per_rev = 512 * 200;
   static const int32_t speed_multi_128 = (hz_per_rev * 128) / tick_per_rev;
+
+  void set_motor_speed(int32_t tick_per_s)
+  {
+    // speed is in position clicks, convert to motor-hz
+    // take into account that the multiplicator is 128 higher than it should to avoid rounding problems
+    int32_t speed_hz = (tick_per_s * speed_multi_128) / 128;
+    motor.set_speed(speed_hz);
+  }
+
   // the motor CiA402 state machine
   //State402 motor_state;
   // the position sensor
@@ -127,12 +138,15 @@ public:
   int32_t last_target;
   // helper to remember timestamp of sensor in homing mode
   uint32_t last_pos_timestamp;
+  // helper to remember the last position in homing mode
+  int32_t last_pos_prev_stamp;
   // the actual stepper executing the move
   Tmc22xx motor;
   uint8_t sensor_error_counter;
   uint8_t homing_step;
   uint8_t previous_control;
   uint8_t mot_idx;
+  bool self_setup_done;
 
   static void disable_motors()
   {
@@ -233,6 +247,7 @@ public:
     sensor_error_counter = 0;
     homing_step = 0;
     previous_control = 0;
+    set_error_bit(Error::self_setup_incomplete);
     return !tmc_init_error;
   }
 
@@ -317,8 +332,11 @@ public:
         // check to reload config or not (rising flank on enable)
         if((previous_control & Control::enabled) == 0)
         {
+          // the direction of the motor has to be set to be the same as the orientation of the position sensor
+          // if the motor direction is than "wrong", but a netgative sign on the scaling factor in the ros config
           bool unlock_enable = motor.set_motor_reverse(is_config_set(Config::motor_dir));
-          pos_sens.set_reverse(is_config_set(Config::sensor_dir));
+          // should never need this, as we can reverse the acting direction with the scaling in the ROS adapter
+          //pos_sens.set_reverse(is_config_set(Config::sensor_dir));
           // only enable motor when transitioning from disable to enable and loading cfg was successfull
           motor.enable(unlock_enable);
           if(unlock_enable)
@@ -347,10 +365,7 @@ public:
       clr_status_bit(State::target_reached);
     // control motor according to target
     int32_t speed = calc_speed_prof_pos(target_reached);
-    // speed is in position clicks, convert to motor-hz
-    // take into account that the multiplicator is 128 higher than it should to avoid rounding problems
-    speed = (speed * speed_multi_128) / 128;
-    motor.set_speed(speed);
+    set_motor_speed(speed);
   }
 
   void prof_velocity_mode()
@@ -367,10 +382,7 @@ public:
       last_target = pctrl->target;
       clr_status_bit(State::target_reached);
       int32_t speed = calc_speed_prof_vel(false);
-      // speed is in position clicks, convert to motor-hz
-      // take into account that the multiplicator is 128 higher than it should to avoid rounding problems
-      speed = (speed * speed_multi_128) / 128;
-      motor.set_speed(speed);
+      set_motor_speed(speed);
     }
   }
 
@@ -380,7 +392,8 @@ public:
     {
       homing_step = 1;
       clr_status_bit(State::target_reached);
-      motor.set_speed((calc_speed_homing() * speed_multi_128) / 128);
+      selfsetup();
+      set_motor_speed(calc_speed_homing());
       last_pos_timestamp = pos_sens.timestamp();
     }
     else if(homing_step == 1)
@@ -390,9 +403,10 @@ public:
       // testing if the speed is to low 
       uint32_t ts = pos_sens.timestamp();
       uint32_t diff = ts - last_pos_timestamp;
-      if(diff > 150000)
+      if(diff > 150000 && motor.target_reached())
       {
         last_pos_timestamp = ts;
+        last_pos_prev_stamp = pos_sens.position();
         homing_step = 2;
       }
     }
@@ -403,21 +417,24 @@ public:
       uint32_t diff = ts - last_pos_timestamp;
       if(diff > 50000)
       {
+        diff = diff / 1500;
         last_pos_timestamp = ts;
-        int32_t threshold = calc_speed_homing() / 4;
-        int32_t actual_speed = pos_sens.speed();
+        int32_t threshold = (calc_speed_homing() * diff) / 1024;
+        int32_t actual_pos = pos_sens.position();
         //printf("%d\n",actual_speed);
         bool homing_complete = false;
         if(threshold > 0)
         {
-          if(actual_speed < threshold)
+          // homing in positive direction -> if we didnt move at least threshold, than homing is finished
+          if(last_pos_prev_stamp + threshold > actual_pos)
             homing_complete = true;
         }
         else
         {
-          if(actual_speed > threshold)
+          if(last_pos_prev_stamp + threshold < actual_pos)
             homing_complete = true;
         }
+        last_pos_prev_stamp = actual_pos;
         if(homing_complete)
         {
           motor.set_speed(0);
@@ -480,16 +497,16 @@ public:
 
   int32_t calc_speed_homing()
   {
-    int32_t speed = 0;
-    if(is_config_set(Config::homing_cw))
-    {
-      // torque limit clock wise
-      speed = pctrl->profileVelocity / 16;
-    }
+    int32_t speed = pctrl->profileVelocity / 4;
+    // if(is_config_set(Config::homing_cw))
+    // {
+    //   // torque limit clock wise
+    //   speed = pctrl->profileVelocity / 16;
+    // }
     if(is_config_set(Config::homing_ccw))
     {
       // torque limit counter clock wise
-      speed = -(pctrl->profileVelocity / 16);
+      speed = -speed;
     }
     return speed;
   }
@@ -499,6 +516,55 @@ public:
     if(is_config_set(motor_slot_enabled))
       return get_error() == 0;
     return true;
+  }
+
+  int32_t wait_motor_moved(int32_t ammount)
+  {
+    int32_t start = pos_sens.position();
+    int32_t diff = 0;
+    while(abs(diff) < ammount)
+    {
+      syn::Thread::sleep(10);
+      if(pos_sens.update())
+        diff = pos_sens.position() - start;
+    }
+    return diff;
+  }
+
+  void wait_motor_speed_reached()
+  {
+    while(!motor.target_reached())
+      syn::Thread::sleep(10);
+  }
+
+  void selfsetup(bool recurse = false)
+  {
+    if(!is_error_bit(Error::self_setup_incomplete))
+      return;
+    // match motor direction to position sensor direction
+    int32_t speed = abs(calc_speed_homing() / 4);
+    set_motor_speed(speed);
+    int32_t delta_1 = wait_motor_moved(4096 / 100);
+    motor.set_speed(0);
+    wait_motor_speed_reached();
+    set_motor_speed(-speed);
+    int32_t delta_2 = wait_motor_moved(4096 / 50);
+    motor.set_speed(0);
+    wait_motor_speed_reached();
+    // moved ok?
+    if(abs(delta_1) >= (4096 / 100) && abs(delta_2) >= (4096 / 50))
+    {
+      if(delta_2 > 0)
+      {
+        pos_sens.set_reverse(!pos_sens.get_reversed());
+      }
+      clr_error_bit(Error::self_setup_incomplete);
+      return;
+    }
+    if(!recurse)
+      selfsetup(true);
+    else
+      printf("Self setup of pos sens dir failed");
   }
 };
 
