@@ -1,6 +1,6 @@
 [FileInfo]
 FileName=litstepper_eds.eds
-FileVersion=1
+FileVersion=2
 FileRevision=1
 LastEDS=
 EDSVersion=4.0
@@ -8,8 +8,8 @@ Description=
 CreationTime=7:43PM
 CreationDate=09-07-2023
 CreatedBy=
-ModificationTime=9:01AM
-ModificationDate=11-12-2023
+ModificationTime=7:38PM
+ModificationDate=12-19-2023
 ModifiedBy=
 
 [DeviceInfo]
@@ -17,7 +17,7 @@ VendorName=leap in time GmbH
 VendorNumber=0x6c656170
 ProductName=LITstepper
 ProductNumber=0x73746570
-RevisionNumber=1
+RevisionNumber=2
 BaudRate_10=0
 BaudRate_20=0
 BaudRate_50=0
@@ -111,7 +111,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=ro
-DefaultValue=1
+DefaultValue=2
 PDOMapping=0
 
 [1018sub4]
@@ -1564,35 +1564,38 @@ DefaultValue=0x00000000
 PDOMapping=0
 
 [ManufacturerObjects]
-SupportedObjects=28
+SupportedObjects=31
 1=0x2000
-2=0x2002
-3=0x2003
-4=0x2004
-5=0x2005
-6=0x2015
-7=0x2016
-8=0x2017
-9=0x2018
-10=0x3000
-11=0x3002
-12=0x3003
-13=0x3004
-14=0x3005
-15=0x3015
-16=0x3016
-17=0x3017
-18=0x3018
-19=0x4000
-20=0x4002
-21=0x4003
-22=0x4004
-23=0x4005
-24=0x4015
-25=0x4016
-26=0x4017
-27=0x4018
-28=0x5000
+2=0x2001
+3=0x2002
+4=0x2003
+5=0x2004
+6=0x2005
+7=0x2015
+8=0x2016
+9=0x2017
+10=0x2018
+11=0x3000
+12=0x3001
+13=0x3002
+14=0x3003
+15=0x3004
+16=0x3005
+17=0x3015
+18=0x3016
+19=0x3017
+20=0x3018
+21=0x4000
+22=0x4001
+23=0x4002
+24=0x4003
+25=0x4004
+26=0x4005
+27=0x4015
+28=0x4016
+29=0x4017
+30=0x4018
+31=0x5000
 
 [2000]
 ParameterName=basic config
@@ -1601,6 +1604,15 @@ ObjectType=0x7
 DataType=0x0007
 AccessType=rw
 DefaultValue=0
+PDOMapping=0
+
+[2001]
+ParameterName=homing speed
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=8192
 PDOMapping=0
 
 [2002]
@@ -1627,7 +1639,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0
+DefaultValue=8192
 PDOMapping=0
 
 [2005]
@@ -1684,6 +1696,15 @@ AccessType=rw
 DefaultValue=0
 PDOMapping=0
 
+[3001]
+ParameterName=homing speed
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=8192
+PDOMapping=0
+
 [3002]
 ParameterName=homing offset
 ObjectType=0x7
@@ -1708,7 +1729,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0
+DefaultValue=8192
 PDOMapping=0
 
 [3005]
@@ -1765,6 +1786,15 @@ AccessType=rw
 DefaultValue=0
 PDOMapping=0
 
+[4001]
+ParameterName=homing speed
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0007
+AccessType=rw
+DefaultValue=8192
+PDOMapping=0
+
 [4002]
 ParameterName=homing offset
 ObjectType=0x7
@@ -1789,7 +1819,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0
+DefaultValue=8192
 PDOMapping=0
 
 [4005]

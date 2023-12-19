@@ -49,6 +49,7 @@
 typedef struct OD_Motor_Control_Values_t
 {
   uint32_t basicConfig;
+  uint32_t homingSpeed;
   int32_t homingOffset;
   uint32_t profileAcceleration;
   uint32_t profileVelocity;
@@ -497,7 +498,7 @@ public:
 
   int32_t calc_speed_homing()
   {
-    int32_t speed = pctrl->profileVelocity / 4;
+    int32_t speed = pctrl->homingSpeed;
     // if(is_config_set(Config::homing_cw))
     // {
     //   // torque limit clock wise
@@ -545,10 +546,13 @@ public:
     int32_t speed = abs(calc_speed_homing() / 4);
     set_motor_speed(speed);
     int32_t delta_1 = wait_motor_moved(4096 / 100);
+    printf("Moved first delta\n");
     motor.set_speed(0);
     wait_motor_speed_reached();
+    printf("Stopped\n");
     set_motor_speed(-speed);
     int32_t delta_2 = wait_motor_moved(4096 / 50);
+    printf("Moved second delta\n");
     motor.set_speed(0);
     wait_motor_speed_reached();
     // moved ok?

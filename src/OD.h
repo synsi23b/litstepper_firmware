@@ -12,11 +12,11 @@
     File info:
         File Names:   OD.h; OD.c
         Project File: litstepper_eds.xdd
-        File Version: 1
+        File Version: 2
 
         Created:      07/09/2023 19:43:13
         Created By:   
-        Modified:     12/11/2023 09:01:19
+        Modified:     19/12/2023 19:38:14
         Modified By:  
 
     Device Info:
@@ -232,6 +232,7 @@ typedef struct {
         uint32_t COB_IDServerToClientTx;
     } x1200_SDOServerParameter;
     uint32_t x2000_basicConfig;
+    uint32_t x2001_homingSpeed;
     int32_t x2002_homingOffset;
     uint32_t x2003_profileAcceleration;
     uint32_t x2004_profileVelocity;
@@ -241,6 +242,7 @@ typedef struct {
     uint8_t x2017_controlByte;
     uint8_t x2018_statusByte;
     uint32_t x3000_basicConfig;
+    uint32_t x3001_homingSpeed;
     int32_t x3002_homingOffset;
     uint32_t x3003_profileAcceleration;
     uint32_t x3004_profileVelocity;
@@ -250,6 +252,7 @@ typedef struct {
     uint8_t x3017_controlByte;
     uint8_t x3018_statusByte;
     uint32_t x4000_basicConfig;
+    uint32_t x4001_homingSpeed;
     int32_t x4002_homingOffset;
     uint32_t x4003_profileAcceleration;
     uint32_t x4004_profileVelocity;
@@ -312,33 +315,36 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1A02 &OD->list[28]
 #define OD_ENTRY_H1A03 &OD->list[29]
 #define OD_ENTRY_H2000 &OD->list[30]
-#define OD_ENTRY_H2002 &OD->list[31]
-#define OD_ENTRY_H2003 &OD->list[32]
-#define OD_ENTRY_H2004 &OD->list[33]
-#define OD_ENTRY_H2005 &OD->list[34]
-#define OD_ENTRY_H2015 &OD->list[35]
-#define OD_ENTRY_H2016 &OD->list[36]
-#define OD_ENTRY_H2017 &OD->list[37]
-#define OD_ENTRY_H2018 &OD->list[38]
-#define OD_ENTRY_H3000 &OD->list[39]
-#define OD_ENTRY_H3002 &OD->list[40]
-#define OD_ENTRY_H3003 &OD->list[41]
-#define OD_ENTRY_H3004 &OD->list[42]
-#define OD_ENTRY_H3005 &OD->list[43]
-#define OD_ENTRY_H3015 &OD->list[44]
-#define OD_ENTRY_H3016 &OD->list[45]
-#define OD_ENTRY_H3017 &OD->list[46]
-#define OD_ENTRY_H3018 &OD->list[47]
-#define OD_ENTRY_H4000 &OD->list[48]
-#define OD_ENTRY_H4002 &OD->list[49]
-#define OD_ENTRY_H4003 &OD->list[50]
-#define OD_ENTRY_H4004 &OD->list[51]
-#define OD_ENTRY_H4005 &OD->list[52]
-#define OD_ENTRY_H4015 &OD->list[53]
-#define OD_ENTRY_H4016 &OD->list[54]
-#define OD_ENTRY_H4017 &OD->list[55]
-#define OD_ENTRY_H4018 &OD->list[56]
-#define OD_ENTRY_H5000 &OD->list[57]
+#define OD_ENTRY_H2001 &OD->list[31]
+#define OD_ENTRY_H2002 &OD->list[32]
+#define OD_ENTRY_H2003 &OD->list[33]
+#define OD_ENTRY_H2004 &OD->list[34]
+#define OD_ENTRY_H2005 &OD->list[35]
+#define OD_ENTRY_H2015 &OD->list[36]
+#define OD_ENTRY_H2016 &OD->list[37]
+#define OD_ENTRY_H2017 &OD->list[38]
+#define OD_ENTRY_H2018 &OD->list[39]
+#define OD_ENTRY_H3000 &OD->list[40]
+#define OD_ENTRY_H3001 &OD->list[41]
+#define OD_ENTRY_H3002 &OD->list[42]
+#define OD_ENTRY_H3003 &OD->list[43]
+#define OD_ENTRY_H3004 &OD->list[44]
+#define OD_ENTRY_H3005 &OD->list[45]
+#define OD_ENTRY_H3015 &OD->list[46]
+#define OD_ENTRY_H3016 &OD->list[47]
+#define OD_ENTRY_H3017 &OD->list[48]
+#define OD_ENTRY_H3018 &OD->list[49]
+#define OD_ENTRY_H4000 &OD->list[50]
+#define OD_ENTRY_H4001 &OD->list[51]
+#define OD_ENTRY_H4002 &OD->list[52]
+#define OD_ENTRY_H4003 &OD->list[53]
+#define OD_ENTRY_H4004 &OD->list[54]
+#define OD_ENTRY_H4005 &OD->list[55]
+#define OD_ENTRY_H4015 &OD->list[56]
+#define OD_ENTRY_H4016 &OD->list[57]
+#define OD_ENTRY_H4017 &OD->list[58]
+#define OD_ENTRY_H4018 &OD->list[59]
+#define OD_ENTRY_H5000 &OD->list[60]
 
 
 /*******************************************************************************
@@ -375,33 +381,36 @@ extern OD_ATTR_OD OD_t *OD;
 #define OD_ENTRY_H1A02_TPDOMappingParameter &OD->list[28]
 #define OD_ENTRY_H1A03_TPDOMappingParameter &OD->list[29]
 #define OD_ENTRY_H2000_basicConfig &OD->list[30]
-#define OD_ENTRY_H2002_homingOffset &OD->list[31]
-#define OD_ENTRY_H2003_profileAcceleration &OD->list[32]
-#define OD_ENTRY_H2004_profileVelocity &OD->list[33]
-#define OD_ENTRY_H2005_target &OD->list[34]
-#define OD_ENTRY_H2015_actualPosition &OD->list[35]
-#define OD_ENTRY_H2016_actualSpeed &OD->list[36]
-#define OD_ENTRY_H2017_controlByte &OD->list[37]
-#define OD_ENTRY_H2018_statusByte &OD->list[38]
-#define OD_ENTRY_H3000_basicConfig &OD->list[39]
-#define OD_ENTRY_H3002_homingOffset &OD->list[40]
-#define OD_ENTRY_H3003_profileAcceleration &OD->list[41]
-#define OD_ENTRY_H3004_profileVelocity &OD->list[42]
-#define OD_ENTRY_H3005_target &OD->list[43]
-#define OD_ENTRY_H3015_actualPosition &OD->list[44]
-#define OD_ENTRY_H3016_actualSpeed &OD->list[45]
-#define OD_ENTRY_H3017_controlByte &OD->list[46]
-#define OD_ENTRY_H3018_statusByte &OD->list[47]
-#define OD_ENTRY_H4000_basicConfig &OD->list[48]
-#define OD_ENTRY_H4002_homingOffset &OD->list[49]
-#define OD_ENTRY_H4003_profileAcceleration &OD->list[50]
-#define OD_ENTRY_H4004_profileVelocity &OD->list[51]
-#define OD_ENTRY_H4005_target &OD->list[52]
-#define OD_ENTRY_H4015_actualPosition &OD->list[53]
-#define OD_ENTRY_H4016_actualSpeed &OD->list[54]
-#define OD_ENTRY_H4017_controlByte &OD->list[55]
-#define OD_ENTRY_H4018_statusByte &OD->list[56]
-#define OD_ENTRY_H5000_analogVoltages &OD->list[57]
+#define OD_ENTRY_H2001_homingSpeed &OD->list[31]
+#define OD_ENTRY_H2002_homingOffset &OD->list[32]
+#define OD_ENTRY_H2003_profileAcceleration &OD->list[33]
+#define OD_ENTRY_H2004_profileVelocity &OD->list[34]
+#define OD_ENTRY_H2005_target &OD->list[35]
+#define OD_ENTRY_H2015_actualPosition &OD->list[36]
+#define OD_ENTRY_H2016_actualSpeed &OD->list[37]
+#define OD_ENTRY_H2017_controlByte &OD->list[38]
+#define OD_ENTRY_H2018_statusByte &OD->list[39]
+#define OD_ENTRY_H3000_basicConfig &OD->list[40]
+#define OD_ENTRY_H3001_homingSpeed &OD->list[41]
+#define OD_ENTRY_H3002_homingOffset &OD->list[42]
+#define OD_ENTRY_H3003_profileAcceleration &OD->list[43]
+#define OD_ENTRY_H3004_profileVelocity &OD->list[44]
+#define OD_ENTRY_H3005_target &OD->list[45]
+#define OD_ENTRY_H3015_actualPosition &OD->list[46]
+#define OD_ENTRY_H3016_actualSpeed &OD->list[47]
+#define OD_ENTRY_H3017_controlByte &OD->list[48]
+#define OD_ENTRY_H3018_statusByte &OD->list[49]
+#define OD_ENTRY_H4000_basicConfig &OD->list[50]
+#define OD_ENTRY_H4001_homingSpeed &OD->list[51]
+#define OD_ENTRY_H4002_homingOffset &OD->list[52]
+#define OD_ENTRY_H4003_profileAcceleration &OD->list[53]
+#define OD_ENTRY_H4004_profileVelocity &OD->list[54]
+#define OD_ENTRY_H4005_target &OD->list[55]
+#define OD_ENTRY_H4015_actualPosition &OD->list[56]
+#define OD_ENTRY_H4016_actualSpeed &OD->list[57]
+#define OD_ENTRY_H4017_controlByte &OD->list[58]
+#define OD_ENTRY_H4018_statusByte &OD->list[59]
+#define OD_ENTRY_H5000_analogVoltages &OD->list[60]
 
 
 /*******************************************************************************

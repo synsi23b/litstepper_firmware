@@ -33,7 +33,7 @@ OD_ATTR_PERSIST_COMM OD_PERSIST_COMM_t OD_PERSIST_COMM = {
         .highestSub_indexSupported = 0x04,
         .vendor_ID = 0x6C656170,
         .productCode = 0x73746570,
-        .revisionNumber = 0x00000001,
+        .revisionNumber = 0x00000002,
         .serialNumber = 0x00000000
     },
     .x1019_synchronousCounterOverflowValue = 0x00,
@@ -197,27 +197,30 @@ OD_ATTR_RAM OD_RAM_t OD_RAM = {
         .COB_IDServerToClientTx = 0x00000580
     },
     .x2000_basicConfig = 0x00000000,
+    .x2001_homingSpeed = 0x00002000,
     .x2002_homingOffset = 0,
     .x2003_profileAcceleration = 0x00000000,
-    .x2004_profileVelocity = 0x00000000,
+    .x2004_profileVelocity = 0x00002000,
     .x2005_target = 0,
     .x2015_actualPosition = 0,
     .x2016_actualSpeed = 0,
     .x2017_controlByte = 0x00,
     .x2018_statusByte = 0x00,
     .x3000_basicConfig = 0x00000000,
+    .x3001_homingSpeed = 0x00002000,
     .x3002_homingOffset = 0,
     .x3003_profileAcceleration = 0x00000000,
-    .x3004_profileVelocity = 0x00000000,
+    .x3004_profileVelocity = 0x00002000,
     .x3005_target = 0,
     .x3015_actualPosition = 0,
     .x3016_actualSpeed = 0,
     .x3017_controlByte = 0x00,
     .x3018_statusByte = 0x00,
     .x4000_basicConfig = 0x00000000,
+    .x4001_homingSpeed = 0x00002000,
     .x4002_homingOffset = 0,
     .x4003_profileAcceleration = 0x00000000,
-    .x4004_profileVelocity = 0x00000000,
+    .x4004_profileVelocity = 0x00002000,
     .x4005_target = 0,
     .x4015_actualPosition = 0,
     .x4016_actualSpeed = 0,
@@ -264,6 +267,7 @@ typedef struct {
     OD_obj_record_t o_1A02_TPDOMappingParameter[9];
     OD_obj_record_t o_1A03_TPDOMappingParameter[9];
     OD_obj_var_t o_2000_basicConfig;
+    OD_obj_var_t o_2001_homingSpeed;
     OD_obj_var_t o_2002_homingOffset;
     OD_obj_var_t o_2003_profileAcceleration;
     OD_obj_var_t o_2004_profileVelocity;
@@ -273,6 +277,7 @@ typedef struct {
     OD_obj_var_t o_2017_controlByte;
     OD_obj_var_t o_2018_statusByte;
     OD_obj_var_t o_3000_basicConfig;
+    OD_obj_var_t o_3001_homingSpeed;
     OD_obj_var_t o_3002_homingOffset;
     OD_obj_var_t o_3003_profileAcceleration;
     OD_obj_var_t o_3004_profileVelocity;
@@ -282,6 +287,7 @@ typedef struct {
     OD_obj_var_t o_3017_controlByte;
     OD_obj_var_t o_3018_statusByte;
     OD_obj_var_t o_4000_basicConfig;
+    OD_obj_var_t o_4001_homingSpeed;
     OD_obj_var_t o_4002_homingOffset;
     OD_obj_var_t o_4003_profileAcceleration;
     OD_obj_var_t o_4004_profileVelocity;
@@ -1139,6 +1145,11 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .attribute = ODA_SDO_RW | ODA_MB,
         .dataLength = 4
     },
+    .o_2001_homingSpeed = {
+        .dataOrig = &OD_RAM.x2001_homingSpeed,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
     .o_2002_homingOffset = {
         .dataOrig = &OD_RAM.x2002_homingOffset,
         .attribute = ODA_SDO_RW | ODA_MB,
@@ -1184,6 +1195,11 @@ static CO_PROGMEM ODObjs_t ODObjs = {
         .attribute = ODA_SDO_RW | ODA_MB,
         .dataLength = 4
     },
+    .o_3001_homingSpeed = {
+        .dataOrig = &OD_RAM.x3001_homingSpeed,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
     .o_3002_homingOffset = {
         .dataOrig = &OD_RAM.x3002_homingOffset,
         .attribute = ODA_SDO_RW | ODA_MB,
@@ -1226,6 +1242,11 @@ static CO_PROGMEM ODObjs_t ODObjs = {
     },
     .o_4000_basicConfig = {
         .dataOrig = &OD_RAM.x4000_basicConfig,
+        .attribute = ODA_SDO_RW | ODA_MB,
+        .dataLength = 4
+    },
+    .o_4001_homingSpeed = {
+        .dataOrig = &OD_RAM.x4001_homingSpeed,
         .attribute = ODA_SDO_RW | ODA_MB,
         .dataLength = 4
     },
@@ -1315,6 +1336,7 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x1A02, 0x09, ODT_REC, &ODObjs.o_1A02_TPDOMappingParameter, NULL},
     {0x1A03, 0x09, ODT_REC, &ODObjs.o_1A03_TPDOMappingParameter, NULL},
     {0x2000, 0x01, ODT_VAR, &ODObjs.o_2000_basicConfig, NULL},
+    {0x2001, 0x01, ODT_VAR, &ODObjs.o_2001_homingSpeed, NULL},
     {0x2002, 0x01, ODT_VAR, &ODObjs.o_2002_homingOffset, NULL},
     {0x2003, 0x01, ODT_VAR, &ODObjs.o_2003_profileAcceleration, NULL},
     {0x2004, 0x01, ODT_VAR, &ODObjs.o_2004_profileVelocity, NULL},
@@ -1324,6 +1346,7 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x2017, 0x01, ODT_VAR, &ODObjs.o_2017_controlByte, NULL},
     {0x2018, 0x01, ODT_VAR, &ODObjs.o_2018_statusByte, NULL},
     {0x3000, 0x01, ODT_VAR, &ODObjs.o_3000_basicConfig, NULL},
+    {0x3001, 0x01, ODT_VAR, &ODObjs.o_3001_homingSpeed, NULL},
     {0x3002, 0x01, ODT_VAR, &ODObjs.o_3002_homingOffset, NULL},
     {0x3003, 0x01, ODT_VAR, &ODObjs.o_3003_profileAcceleration, NULL},
     {0x3004, 0x01, ODT_VAR, &ODObjs.o_3004_profileVelocity, NULL},
@@ -1333,6 +1356,7 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x3017, 0x01, ODT_VAR, &ODObjs.o_3017_controlByte, NULL},
     {0x3018, 0x01, ODT_VAR, &ODObjs.o_3018_statusByte, NULL},
     {0x4000, 0x01, ODT_VAR, &ODObjs.o_4000_basicConfig, NULL},
+    {0x4001, 0x01, ODT_VAR, &ODObjs.o_4001_homingSpeed, NULL},
     {0x4002, 0x01, ODT_VAR, &ODObjs.o_4002_homingOffset, NULL},
     {0x4003, 0x01, ODT_VAR, &ODObjs.o_4003_profileAcceleration, NULL},
     {0x4004, 0x01, ODT_VAR, &ODObjs.o_4004_profileVelocity, NULL},

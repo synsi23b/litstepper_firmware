@@ -15,7 +15,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-11-12" fileModificationTime="09:01:19.7556863+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModifiedBy="" fileModificationDate="2023-12-19" fileModificationTime="19:38:41.9715489+09:00" fileVersion="2" supportedLanguages="en" xmlns="">
       <q1:DeviceIdentity>
         <q1:vendorName>leap in time GmbH</q1:vendorName>
         <q1:vendorID>0x6c656170</q1:vendorID>
@@ -831,7 +831,7 @@
           <q1:parameter uniqueID="UID_SUB_101803">
             <label lang="en">Revision number</label>
             <UDINT />
-            <q1:defaultValue value="1" />
+            <q1:defaultValue value="2" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_101804">
             <label lang="en">Serial number</label>
@@ -1785,20 +1785,25 @@
             <UDINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_2001" access="readWrite">
+            <label lang="en">homing speed</label>
+            <UDINT />
+            <q1:defaultValue value="8192" />
+          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_2002" access="readWrite">
             <label lang="en">homing offset</label>
             <DINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_2003" access="readWrite">
-            <label lang="en">profile acceleration</label>
+            <description lang="en">*not implemented*</description>
             <UDINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_2004" access="readWrite">
             <label lang="en">profile velocity</label>
             <UDINT />
-            <q1:defaultValue value="0" />
+            <q1:defaultValue value="8192" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_2005" access="readWriteOutput">
             <label lang="en">target</label>
@@ -1830,20 +1835,25 @@
             <UDINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_3001" access="readWrite">
+            <label lang="en">homing speed</label>
+            <UDINT />
+            <q1:defaultValue value="8192" />
+          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_3002" access="readWrite">
             <label lang="en">homing offset</label>
             <DINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_3003" access="readWrite">
-            <label lang="en">profile acceleration</label>
+            <description lang="en">*not implemented*</description>
             <UDINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_3004" access="readWrite">
             <label lang="en">profile velocity</label>
             <UDINT />
-            <q1:defaultValue value="0" />
+            <q1:defaultValue value="8192" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_3005" access="readWriteOutput">
             <label lang="en">target</label>
@@ -1875,20 +1885,25 @@
             <UDINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
+          <q1:parameter uniqueID="UID_OBJ_4001" access="readWrite">
+            <label lang="en">homing speed</label>
+            <UDINT />
+            <q1:defaultValue value="8192" />
+          </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_4002" access="readWrite">
             <label lang="en">homing offset</label>
             <DINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_4003" access="readWrite">
-            <label lang="en">profile acceleration</label>
+            <description lang="en">*not implemented*</description>
             <UDINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_4004" access="readWrite">
             <label lang="en">profile velocity</label>
             <UDINT />
-            <q1:defaultValue value="0" />
+            <q1:defaultValue value="8192" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_OBJ_4005" access="readWriteOutput">
             <label lang="en">target</label>
@@ -1966,7 +1981,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-11-12" fileModificationTime="09:01:19.7556863+09:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="litstepper_eds.xdd" fileCreator="" fileCreationDate="2023-09-07" fileCreationTime="19:43:13.0000000+09:00" fileModificationDate="2023-12-19" fileModificationTime="19:38:41.9715489+09:00" fileVersion="2" supportedLanguages="en" xmlns="">
       <ApplicationLayers>
         <q2:CANopenObjectList>
           <CANopenObject index="1000" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_1000" />
@@ -2235,6 +2250,7 @@
             <CANopenSubObject subIndex="08" name="Application object 8" objectType="7" PDOmapping="no" uniqueIDRef="UID_SUB_1A0308" />
           </CANopenObject>
           <CANopenObject index="2000" name="basic config" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2000" />
+          <CANopenObject index="2001" name="homing speed" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2001" />
           <CANopenObject index="2002" name="homing offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2002" />
           <CANopenObject index="2003" name="profile acceleration" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2003" />
           <CANopenObject index="2004" name="profile velocity" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2004" />
@@ -2244,6 +2260,7 @@
           <CANopenObject index="2017" name="control byte" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_2017" />
           <CANopenObject index="2018" name="status byte" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_2018" />
           <CANopenObject index="3000" name="basic config" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3000" />
+          <CANopenObject index="3001" name="homing speed" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3001" />
           <CANopenObject index="3002" name="homing offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3002" />
           <CANopenObject index="3003" name="profile acceleration" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3003" />
           <CANopenObject index="3004" name="profile velocity" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_3004" />
@@ -2253,6 +2270,7 @@
           <CANopenObject index="3017" name="control byte" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_3017" />
           <CANopenObject index="3018" name="status byte" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_OBJ_3018" />
           <CANopenObject index="4000" name="basic config" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4000" />
+          <CANopenObject index="4001" name="homing speed" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4001" />
           <CANopenObject index="4002" name="homing offset" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4002" />
           <CANopenObject index="4003" name="profile acceleration" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4003" />
           <CANopenObject index="4004" name="profile velocity" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_4004" />
