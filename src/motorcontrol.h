@@ -297,6 +297,8 @@ public:
       set_error_bit(Error::i2c_com);
       motor.set_speed(0);
     }
+    // update motor internal state
+    motor.tick();
   }
 
   void set_mode(Mode m)
@@ -526,6 +528,7 @@ public:
     while(abs(diff) < ammount)
     {
       syn::Thread::sleep(10);
+      motor.tick();
       if(pos_sens.update())
         diff = pos_sens.position() - start;
     }
@@ -535,7 +538,10 @@ public:
   void wait_motor_speed_reached()
   {
     while(!motor.target_reached())
+    {
+      motor.tick();
       syn::Thread::sleep(10);
+    }
   }
 
   void selfsetup(bool recurse = false)
