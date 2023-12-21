@@ -103,21 +103,33 @@ public:
     rate.init();
     while (1)
     {
-      motors[0].update();
-      motors[1].update();
-      motors[2].update();
-
-      uint32_t info = 0;
-      if(!motors[0].is_ok())
-        info |= 0x01;
-      if(!motors[1].is_ok())
-        info |= 0x02;
-      if(!motors[2].is_ok())
-        info |= 0x04;
-      syn::CANopenNode::set_error(info != 0, CO_EM_MANUFACTURER_MOTOR, CO_EMC_GENERIC, info);
-
       syn::CANopenNode::set_error(COND_VMS_UNDER_5V5, CO_EM_MANUFACTURER_VOLTAGE, CO_EMC401_IN_VOLT_LOW, 0);
-
+      if(COND_VMS_UNDER_5V5)
+      {
+        for(int i = 0; i < 3; ++i)
+        {
+          MotorControl* pm = motors + i;
+          pm->motor.enable(false);
+          pm->clr_status_bit(MotorControl::motor_enabled);
+        }
+      }
+      else
+      {
+        uint32_t info = 0;
+        for(int i = 0; i < 3; ++i)
+        {
+          MotorControl* pm = motors + i;
+          pm->update();
+          if(!pm->is_ok())
+          {
+            pm->motor.enable(false);
+            pm->clr_status_bit(MotorControl::motor_enabled);
+            info |= (0x01 << i);
+          }
+        } 
+        syn::CANopenNode::set_error(info != 0, CO_EM_MANUFACTURER_MOTOR, CO_EMC_GENERIC, info);
+      }
+      
       rate.sleep();
     }
   }

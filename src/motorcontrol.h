@@ -258,11 +258,13 @@ public:
     if(!is_config_set(motor_slot_enabled))
       return;
 
+    bool pos_update_ok = pos_sens.update();
+
     check_control();
 
     // try to update the angle sensor and its internal values
     // returns false if there was an error reading I2C bus
-    if(pos_sens.update())
+    if(pos_update_ok)
     {
       // copy newest values into OD
       int32_t pos = pos_sens.position();
@@ -338,6 +340,8 @@ public:
           // the direction of the motor has to be set to be the same as the orientation of the position sensor
           // if the motor direction is than "wrong", but a netgative sign on the scaling factor in the ros config
           bool unlock_enable = motor.set_motor_reverse(is_config_set(Config::motor_dir));
+          // only unlock with a working position sensor
+          unlock_enable = unlock_enable && pos_sens.magnet_ok();
           // should never need this, as we can reverse the acting direction with the scaling in the ROS adapter
           //pos_sens.set_reverse(is_config_set(Config::sensor_dir));
           // only enable motor when transitioning from disable to enable and loading cfg was successfull
