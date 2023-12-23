@@ -105,7 +105,7 @@ public:
   bool is_enabled() { return pctrl->controlByte & State::motor_enabled; }
 
   uint8_t get_state() { return pctrl->statusByte & 0x1F; }
-  uint8_t get_error() { return pctrl->statusByte & 0xE0; }
+  uint8_t get_error() { return pctrl->statusByte & 0x60; }
   Mode get_mode() { return static_cast<Mode>(pctrl->statusByte & 0x0E); }
   Mode get_mode_ctrl() { return static_cast<Mode>(pctrl->controlByte & 0x0E); }
   void set_status_bit(State s) { pctrl->statusByte |= static_cast<uint8_t>(s); }
@@ -341,7 +341,7 @@ public:
           // if the motor direction is than "wrong", but a netgative sign on the scaling factor in the ros config
           bool unlock_enable = motor.set_motor_reverse(is_config_set(Config::motor_dir));
           // only unlock with a working position sensor
-          unlock_enable = unlock_enable && pos_sens.magnet_ok();
+          unlock_enable = unlock_enable && pos_sens.magnet_present();
           // should never need this, as we can reverse the acting direction with the scaling in the ROS adapter
           //pos_sens.set_reverse(is_config_set(Config::sensor_dir));
           // only enable motor when transitioning from disable to enable and loading cfg was successfull
